@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  ArrowLeft,
   Barcode,
   Camera,
   Check,
@@ -132,12 +133,13 @@ export function SaleMode({ token }: { token: string }) {
 
   // Success & Print
   const [doneSale, setDoneSale] = useState<PrintableSale | null>(null);
+  const [selectedItemCode, setSelectedItemCode] = useState<string | null>(null);
 
   const loadSerials = useCallback(async () => {
     setLoading(true);
     try {
       const res = await apiFetch<{ data: SerialItem[] }>(
-        `/pos/serials?limit=24&q=${encodeURIComponent(q)}`,
+        `/pos/serials?limit=200&q=${encodeURIComponent(q)}`,
         token
       );
       setSerials(res.data);
@@ -435,6 +437,50 @@ export function SaleMode({ token }: { token: string }) {
     }
   }
 
+  const itemGroups = useMemo(() => {
+    const map = new Map<
+      string,
+      {
+        code: string;
+        itemTypeName: string;
+        purityCode: string;
+        purityPercent: string | number;
+        weight: string | number;
+        sellPrice: string | number;
+        serials: SerialItem[];
+      }
+    >();
+    for (const s of serials) {
+      let g = map.get(s.item.code);
+      if (!g) {
+        g = {
+          code: s.item.code,
+          itemTypeName: s.item.itemType.name,
+          purityCode: s.item.purity.code,
+          purityPercent: s.item.purity.percent,
+          weight: s.item.weight,
+          sellPrice: s.item.purity.sellPrice,
+          serials: [],
+        };
+        map.set(s.item.code, g);
+      }
+      g.serials.push(s);
+    }
+    return [...map.values()].sort((a, b) => a.code.localeCompare(b.code));
+  }, [serials]);
+
+  const visibleSerials = useMemo(() => {
+    if (selectedItemCode) {
+      return serials.filter((s) => s.item.code === selectedItemCode);
+    }
+    return serials;
+  }, [serials, selectedItemCode]);
+
+  const activeGroup = useMemo(
+    () => (selectedItemCode ? itemGroups.find((g) => g.code === selectedItemCode) ?? null : null),
+    [itemGroups, selectedItemCode]
+  );
+
   const cartContent = (
     <>
       {/* Customer */}
@@ -671,18 +717,72 @@ export function SaleMode({ token }: { token: string }) {
           </div>
         </Card>
 
+        {selectedItemCode && (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border bg-muted/30 px-3 py-2">
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() => {
+                setSelectedItemCode(null);
+                setQ("");
+              }}
+            >
+              <ArrowLeft className="size-3.5" /> Kembali ke Kode Barang
+            </Button>
+            <div className="text-xs text-muted-foreground">
+              <span className="font-mono font-semibold text-foreground">{selectedItemCode}</span>
+              {activeGroup && (
+                <span>
+                  {" "}· {activeGroup.itemTypeName} · {gram(activeGroup.weight)} · Kadar {activeGroup.purityCode} (
+                  {visibleSerials.length} seri)
+                </span>
+              )}
+            </div>
+          </div>
+        )}
+
         <div className="lg:max-h-[calc(100dvh-16rem)] lg:overflow-y-auto lg:pr-1">
           <div className="grid gap-2.5 sm:grid-cols-2">
           {loading ? (
             <Card className="col-span-full p-8 text-center text-sm text-muted-foreground">
               Memuat daftar seri tersedia...
             </Card>
-          ) : serials.length === 0 ? (
+          ) : !selectedItemCode && !q.trim() ? (
+            itemGroups.length === 0 ? (
+              <Card className="col-span-full p-8 text-center text-sm text-muted-foreground">
+                Belum ada stok barang berstatus Tersedia.
+              </Card>
+            ) : (
+              itemGroups.map((g) => (
+                <button
+                  key={g.code}
+                  type="button"
+                  onClick={() => setSelectedItemCode(g.code)}
+                  className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border p-3.5 text-left transition-all glass hover:border-primary/60 hover:bg-primary/5"
+                >
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-base font-bold">{g.code}</span>
+                      <Badge variant="gold">{g.serials.length} seri</Badge>
+                    </div>
+                    <div className="text-xs text-muted-foreground">
+                      {g.itemTypeName} · {gram(g.weight)} · Kadar {g.purityCode} ({Number(g.purityPercent)}%)
+                    </div>
+                  </div>
+                  <div className="shrink-0 text-right">
+                    <div className="text-xs font-semibold text-primary">{rupiah(g.sellPrice)}/gr</div>
+                    <div className="text-[11px] text-muted-foreground">Pilih seri →</div>
+                  </div>
+                </button>
+              ))
+            )
+          ) : visibleSerials.length === 0 ? (
             <Card className="col-span-full p-8 text-center text-sm text-muted-foreground">
               Tidak ada seri berstatus Tersedia yang cocok.
             </Card>
           ) : (
-            serials.map((s) => {
+            visibleSerials.map((s) => {
               const inCart = cart.some((c) => c.serial.id === s.id);
               const img = assetUrl(s.image);
               return (

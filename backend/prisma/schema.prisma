@@ -327,13 +327,33 @@ model StoreSetting {
   sidebarLogo String?  @db.VarChar(255)
   loginLogo   String?  @db.VarChar(255)
   favicon     String?  @db.VarChar(255)
-  cmsEnabled  Boolean  @default(false)
-  cmsTitle    String?  @db.VarChar(150)
-  cmsSubtitle String?  @db.VarChar(255)
-  waTemplate  String?  @db.Text
-  updatedAt   DateTime @updatedAt
+  cmsEnabled   Boolean  @default(false)
+  cmsTitle     String?  @db.VarChar(150)
+  cmsSubtitle  String?  @db.VarChar(255)
+  cmsAbout     String?  @db.Text
+  cmsWhatsapp  String?  @db.VarChar(30)
+  cmsHours     String?  @db.VarChar(150)
+  cmsMapUrl    String?  @db.VarChar(500)
+  cmsInstagram String?  @db.VarChar(100)
+  waTemplate   String?  @db.Text
+  updatedAt    DateTime @updatedAt
 
   @@map("store_settings")
+}
+
+model CmsBanner {
+  id        String   @id @default(cuid())
+  title     String?  @db.VarChar(150)
+  subtitle  String?  @db.VarChar(255)
+  image     String   @db.VarChar(255)
+  linkUrl   String?  @db.VarChar(255)
+  sortOrder Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+  @@map("cms_banners")
 }
 
 model PrinterSetting {
@@ -398,6 +418,8 @@ model ItemSerial {
   price          Decimal      @db.Decimal(15, 2) // default dari Purity.sellPrice
   labor          Decimal      @default(0) @db.Decimal(15, 2) // default dari Purity.laborPerGram
   status         SerialStatus @default(TERSEDIA)
+  cmsVisible     Boolean      @default(false)
+  cmsDescription String?      @db.VarChar(255)
   createdAt      DateTime     @default(now())
   updatedAt      DateTime     @updatedAt
 

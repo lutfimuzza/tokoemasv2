@@ -20,13 +20,14 @@ import { adminRouter } from "./modules/admin.routes";
 import { opnameRouter } from "./modules/opname.routes";
 import { servicesRouter } from "./modules/services.routes";
 import { financeRouter } from "./modules/finance.routes";
+import { cmsRouter } from "./modules/cms.routes";
 
 const isExpressRoute = (p: string) =>
   p === "/api/health" ||
   p === "/api/auth/login" ||
   p === "/api/auth/logout" ||
   p === "/api/auth/me" ||
-  /^\/api\/(settings|master|customers|items|inventory|pos|reports|admin|opname|services|finance)(\/|$)/.test(p) ||
+  /^\/api\/(settings|master|customers|items|inventory|pos|reports|admin|opname|services|finance|cms)(\/|$)/.test(p) ||
   p.startsWith("/uploads/");
 
 export function createApp(nextHandler?: (req: express.Request, res: express.Response) => unknown) {
@@ -73,6 +74,7 @@ export function createApp(nextHandler?: (req: express.Request, res: express.Resp
   app.use("/api/opname", authenticate, auditInterceptor, opnameRouter);
   app.use("/api/services", authenticate, auditInterceptor, servicesRouter);
   app.use("/api/finance", authenticate, auditInterceptor, financeRouter);
+  app.use("/api/cms", cmsRouter);
 
   app.use(notFound);
   app.use(errorHandler);

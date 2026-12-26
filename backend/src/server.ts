@@ -93,7 +93,7 @@ async function ensureNewMenus() {
     }
   };
 
-  await ensureChild("Transaksi", "Receipt", 30, "Transaksi Web", "Globe", "/penjualan/web", 30);
+  await prisma.menu.deleteMany({ where: { path: "/penjualan/web" } });
   await ensureTop("Layanan", "Wrench", "/layanan", 35);
   await ensureChild("Keuangan", "Landmark", 58, "Ringkasan Keuangan", "Wallet", "/keuangan/ringkasan", 10);
   await ensureChild("Keuangan", "Landmark", 58, "Arus Kas", "ArrowLeftRight", "/keuangan/arus-kas", 20);
@@ -116,7 +116,8 @@ async function ensureNewMenus() {
   await ensureChild("Inventori", "Gem", 40, "Histori Barang", "History", "/inventori/histori", 30);
   await ensureChild("Inventori", "Gem", 40, "Stok Opname", "ClipboardCheck", "/inventori/opname", 35);
   await ensureChild("CRM", "Users", 50, "WhatsApp Template", "MessageSquareText", "/crm/whatsapp-template", 40);
-  await ensureChild("CMS", "Globe", 55, "Pengaturan Front Store", "SlidersHorizontal", "/cms/pengaturan", 10);
+  await prisma.menu.updateMany({ where: { path: "/cms/pengaturan" }, data: { name: "Pengaturan Homepage" } });
+  await ensureChild("CMS", "Globe", 55, "Pengaturan Homepage", "SlidersHorizontal", "/cms/pengaturan", 10);
   await ensureChild("CMS", "Globe", 55, "Banner", "Image", "/cms/banner", 20);
   await ensureChild("CMS", "Globe", 55, "Produk", "Package", "/cms/produk", 30);
   await ensureChild("Data Master", "Database", 60, "Jenis Layanan", "Wrench", "/master/jenis-layanan", 35);
