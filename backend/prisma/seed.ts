@@ -1,0 +1,211 @@
+import "dotenv/config";
+import bcrypt from "bcryptjs";
+import { PrismaClient } from "@prisma/client";
+
+const prisma = new PrismaClient();
+
+type M = { name: string; icon: string; path?: string; children?: { name: string; icon: string; path: string }[] };
+
+const MENUS: M[] = [
+  { name: "Dashboard", icon: "LayoutDashboard", path: "/dashboard" },
+  { name: "POS", icon: "ShoppingCart", path: "/pos" },
+  {
+    name: "Transaksi",
+    icon: "Receipt",
+    children: [
+      { name: "Daftar Penjualan", icon: "List", path: "/penjualan/daftar" },
+      { name: "Daftar Pembelian", icon: "ListOrdered", path: "/pembelian/daftar" },
+    ],
+  },
+  {
+    name: "Inventori",
+    icon: "Gem",
+    children: [
+      { name: "Stok Barang", icon: "Package", path: "/inventori/stok" },
+      { name: "Kelola Barang", icon: "ArrowLeftRight", path: "/inventori/kelola" },
+    ],
+  },
+  {
+    name: "CRM",
+    icon: "Users",
+    children: [{ name: "Customer", icon: "UserRound", path: "/crm/customer" }],
+  },
+  {
+    name: "Data Master",
+    icon: "Database",
+    children: [
+      { name: "Kadar", icon: "Percent", path: "/master/kadar" },
+      { name: "Jenis Konsumen", icon: "Users", path: "/master/jenis-konsumen" },
+      { name: "Jenis Barang", icon: "Tags", path: "/master/jenis-barang" },
+      { name: "Jenis Layanan", icon: "Wrench", path: "/master/jenis-layanan" },
+      { name: "Jenis Pembelian", icon: "ShoppingBag", path: "/master/jenis-pembelian" },
+      { name: "Supplier", icon: "Truck", path: "/master/supplier" },
+      { name: "Jenis Pembayaran", icon: "Wallet", path: "/master/jenis-pembayaran" },
+      { name: "Bank", icon: "Landmark", path: "/master/bank" },
+      { name: "Lokasi", icon: "MapPin", path: "/master/lokasi" },
+      { name: "Baki / Box", icon: "Box", path: "/master/baki" },
+    ],
+  },
+  {
+    name: "Pengaturan",
+    icon: "Settings",
+    children: [
+      { name: "Pengaturan Toko", icon: "Store", path: "/pengaturan/toko" },
+      { name: "Printer & Nota", icon: "Printer", path: "/pengaturan/printer" },
+    ],
+  },
+  {
+    name: "Administrasi",
+    icon: "ShieldCheck",
+    children: [
+      { name: "Manajemen Cabang", icon: "Building2", path: "/admin/cabang" },
+      { name: "Manajemen Menu", icon: "Menu", path: "/admin/menu" },
+      { name: "Manajemen Role", icon: "KeyRound", path: "/admin/role" },
+      { name: "Manajemen Pengguna", icon: "UserCog", path: "/admin/pengguna" },
+      { name: "Log Akses", icon: "ScrollText", path: "/admin/log-akses" },
+    ],
+  },
+];
+
+async function main() {
+  let order = 0;
+  for (const m of MENUS) {
+    let parent = await prisma.menu.findFirst({ where: { parentId: null, name: m.name } });
+    const pdata = { name: m.name, icon: m.icon, path: m.path ?? null, sortOrder: ++order * 10 };
+    parent = parent
+      ? await prisma.menu.update({ where: { id: parent.id }, data: pdata })
+      : await prisma.menu.create({ data: pdata });
+    let co = 0;
+    for (const c of m.children ?? []) {
+      const ex = await prisma.menu.findFirst({ where: { parentId: parent.id, path: c.path } });
+      const cdata = { name: c.name, icon: c.icon, path: c.path, parentId: parent.id, sortOrder: ++co * 10 };
+      if (ex) {
+        await prisma.menu.update({ where: { id: ex.id }, data: cdata });
+      } else {
+        await prisma.menu.create({ data: cdata });
+      }
+    }
+  }
+
+  // Role
+  const superRole = await prisma.role.upsert({
+    where: { code: "SUPERADMIN" },
+    update: {},
+    create: { code: "SUPERADMIN", name: "Super Admin" },
+  });
+  const adminRole = await prisma.role.upsert({
+    where: { code: "ADMIN" },
+    update: {},
+    create: { code: "ADMIN", name: "Admin Toko" },
+  });
+  const kasirRole = await prisma.role.upsert({
+    where: { code: "KASIR" },
+    update: {},
+    create: { code: "KASIR", name: "Kasir" },
+  });
+
+  const menus = await prisma.menu.findMany({ where: { path: { not: null } } });
+  const assign = async (roleId: string, ids: string[]) => {
+    await prisma.roleMenu.deleteMany({ where: { roleId } });
+    if (ids.length) {
+      await prisma.roleMenu.createMany({ data: ids.map((menuId) => ({ roleId, menuId })), skipDuplicates: true });
+    }
+  };
+  await assign(superRole.id, menus.map((m) => m.id));
+  await assign(adminRole.id, menus.filter((m) => !m.path!.startsWith("/admin/")).map((m) => m.id));
+  await assign(kasirRole.id, menus.filter((m) => m.path === "/dashboard").map((m) => m.id));
+
+  // Cabang default
+  const pusat = await prisma.branch.upsert({
+    where: { code: "PUSAT" },
+    update: {},
+    create: { code: "PUSAT", name: "Cabang Pusat", address: "Jl. Contoh No. 1", phone: "08123456789" },
+  });
+  await Promise.all([
+    prisma.user.updateMany({
+      where: { branchId: null, roleId: { not: superRole.id } },
+      data: { branchId: pusat.id },
+    }),
+    prisma.tray.updateMany({
+      where: { branchId: null },
+      data: { branchId: pusat.id },
+    }),
+  ]);
+
+  // Superadmin
+  const email = process.env.SEED_ADMIN_EMAIL || "admin@tokoemas.local";
+  const password = process.env.SEED_ADMIN_PASSWORD || "Admin123!";
+  await prisma.user.upsert({
+    where: { email },
+    update: {},
+    create: { name: "Super Admin", email, password: await bcrypt.hash(password, 10), roleId: superRole.id },
+  });
+
+  // Pengaturan default
+  await prisma.storeSetting.upsert({
+    where: { id: 1 },
+    update: {},
+    create: {
+      id: 1,
+      name: "Toko Emas",
+      address: "Jl. Contoh No. 1",
+      phone: "08123456789",
+      waTemplate:
+        "Halo {storeName}, saya ingin konfirmasi pesanan web:\nNo. Order: {orderNo}\nNama: {customerName}\nNo. HP: {customerPhone}\n\nDaftar Barang:\n{items}\n\nEstimasi Total: {total}\nCatatan: {note}",
+    },
+  });
+  await prisma.printerSetting.upsert({ where: { id: 1 }, update: {}, create: { id: 1 } });
+
+  // Master contoh
+  const purities = [
+    { code: "SS", percent: 99.99, sellPrice: 1500000 },
+    { code: "S", percent: 91.6, sellPrice: 1400000 },
+    { code: "AA", percent: 75, sellPrice: 1150000 },
+    { code: "A", percent: 66.6, sellPrice: 1000000 },
+  ];
+  for (const p of purities) await prisma.purity.upsert({ where: { code: p.code }, update: {}, create: p });
+
+  for (const c of [
+    { code: "VVIP", name: "VVIP", isMember: true },
+    { code: "VIP", name: "VIP", isMember: true },
+    { code: "UMUM", name: "Umum", isMember: false },
+  ]) await prisma.customerType.upsert({ where: { code: c.code }, update: {}, create: c });
+
+  for (const [code, name] of [
+    ["CC", "Cincin"],
+    ["KL", "Kalung"],
+    ["GL", "Gelang"],
+    ["AT", "Anting"],
+    ["LM", "Logam Mulia"],
+  ]) await prisma.itemType.upsert({ where: { code }, update: {}, create: { code, name } });
+
+  for (const [code, name] of [
+    ["PRW", "Perawatan"],
+    ["PRB", "Perbaikan"],
+    ["CUC", "Cuci"],
+  ]) await prisma.serviceType.upsert({ where: { code }, update: {}, create: { code, name } });
+
+  for (const t of [
+    { code: "BB", name: "Pembelian Konsumen (Buyback)" },
+    { code: "PS", name: "Pembelian Supplier" },
+    { code: "PL", name: "Pembelian Barang Luar" },
+  ]) await prisma.purchaseType.upsert({ where: { code: t.code }, update: {}, create: t });
+
+  for (const [i, [name, type]] of [
+    ["Tunai", "NON_BANK"],
+    ["Transfer", "BANK"],
+    ["Debit", "BANK"],
+    ["QRIS", "NON_BANK"],
+  ].entries()) {
+    const code = `PAY-${String(i + 1).padStart(3, "0")}`;
+    await prisma.paymentMethod.upsert({
+      where: { code },
+      update: {},
+      create: { code, name, type: type as "BANK" | "NON_BANK" },
+    });
+  }
+
+  console.log(`Seed selesai. Login: ${email} / ${password}`);
+}
+
+main().finally(() => prisma.$disconnect());

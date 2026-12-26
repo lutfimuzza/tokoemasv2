@@ -1,0 +1,815 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ============ ENUMS ============
+enum PaymentType {
+  BANK
+  NON_BANK
+}
+
+enum AuditAction {
+  LOGIN
+  LOGOUT
+  CREATE
+  UPDATE
+  DELETE
+  OTHER
+}
+
+enum PrinterType {
+  STANDARD
+  THERMAL
+}
+
+enum SerialStatus {
+  TERSEDIA
+  TERJUAL
+  CUCI_PB
+  CUCI_TOKO
+  RUSAK_LEBUR
+}
+
+enum StockMovementType {
+  MASUK_SUPPLIER
+  MASUK_LAIN
+  MASUK_BUYBACK
+  KELUAR
+  RUSAK_LEBUR
+  CUCI_TOKO
+  SELESAI_CUCI
+  PINDAH_BAKI
+}
+
+enum BuybackSource {
+  NOTA_BARU
+  NOTA_LAMA
+}
+
+enum PurchaseApprovalStatus {
+  PENDING
+  APPROVED
+}
+
+// ============ CABANG & AUTH, ROLE, MENU (ADMINISTRASI) ============
+model Branch {
+  id        String     @id @default(cuid())
+  code      String     @unique @db.VarChar(20)
+  name      String     @db.VarChar(150)
+  address   String?    @db.Text
+  phone     String?    @db.VarChar(30)
+  isActive  Boolean    @default(true)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  users     User[]
+  items     Item[]
+  sales     Sale[]
+  purchases Purchase[]
+  trays     Tray[]
+  movements        StockMovement[]
+  auditLogs        AuditLog[]
+  historyBaseline  InventoryHistoryBaseline?
+  opnameSessions   StockOpnameSession[]
+  services         ServiceOrder[]
+  financeEntries   FinanceEntry[]
+
+  @@map("branches")
+}
+
+model Role {
+  id        String     @id @default(cuid())
+  code      String     @unique @db.VarChar(30)
+  name      String     @db.VarChar(100)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  users     User[]
+  menus     RoleMenu[]
+
+  @@map("roles")
+}
+
+model Menu {
+  id        String     @id @default(cuid())
+  parentId  String?
+  name      String     @db.VarChar(100)
+  icon      String?    @db.VarChar(50)
+  path      String?    @db.VarChar(191)
+  sortOrder Int        @default(0)
+  isActive  Boolean    @default(true)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  parent    Menu?      @relation("MenuTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children  Menu[]     @relation("MenuTree")
+  roles     RoleMenu[]
+
+  @@index([parentId])
+  @@map("menus")
+}
+
+model RoleMenu {
+  roleId String
+  menuId String
+  role   Role   @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  menu   Menu   @relation(fields: [menuId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, menuId])
+  @@map("role_menus")
+}
+
+model User {
+  id        String     @id @default(cuid())
+  name      String     @db.VarChar(100)
+  email     String     @unique @db.VarChar(191)
+  password  String
+  roleId    String
+  branchId  String?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  role      Role            @relation(fields: [roleId], references: [id])
+  branch    Branch?         @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  sales     Sale[]
+  purchases Purchase[]
+  movements      StockMovement[]
+  auditLogs      AuditLog[]
+  opnameSessions StockOpnameSession[]
+  services       ServiceOrder[]
+  financeEntries FinanceEntry[]
+
+  @@index([roleId])
+  @@index([branchId])
+  @@map("users")
+}
+
+model AuditLog {
+  id        String      @id @default(cuid())
+  userId    String?
+  branchId  String?
+  action    AuditAction
+  module    String      @db.VarChar(100)
+  recordId  String?
+  detail    Json?
+  ip        String?     @db.VarChar(64)
+  createdAt DateTime    @default(now())
+
+  user      User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  branch    Branch?     @relation(fields: [branchId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([branchId])
+  @@index([module, createdAt])
+  @@map("audit_logs")
+}
+
+// ============ DATA MASTER ============
+model Purity {
+  id               String   @id @default(cuid())
+  code             String   @unique @db.VarChar(20)
+  percent          Decimal  @db.Decimal(5, 2)
+  sellPrice        Decimal  @db.Decimal(15, 2)
+  laborPerGram     Decimal  @default(0) @db.Decimal(15, 2)
+  deductionPerGram Decimal  @default(0) @db.Decimal(15, 2)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  items            Item[]
+
+  @@map("purities")
+}
+
+model CustomerType {
+  id        String     @id @default(cuid())
+  code      String     @unique @db.VarChar(20)
+  name      String     @db.VarChar(100)
+  isMember  Boolean    @default(false)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  customers Customer[]
+
+  @@map("customer_types")
+}
+
+model ItemType {
+  id        String   @id @default(cuid())
+  code      String   @unique @db.VarChar(20)
+  name      String   @db.VarChar(100)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  items     Item[]
+  services  ServiceOrder[]
+
+  @@map("item_types")
+}
+
+model ServiceType {
+  id        String   @id @default(cuid())
+  code      String   @unique @db.VarChar(20)
+  name      String   @db.VarChar(100)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  services  ServiceOrder[]
+
+  @@map("service_types")
+}
+
+model PurchaseType {
+  id            String          @id @default(cuid())
+  code          String          @unique @db.VarChar(20)
+  name          String          @db.VarChar(100)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  serials       ItemSerial[]
+  movements     StockMovement[]
+  purchases     Purchase[]
+  purchaseItems PurchaseItem[]
+
+  @@map("purchase_types")
+}
+
+model Supplier {
+  id        String          @id @default(cuid())
+  code      String          @unique @db.VarChar(20)
+  name      String          @db.VarChar(150)
+  email     String?         @db.VarChar(191)
+  phone     String?         @db.VarChar(30)
+  address   String?         @db.Text
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  movements StockMovement[]
+
+  @@map("suppliers")
+}
+
+model PaymentMethod {
+  id           String        @id @default(cuid())
+  code         String        @unique @db.VarChar(20)
+  name         String        @db.VarChar(100)
+  type         PaymentType
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  sales           Sale[]
+  salePayments    SalePayment[]
+  services        ServiceOrder[]
+  purchases       Purchase[]
+  financeFrom     FinanceEntry[] @relation("FinanceFromPayment")
+  financeTo       FinanceEntry[] @relation("FinanceToPayment")
+
+  @@map("payment_methods")
+}
+
+model Bank {
+  id            String        @id @default(cuid())
+  code          String        @unique @db.VarChar(20)
+  name          String        @db.VarChar(100)
+  accountNumber String        @db.VarChar(50)
+  accountHolder String        @db.VarChar(100)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  sales         Sale[]
+  services      ServiceOrder[]
+  purchases     Purchase[]
+  financeFrom   FinanceEntry[] @relation("FinanceFromBank")
+  financeTo     FinanceEntry[] @relation("FinanceToBank")
+  salePayments  SalePayment[]
+
+  @@map("banks")
+}
+
+model Location {
+  id        String   @id @default(cuid())
+  code      String   @unique @db.VarChar(20)
+  name      String   @db.VarChar(100)
+  note      String?  @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  trays     Tray[]
+
+  @@map("locations")
+}
+
+model Tray {
+  id         String       @id @default(cuid())
+  branchId   String?
+  code       String       @db.VarChar(20)
+  name       String       @db.VarChar(100)
+  barcode    String       @unique @db.VarChar(50)
+  weight     Decimal      @default(0) @db.Decimal(10, 3)
+  locationId String?
+  note       String?      @db.Text
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+  branch     Branch?      @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  location   Location?    @relation(fields: [locationId], references: [id], onDelete: SetNull)
+  serials     ItemSerial[]
+  opnameTrays StockOpnameTray[]
+  movements   StockMovement[]
+
+  @@unique([branchId, code])
+  @@index([branchId])
+  @@index([locationId])
+  @@map("trays")
+}
+
+// ============ PENGATURAN ============
+model StoreSetting {
+  id          Int      @id @default(1)
+  name        String   @db.VarChar(150)
+  address     String?  @db.Text
+  phone       String?  @db.VarChar(30)
+  email       String?  @db.VarChar(191)
+  sidebarLogo String?  @db.VarChar(255)
+  loginLogo   String?  @db.VarChar(255)
+  favicon     String?  @db.VarChar(255)
+  cmsEnabled  Boolean  @default(false)
+  cmsTitle    String?  @db.VarChar(150)
+  cmsSubtitle String?  @db.VarChar(255)
+  waTemplate  String?  @db.Text
+  updatedAt   DateTime @updatedAt
+
+  @@map("store_settings")
+}
+
+model PrinterSetting {
+  id             Int         @id @default(1)
+  type           PrinterType @default(STANDARD)
+  paperSize      String      @default("A5") @db.VarChar(20)
+  header         String?     @db.Text
+  footer         String?     @db.Text
+  showLogo       Boolean     @default(true)
+  showPurity     Boolean     @default(true)
+  showLabor      Boolean     @default(true)
+  showDiscount   Boolean     @default(true)
+  showItemPhoto  Boolean     @default(false)
+  showSignature  Boolean     @default(true)
+  customWidthMm  Int         @default(210)
+  customHeightMm Int         @default(99)
+  customOffsetX  Int         @default(0)
+  customOffsetY  Int         @default(0)
+  updatedAt      DateTime    @updatedAt
+
+  @@map("printer_settings")
+}
+
+// ============ INVENTORI (STOK BARANG & SERI) ============
+model Item {
+  id          String       @id @default(cuid())
+  branchId    String?
+  code        String       @db.VarChar(50) // [KodeKadar][KodeJenis][Berat5Digit] mis. AAN00500
+  itemTypeId  String
+  purityId    String
+  weight      Decimal      @db.Decimal(10, 3)
+  stock       Int          @default(0) // jumlah seri berstatus TERSEDIA
+  totalWeight Decimal      @default(0) @db.Decimal(12, 3) // stock * weight
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  branch        Branch?         @relation(fields: [branchId], references: [id])
+  itemType      ItemType        @relation(fields: [itemTypeId], references: [id])
+  purity        Purity          @relation(fields: [purityId], references: [id])
+  serials       ItemSerial[]
+  saleItems     SaleItem[]
+  purchaseItems PurchaseItem[]
+  movements     StockMovement[]
+  opnameDaily   StockOpnameDailyItem[]
+
+  @@unique([branchId, code])
+  @@index([branchId])
+  @@index([itemTypeId])
+  @@index([purityId])
+  @@map("items")
+}
+
+model ItemSerial {
+  id             String       @id @default(cuid())
+  itemId         String
+  movementId     String?
+  barcode        String       @unique @db.VarChar(20) // random 5-7 digit
+  model          String       @db.VarChar(150)
+  purchaseTypeId String
+  trayId         String?
+  image          String?      @db.VarChar(255)
+  price          Decimal      @db.Decimal(15, 2) // default dari Purity.sellPrice
+  labor          Decimal      @default(0) @db.Decimal(15, 2) // default dari Purity.laborPerGram
+  status         SerialStatus @default(TERSEDIA)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  item           Item            @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  movement       StockMovement?  @relation("MovementSerials", fields: [movementId], references: [id], onDelete: SetNull)
+  purchaseType   PurchaseType    @relation(fields: [purchaseTypeId], references: [id])
+  tray           Tray?           @relation(fields: [trayId], references: [id], onDelete: SetNull)
+  saleItems      SaleItem[]
+  purchaseItems  PurchaseItem[]
+  movements      StockMovement[]
+
+  @@index([itemId])
+  @@index([movementId])
+  @@index([purchaseTypeId])
+  @@index([trayId])
+  @@index([status])
+  @@map("item_serials")
+}
+
+model StockMovement {
+  id             String            @id @default(cuid())
+  branchId       String?
+  itemId         String
+  serialId       String?
+  trayId         String?
+  supplierId     String?
+  purchaseTypeId String?
+  type           StockMovementType
+  qty            Int               @default(1)
+  weight         Decimal           @db.Decimal(10, 3)
+  pricePerGram   Decimal?          @db.Decimal(15, 2)
+  totalPrice     Decimal?          @db.Decimal(15, 2)
+  fromStatus     SerialStatus?
+  toStatus       SerialStatus?
+  serialPending  Boolean           @default(false)
+  note           String?           @db.VarChar(255)
+  userId         String
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  branch         Branch?           @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  item           Item              @relation(fields: [itemId], references: [id])
+  serial         ItemSerial?       @relation(fields: [serialId], references: [id], onDelete: SetNull)
+  tray           Tray?             @relation(fields: [trayId], references: [id], onDelete: SetNull)
+  supplier       Supplier?         @relation(fields: [supplierId], references: [id], onDelete: SetNull)
+  purchaseType   PurchaseType?     @relation(fields: [purchaseTypeId], references: [id], onDelete: SetNull)
+  user           User              @relation(fields: [userId], references: [id])
+  serials        ItemSerial[]      @relation("MovementSerials")
+
+  @@index([branchId])
+  @@index([itemId])
+  @@index([serialId])
+  @@index([type])
+  @@index([serialPending])
+  @@map("stock_movements")
+}
+
+model InventoryHistoryBaseline {
+  id            String   @id @default(cuid())
+  branchId      String   @unique
+  startedAt     DateTime @default(now())
+  openingWeight Decimal  @default(0) @db.Decimal(12, 3)
+  openingQty    Int      @default(0)
+  createdAt     DateTime @default(now())
+
+  branch        Branch   @relation(fields: [branchId], references: [id], onDelete: Cascade)
+
+  @@map("inventory_history_baselines")
+}
+
+enum StockOpnameType {
+  HARIAN
+  BAKI
+}
+
+enum StockOpnameStatus {
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+model StockOpnameSession {
+  id          String            @id @default(cuid())
+  branchId    String?
+  type        StockOpnameType
+  status      StockOpnameStatus @default(IN_PROGRESS)
+  startedAt   DateTime          @default(now())
+  completedAt DateTime?
+  note        String?           @db.VarChar(255)
+  userId      String
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  branch      Branch?                @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  user        User                   @relation(fields: [userId], references: [id])
+  dailyItems  StockOpnameDailyItem[]
+  trayChecks  StockOpnameTray[]
+  serialScans StockOpnameScan[]
+
+  @@index([branchId])
+  @@index([type, status])
+  @@map("stock_opname_sessions")
+}
+
+model StockOpnameDailyItem {
+  id                String   @id @default(cuid())
+  sessionId         String
+  itemId            String
+  itemCode          String   @db.VarChar(50)
+  snapshotQty       Int
+  snapshotWeight    Decimal  @db.Decimal(12, 3)
+  duringDeltaQty    Int      @default(0)
+  duringDeltaWeight Decimal  @default(0) @db.Decimal(12, 3)
+  expectedQty       Int
+  physicalQty       Int?
+  diffQty           Int?
+  countedAt         DateTime?
+  afterDeltaQty     Int      @default(0)
+  note              String?  @db.VarChar(255)
+
+  session           StockOpnameSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  item              Item               @relation(fields: [itemId], references: [id])
+
+  @@unique([sessionId, itemId])
+  @@index([sessionId])
+  @@map("stock_opname_daily_items")
+}
+
+model StockOpnameTray {
+  id                 String   @id @default(cuid())
+  sessionId          String
+  trayId             String
+  trayCode           String   @db.VarChar(20)
+  trayName           String   @db.VarChar(100)
+  trayWeight         Decimal  @db.Decimal(10, 3)
+  snapshotItemWeight Decimal  @db.Decimal(12, 3)
+  snapshotQty        Int
+  snapshotSerialIds  Json?
+  actualTotalWeight  Decimal? @db.Decimal(12, 3)
+  duringDeltaWeight  Decimal  @default(0) @db.Decimal(12, 3)
+  duringDeltaQty     Int      @default(0)
+  diffWeight         Decimal? @db.Decimal(12, 3)
+  weighedAt          DateTime?
+  afterDeltaWeight   Decimal  @default(0) @db.Decimal(12, 3)
+  afterDeltaQty      Int      @default(0)
+  isProblematic      Boolean  @default(false)
+  audited            Boolean  @default(false)
+
+  session            StockOpnameSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  tray               Tray               @relation(fields: [trayId], references: [id])
+
+  @@unique([sessionId, trayId])
+  @@index([sessionId])
+  @@map("stock_opname_trays")
+}
+
+model StockOpnameScan {
+  id             String   @id @default(cuid())
+  sessionId      String
+  trayId         String
+  barcode        String   @db.VarChar(20)
+  serialId       String?
+  expectedTrayId String?
+  scanResult     String   @db.VarChar(30)
+  scannedAt      DateTime @default(now())
+
+  session        StockOpnameSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, trayId, barcode])
+  @@index([sessionId, trayId])
+  @@map("stock_opname_scans")
+}
+
+// ============ LAYANAN TOKO ============
+enum ServiceStatus {
+  PROSES
+  SELESAI
+  DIAMBIL
+  BATAL
+}
+
+model ServiceOrder {
+  id              String        @id @default(cuid())
+  serviceNo       String        @unique @db.VarChar(40)
+  branchId        String?
+  serviceTypeId   String
+  itemTypeId      String
+  customerId      String?
+  paymentMethodId String
+  bankId          String?
+  userId          String
+  weight          Decimal       @db.Decimal(10, 3)
+  fee             Decimal       @db.Decimal(15, 2)
+  status          ServiceStatus @default(PROSES)
+  photo           String?       @db.VarChar(255)
+  note            String?       @db.VarChar(255)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  branch        Branch?       @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  serviceType   ServiceType   @relation(fields: [serviceTypeId], references: [id])
+  itemType      ItemType      @relation(fields: [itemTypeId], references: [id])
+  customer      Customer?     @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  paymentMethod PaymentMethod @relation(fields: [paymentMethodId], references: [id])
+  bank          Bank?         @relation(fields: [bankId], references: [id], onDelete: SetNull)
+  user          User          @relation(fields: [userId], references: [id])
+
+  @@index([branchId])
+  @@index([status, createdAt])
+  @@index([customerId])
+  @@index([serviceTypeId])
+  @@map("service_orders")
+}
+
+// ============ KEUANGAN & ARUS KAS ============
+enum CashFlowType {
+  MASUK
+  PENARIKAN
+  PENGELUARAN
+  PERPINDAHAN
+}
+
+model FinanceEntry {
+  id                String       @id @default(cuid())
+  entryNo           String       @unique @db.VarChar(40)
+  branchId          String?
+  type              CashFlowType
+  category          String       @db.VarChar(80)
+  paymentMethodId   String
+  bankId            String?
+  toPaymentMethodId String?
+  toBankId          String?
+  amount            Decimal      @db.Decimal(15, 2)
+  date              DateTime     @default(now())
+  note              String?      @db.VarChar(255)
+  userId            String
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  branch          Branch?        @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  paymentMethod   PaymentMethod  @relation("FinanceFromPayment", fields: [paymentMethodId], references: [id])
+  bank            Bank?          @relation("FinanceFromBank", fields: [bankId], references: [id], onDelete: SetNull)
+  toPaymentMethod PaymentMethod? @relation("FinanceToPayment", fields: [toPaymentMethodId], references: [id], onDelete: SetNull)
+  toBank          Bank?          @relation("FinanceToBank", fields: [toBankId], references: [id], onDelete: SetNull)
+  user            User           @relation(fields: [userId], references: [id])
+
+  @@index([branchId])
+  @@index([date])
+  @@index([type])
+  @@index([bankId])
+  @@map("finance_entries")
+}
+
+// ============ CUSTOMER & PENJUALAN (POS) ============
+model Customer {
+  id             String       @id @default(cuid())
+  name           String       @db.VarChar(150)
+  phone          String?      @db.VarChar(30)
+  email          String?      @db.VarChar(191)
+  address        String?      @db.Text
+  customerTypeId String
+  memberNo       String?      @unique @db.VarChar(30)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  customerType   CustomerType @relation(fields: [customerTypeId], references: [id])
+  sales          Sale[]
+  purchases      Purchase[]
+  services       ServiceOrder[]
+
+  @@index([customerTypeId])
+  @@map("customers")
+}
+
+model Sale {
+  id              String        @id @default(cuid())
+  branchId        String?
+  invoiceNo       String        @unique @db.VarChar(40)
+  date            DateTime      @default(now())
+  customerId      String?
+  userId          String
+  paymentMethodId String
+  bankId          String?
+  subtotal        Decimal       @db.Decimal(15, 2)
+  discount        Decimal       @default(0) @db.Decimal(15, 2)
+  total           Decimal       @db.Decimal(15, 2)
+  paidAmount      Decimal       @default(0) @db.Decimal(15, 2)
+  note            String?       @db.VarChar(255)
+  createdAt       DateTime      @default(now())
+
+  branch          Branch?       @relation(fields: [branchId], references: [id])
+  customer        Customer?     @relation(fields: [customerId], references: [id])
+  user            User          @relation(fields: [userId], references: [id])
+  paymentMethod   PaymentMethod @relation(fields: [paymentMethodId], references: [id])
+  bank            Bank?         @relation(fields: [bankId], references: [id])
+  items           SaleItem[]
+  payments        SalePayment[]
+
+  @@index([branchId])
+  @@index([date])
+  @@index([customerId])
+  @@index([userId])
+  @@map("sales")
+}
+
+model SaleItem {
+  id           String      @id @default(cuid())
+  saleId       String
+  itemId       String
+  serialId     String?
+  barcode      String?     @db.VarChar(20)
+  series       String      @db.VarChar(150) // snapshot nama model seri
+  itemCode     String      @db.VarChar(50)
+  purityCode   String      @db.VarChar(20)
+  image        String?     @db.VarChar(255) // foto barang untuk nota
+  weight       Decimal     @db.Decimal(10, 3)
+  qty          Int         @default(1)
+  pricePerGram Decimal     @db.Decimal(15, 2)
+  labor        Decimal     @default(0) @db.Decimal(15, 2)
+  discount     Decimal     @default(0) @db.Decimal(15, 2)
+  subtotal     Decimal     @db.Decimal(15, 2)
+  total        Decimal     @db.Decimal(15, 2)
+
+  sale          Sale           @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  item          Item           @relation(fields: [itemId], references: [id])
+  serial        ItemSerial?    @relation(fields: [serialId], references: [id], onDelete: SetNull)
+  buybackItems  PurchaseItem[]
+
+  @@index([saleId])
+  @@index([itemId])
+  @@index([serialId])
+  @@map("sale_items")
+}
+
+// ============ PEMBELIAN / BUYBACK ============
+model Purchase {
+  id             String         @id @default(cuid())
+  branchId       String?
+  invoiceNo      String         @unique @db.VarChar(40)
+  date           DateTime       @default(now())
+  source         BuybackSource  @default(NOTA_BARU)
+  refInvoiceNo   String?        @db.VarChar(40)
+  purchaseTypeId  String
+  customerId      String?
+  paymentMethodId String?
+  bankId          String?
+  userId          String
+  totalQty       Int            @default(0)
+  totalWeight    Decimal        @default(0) @db.Decimal(12, 3)
+  totalPrice     Decimal        @db.Decimal(15, 2)
+  note           String?        @db.VarChar(255)
+  createdAt      DateTime       @default(now())
+
+  branch         Branch?        @relation(fields: [branchId], references: [id])
+  purchaseType   PurchaseType   @relation(fields: [purchaseTypeId], references: [id])
+  customer       Customer?      @relation(fields: [customerId], references: [id])
+  paymentMethod  PaymentMethod? @relation(fields: [paymentMethodId], references: [id], onDelete: SetNull)
+  bank           Bank?          @relation(fields: [bankId], references: [id], onDelete: SetNull)
+  user           User           @relation(fields: [userId], references: [id])
+  items          PurchaseItem[]
+
+  @@index([branchId])
+  @@index([date])
+  @@index([purchaseTypeId])
+  @@map("purchases")
+}
+
+model PurchaseItem {
+  id              String                 @id @default(cuid())
+  purchaseId      String
+  itemId          String
+  serialId        String?
+  purchaseTypeId  String
+  refSaleItemId   String?
+  barcode         String?                @db.VarChar(20)
+  model           String                 @db.VarChar(150)
+  image           String?                @db.VarChar(255)
+  weight          Decimal                @db.Decimal(10, 3)
+  qty             Int                    @default(1)
+  buyPricePerGram Decimal                @db.Decimal(15, 2)
+  labor           Decimal                @default(0) @db.Decimal(15, 2)
+  deduction       Decimal                @default(0) @db.Decimal(15, 2)
+  subtotal        Decimal                @db.Decimal(15, 2)
+  approvalStatus  PurchaseApprovalStatus @default(PENDING)
+  approvedAt      DateTime?
+
+  purchase        Purchase               @relation(fields: [purchaseId], references: [id], onDelete: Cascade)
+  item            Item                   @relation(fields: [itemId], references: [id])
+  serial          ItemSerial?            @relation(fields: [serialId], references: [id], onDelete: SetNull)
+  purchaseType    PurchaseType           @relation(fields: [purchaseTypeId], references: [id])
+  refSaleItem     SaleItem?              @relation(fields: [refSaleItemId], references: [id], onDelete: SetNull)
+
+  @@index([purchaseId])
+  @@index([itemId])
+  @@index([serialId])
+  @@index([approvalStatus])
+  @@map("purchase_items")
+}
+
+model SalePayment {
+  id              String        @id @default(cuid())
+  saleId          String
+  paymentMethodId String
+  bankId          String?
+  amount          Decimal       @db.Decimal(15, 2)
+
+  sale            Sale          @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  paymentMethod   PaymentMethod @relation(fields: [paymentMethodId], references: [id])
+  bank            Bank?         @relation(fields: [bankId], references: [id])
+
+  @@index([saleId])
+  @@index([paymentMethodId])
+  @@index([bankId])
+  @@map("sale_payments")
+}
