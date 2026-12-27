@@ -18,6 +18,21 @@ const backendDir = path.resolve(__dirname, "..");
 runNode(path.join(backendDir, "node_modules/prisma/build/index.js"), ["generate"], backendDir);
 runNode(path.join(backendDir, "node_modules/typescript/bin/tsc"), [], backendDir);
 
+if (process.env.DATABASE_URL) {
+  try {
+    console.log("==> Sinkronisasi tabel database (prisma db push)...");
+    runNode(path.join(backendDir, "node_modules/prisma/build/index.js"), ["db", "push", "--skip-generate"], backendDir);
+    const tsxCli = path.join(backendDir, "node_modules/tsx/dist/cli.mjs");
+    const seedFile = path.join(backendDir, "prisma/seed.ts");
+    if (fs.existsSync(tsxCli) && fs.existsSync(seedFile)) {
+      console.log("==> Menjalankan seed idempoten (Menu, Role, Superadmin)...");
+      runNode(tsxCli, [seedFile], backendDir);
+    }
+  } catch (err) {
+    console.warn("==> Skip db push/seed saat build (akan otomatis dijalankan saat server start):", err?.message || err);
+  }
+}
+
 if (process.env.SERVE_FRONTEND === "true") {
   const frontendDir = path.resolve(backendDir, "../frontend");
   if (!fs.existsSync(path.join(frontendDir, "package.json"))) {
