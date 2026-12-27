@@ -31,7 +31,7 @@ if (process.env.SERVE_FRONTEND === "true") {
     if (!npmCli) {
       throw new Error("npm-cli.js tidak ditemukan untuk menginstal dependensi frontend.");
     }
-    runNode(npmCli, ["install", "--legacy-peer-deps"], frontendDir);
+    runNode(npmCli, ["install", "--legacy-peer-deps", "--include=dev"], frontendDir);
     runNode(path.join(frontendDir, "node_modules/next/dist/bin/next"), ["build"], frontendDir);
 
     // Salin hasil build frontend ke dalam backend/frontend-app agar ikut ter-publish oleh Hostinger
