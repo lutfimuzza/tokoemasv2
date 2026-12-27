@@ -62,8 +62,26 @@
     <div class="absolute bottom-0 right-0 h-[420px] w-[420px] rounded-full bg-amber-600/10 blur-[140px]"></div>
   </div>
 
+  <!-- Layar Pemeliharaan (tampil jika cmsEnabled = false) -->
+  <section id="maintenance-screen" class="hidden min-h-screen items-center justify-center px-4 py-12">
+    <div class="glass-card mx-auto max-w-lg rounded-3xl p-8 text-center space-y-4">
+      <div class="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-400/30 bg-amber-400/10 text-amber-300">
+        <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86l-7.4 12.82A2 2 0 004.62 19.5h14.76a2 2 0 001.73-2.82l-7.4-12.82a2 2 0 00-3.42 0z"/></svg>
+      </div>
+      <h1 id="maint-title" class="font-display gold-text text-3xl font-bold">Sedang Dalam Pemeliharaan</h1>
+      <p class="text-sm leading-relaxed text-stone-300">
+        Website sedang kami perbarui untuk pengalaman terbaik. Silakan hubungi admin kami melalui WhatsApp untuk informasi produk &amp; layanan.
+      </p>
+      <div class="pt-2">
+        <a id="maint-wa" href="#" target="_blank" class="gold-btn inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-semibold transition">
+          Hubungi via WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- Floating Glass Navbar -->
-  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#070709]/75 backdrop-blur-xl">
+  <header id="site-header" class="sticky top-0 z-40 border-b border-white/10 bg-[#070709]/75 backdrop-blur-xl">
     <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6">
       <a href="#beranda" class="flex items-center gap-3">
         <img id="nav-logo" src="" alt="Logo" class="hidden h-10 w-10 rounded-xl border border-amber-400/30 object-cover shadow-md" />
@@ -213,7 +231,7 @@
     </section>
   </main>
 
-  <footer class="mt-12 border-t border-white/10 py-8 text-center text-xs text-stone-500">
+  <footer id="site-footer" class="mt-12 border-t border-white/10 py-8 text-center text-xs text-stone-500">
     &copy; <span id="year"></span> <span id="footer-name" class="text-stone-300">Gemilang Mas</span>. Crafted for Timeless Value.
   </footer>
 
@@ -396,7 +414,7 @@
         if (e.target.id === "prod-modal") document.getElementById("modal-close").click();
       };
 
-      const res = await fetch(API_ORIGIN + "/api/cms/public");
+      const res = await fetch(API_ORIGIN + "/api/cms/public", { cache: "no-store" });
       const json = await res.json();
       const d = json.data;
       state.data = d;
@@ -434,10 +452,14 @@
       }
 
       if (!d.cmsEnabled) {
-        document.getElementById("banner-section").classList.add("hidden");
-        document.getElementById("hero-fallback").classList.remove("hidden");
-        document.getElementById("product-grid").innerHTML =
-          `<div class="col-span-full rounded-2xl border border-amber-400/20 bg-white/[0.03] p-10 text-center text-sm text-stone-300">Katalog sedang dalam pemeliharaan. Silakan hubungi kami via WhatsApp.</div>`;
+        document.getElementById("site-header").classList.add("hidden");
+        document.getElementById("beranda").classList.add("hidden");
+        document.getElementById("site-footer").classList.add("hidden");
+        document.getElementById("maint-wa").href = waMain;
+        document.getElementById("maint-title").textContent = (d.cmsTitle || d.store?.name || "Toko Mas") + " — Dalam Pemeliharaan";
+        const ms = document.getElementById("maintenance-screen");
+        ms.classList.remove("hidden");
+        ms.classList.add("flex");
         return;
       }
 
