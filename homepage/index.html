@@ -1,87 +1,245 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gemilang Mas — Perhiasan Emas Terpercaya</title>
+  <title>Gemilang Mas — Perhiasan Emas Masa Kini</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    .gold-grad { background: linear-gradient(135deg, #d4a64a 0%, #f3d78a 50%, #b8862d 100%); }
+    :root {
+      --gold-1: #fbe7b2;
+      --gold-2: #d4a64a;
+      --gold-3: #9b6f23;
+    }
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background-color: #070709;
+      color: #f4f1ea;
+    }
+    .font-display { font-family: "Cormorant Garamond", Georgia, serif; }
+    .font-mono-num { font-family: "JetBrains Mono", monospace; }
+    .gold-text {
+      background: linear-gradient(120deg, #fff1c9 0%, #e5bc63 45%, #b68329 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #f3d78a 0%, #d4a64a 55%, #b38028 100%);
+      color: #120f08;
+      box-shadow: 0 8px 28px -6px rgba(212, 166, 74, 0.45);
+    }
+    .gold-btn:hover {
+      filter: brightness(1.07);
+      box-shadow: 0 12px 34px -4px rgba(212, 166, 74, 0.65);
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.045) 0%, rgba(255,255,255,0.015) 100%);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card:hover {
+      border-color: rgba(212, 166, 74, 0.42);
+      box-shadow: 0 20px 45px -20px rgba(212, 166, 74, 0.25);
+    }
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(212, 166, 74, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 166, 74, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
   </style>
 </head>
-<body class="bg-[#fdfaf3] text-stone-800 antialiased">
-  <!-- Navbar -->
-  <header class="sticky top-0 z-40 border-b border-amber-200/70 bg-[#fdfaf3]/90 backdrop-blur">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-      <div class="flex items-center gap-3">
-        <img id="nav-logo" src="" alt="Logo" class="hidden h-9 w-9 rounded-lg object-cover" />
+<body class="relative min-h-screen overflow-x-hidden selection:bg-amber-400/30 selection:text-amber-100">
+  <!-- Ambient Futuristic Aurora & Grid -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="bg-grid absolute inset-0 opacity-60"></div>
+    <div class="absolute -top-48 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-amber-500/15 blur-[130px]"></div>
+    <div class="absolute bottom-0 right-0 h-[420px] w-[420px] rounded-full bg-amber-600/10 blur-[140px]"></div>
+  </div>
+
+  <!-- Floating Glass Navbar -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#070709]/75 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#beranda" class="flex items-center gap-3">
+        <img id="nav-logo" src="" alt="Logo" class="hidden h-10 w-10 rounded-xl border border-amber-400/30 object-cover shadow-md" />
+        <div id="nav-logo-fallback" class="gold-btn grid h-10 w-10 place-items-center rounded-xl text-sm font-bold">GM</div>
         <div>
-          <div id="nav-title" class="text-lg font-bold tracking-tight text-amber-900">Gemilang Mas</div>
-          <div id="nav-sub" class="text-[11px] text-stone-500">Perhiasan Emas Pilihan</div>
+          <div id="nav-title" class="text-base font-bold tracking-wide text-white sm:text-lg">Gemilang Mas</div>
+          <div id="nav-sub" class="text-[11px] text-amber-200/70">Fine Gold &amp; Jewelry</div>
         </div>
-      </div>
-      <nav class="hidden items-center gap-6 text-sm font-medium sm:flex">
-        <a href="#beranda" class="hover:text-amber-700">Beranda</a>
-        <a href="#katalog" class="hover:text-amber-700">Katalog</a>
-        <a href="#tentang" class="hover:text-amber-700">Tentang Kami</a>
-        <a id="nav-wa" href="#kontak" target="_blank" class="gold-grad rounded-full px-4 py-1.5 text-xs font-semibold text-stone-900 shadow-sm">
-          Hubungi WhatsApp
-        </a>
+      </a>
+      <nav class="hidden items-center gap-7 text-xs font-medium tracking-wide text-stone-300 uppercase md:flex">
+        <a href="#beranda" class="transition hover:text-amber-300">Beranda</a>
+        <a href="#keunggulan" class="transition hover:text-amber-300">Keunggulan</a>
+        <a href="#katalog" class="transition hover:text-amber-300">Koleksi</a>
+        <a href="#tentang" class="transition hover:text-amber-300">Tentang Kami</a>
       </nav>
+      <a id="nav-wa" href="#kontak" target="_blank" class="gold-btn inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition">
+        <span>Konsultasi WA</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
     </div>
   </header>
 
-  <main id="beranda" class="mx-auto max-w-6xl space-y-12 px-4 py-6">
-    <!-- Banner Carousel -->
-    <section id="banner-section" class="relative overflow-hidden rounded-3xl border border-amber-200/70 bg-stone-900 shadow-lg">
-      <div id="banner-track" class="flex transition-transform duration-500 ease-out"></div>
-      <button id="banner-prev" class="absolute top-1/2 left-3 -translate-y-1/2 rounded-full bg-black/50 px-3 py-1.5 text-white hover:bg-black/70">&#10094;</button>
-      <button id="banner-next" class="absolute top-1/2 right-3 -translate-y-1/2 rounded-full bg-black/50 px-3 py-1.5 text-white hover:bg-black/70">&#10095;</button>
-      <div id="banner-dots" class="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2"></div>
+  <main id="beranda" class="mx-auto max-w-7xl space-y-16 px-4 py-8 sm:px-6">
+    <!-- Hero / Banner Carousel -->
+    <section id="hero-wrap" class="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#0d0d11] shadow-2xl">
+      <div id="banner-section" class="relative">
+        <div id="banner-track" class="flex transition-transform duration-700 ease-out"></div>
+        <button id="banner-prev" aria-label="Banner sebelumnya" class="absolute top-1/2 left-4 -translate-y-1/2 rounded-full border border-white/15 bg-black/45 px-3.5 py-2 text-sm text-white backdrop-blur-md transition hover:border-amber-400/60 hover:bg-black/70">&#10094;</button>
+        <button id="banner-next" aria-label="Banner berikutnya" class="absolute top-1/2 right-4 -translate-y-1/2 rounded-full border border-white/15 bg-black/45 px-3.5 py-2 text-sm text-white backdrop-blur-md transition hover:border-amber-400/60 hover:bg-black/70">&#10095;</button>
+        <div id="banner-dots" class="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2"></div>
+      </div>
+
+      <!-- Fallback Futuristic Hero jika belum ada banner -->
+      <div id="hero-fallback" class="hidden px-6 py-16 text-center sm:px-12 sm:py-24">
+        <span class="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1 text-[11px] font-semibold tracking-widest text-amber-300 uppercase">
+          Digital Gold Showcase
+        </span>
+        <h1 id="hero-title" class="font-display gold-text mt-4 text-4xl font-bold tracking-tight sm:text-6xl">
+          Kemewahan Emas Presisi &amp; Modern
+        </h1>
+        <p id="hero-desc" class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-stone-300 sm:text-base">
+          Koleksi perhiasan emas pilihan dengan kadar teruji, pencatatan digital transparan, serta kemudahan konsultasi langsung bersama tim kami.
+        </p>
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+          <a href="#katalog" class="gold-btn rounded-full px-6 py-3 text-xs font-semibold tracking-wide uppercase transition">
+            Jelajahi Koleksi
+          </a>
+          <a id="hero-wa" href="#kontak" target="_blank" class="rounded-full border border-white/15 bg-white/5 px-6 py-3 text-xs font-semibold tracking-wide text-white uppercase backdrop-blur transition hover:border-amber-400/50">
+            Hubungi WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Futuristic Trust Pillars -->
+    <section id="keunggulan" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="glass-card rounded-2xl p-5 transition">
+        <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-400/10 text-amber-300">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/></svg>
+        </div>
+        <h3 class="text-sm font-semibold text-white">Kadar Terverifikasi</h3>
+        <p class="mt-1 text-xs leading-relaxed text-stone-400">Setiap perhiasan melalui pengecekan kadar dan timbangan presisi digital.</p>
+      </div>
+      <div class="glass-card rounded-2xl p-5 transition">
+        <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-400/10 text-amber-300">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18M3 12h18M3 17h12"/></svg>
+        </div>
+        <h3 class="text-sm font-semibold text-white">Barcode &amp; Nota Digital</h3>
+        <p class="mt-1 text-xs leading-relaxed text-stone-400">Identitas unik per seri barang dengan riwayat nota yang jelas dan rapi.</p>
+      </div>
+      <div class="glass-card rounded-2xl p-5 transition">
+        <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-400/10 text-amber-300">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        </div>
+        <h3 class="text-sm font-semibold text-white">Jaminan Buyback</h3>
+        <p class="mt-1 text-xs leading-relaxed text-stone-400">Kemudahan jual kembali dan tukar tambah dengan perhitungan transparan.</p>
+      </div>
+      <div class="glass-card rounded-2xl p-5 transition">
+        <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-400/10 text-amber-300">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+        </div>
+        <h3 class="text-sm font-semibold text-white">Layanan WhatsApp Instan</h3>
+        <p class="mt-1 text-xs leading-relaxed text-stone-400">Tanyakan stok, detail foto, maupun harga terkini langsung ke admin toko.</p>
+      </div>
     </section>
 
     <!-- Katalog Produk -->
-    <section id="katalog" class="space-y-5">
-      <div class="flex flex-wrap items-end justify-between gap-3">
+    <section id="katalog" class="space-y-6">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <h2 class="text-2xl font-bold text-stone-900">Katalog Produk</h2>
-          <p class="text-sm text-stone-500">Klik tombol WhatsApp pada produk untuk menanyakan ketersediaan &amp; harga terkini.</p>
+          <span class="text-[11px] font-semibold tracking-[0.2em] text-amber-400 uppercase">Curated Collection</span>
+          <h2 class="font-display mt-1 text-3xl font-bold text-white sm:text-4xl">Katalog Produk Siap Tayang</h2>
+          <p class="mt-1 text-xs text-stone-400 sm:text-sm">Pilih perhiasan favorit Anda dan klik WhatsApp untuk konfirmasi ketersediaan.</p>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <input id="search-input" type="text" placeholder="Cari model, kode, kadar..." class="rounded-xl border border-amber-200 bg-white px-3.5 py-2 text-sm focus:border-amber-500 focus:outline-none" />
-          <select id="type-filter" class="rounded-xl border border-amber-200 bg-white px-3 py-2 text-sm focus:border-amber-500 focus:outline-none">
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="relative">
+            <svg class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-stone-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="search-input" type="text" placeholder="Cari model, kode, kadar..." class="w-56 rounded-full border border-white/15 bg-white/5 py-2 pr-4 pl-10 text-xs text-white placeholder-stone-400 backdrop-blur focus:border-amber-400/60 focus:outline-none sm:w-64" />
+          </div>
+          <select id="type-filter" class="rounded-full border border-white/15 bg-[#121217] px-4 py-2 text-xs text-white focus:border-amber-400/60 focus:outline-none">
             <option value="">Semua Jenis</option>
           </select>
+          <span id="catalog-count" class="font-mono-num rounded-full border border-amber-400/25 bg-amber-400/10 px-3 py-1.5 text-[11px] text-amber-200">0 item</span>
         </div>
       </div>
-      <div id="product-grid" class="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"></div>
+
+      <div id="product-grid" class="grid gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        <div class="col-span-full rounded-2xl border border-white/10 bg-white/[0.02] p-12 text-center text-sm text-stone-400">
+          Memuat koleksi perhiasan...
+        </div>
+      </div>
     </section>
 
-    <!-- Tentang Kami / Company Profile -->
-    <section id="tentang" class="grid gap-6 rounded-3xl border border-amber-200/70 bg-white p-6 shadow-sm md:grid-cols-2 md:p-8">
-      <div class="space-y-3">
-        <h2 class="text-2xl font-bold text-stone-900">Tentang Kami</h2>
-        <p id="about-text" class="whitespace-pre-line text-sm leading-relaxed text-stone-600"></p>
+    <!-- Tentang Kami & Kontak Bento -->
+    <section id="tentang" class="grid gap-6 rounded-[2rem] border border-white/10 bg-gradient-to-br from-white/[0.05] to-white/[0.01] p-6 backdrop-blur-xl md:grid-cols-12 md:p-10">
+      <div class="space-y-4 md:col-span-7">
+        <span class="text-[11px] font-semibold tracking-[0.2em] text-amber-400 uppercase">Company Profile</span>
+        <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">Tentang Kami</h2>
+        <p id="about-text" class="whitespace-pre-line text-sm leading-relaxed text-stone-300 sm:text-base"></p>
       </div>
-      <div id="kontak" class="space-y-3 rounded-2xl bg-amber-50/70 p-5 text-sm">
-        <h3 class="font-bold text-amber-950">Informasi Toko &amp; Lokasi</h3>
-        <div><span class="text-stone-500">Alamat:</span> <span id="store-address" class="font-medium">-</span></div>
-        <div><span class="text-stone-500">Jam Operasional:</span> <span id="store-hours" class="font-medium">-</span></div>
-        <div><span class="text-stone-500">Instagram:</span> <span id="store-ig" class="font-medium">-</span></div>
-        <div class="flex flex-wrap gap-2 pt-2">
-          <a id="btn-wa-main" href="#" target="_blank" class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700">Chat WhatsApp</a>
-          <a id="btn-maps" href="#" target="_blank" class="hidden rounded-xl border border-amber-300 bg-white px-4 py-2 text-xs font-semibold text-amber-900 hover:bg-amber-50">Buka Google Maps</a>
+      <div id="kontak" class="flex flex-col justify-between space-y-5 rounded-2xl border border-amber-400/20 bg-black/40 p-6 md:col-span-5">
+        <div class="space-y-3 text-sm">
+          <h3 class="text-base font-bold text-amber-200">Informasi &amp; Kunjungan Toko</h3>
+          <div>
+            <div class="text-[11px] tracking-wider text-stone-400 uppercase">Alamat</div>
+            <div id="store-address" class="mt-0.5 text-stone-100">-</div>
+          </div>
+          <div>
+            <div class="text-[11px] tracking-wider text-stone-400 uppercase">Jam Operasional</div>
+            <div id="store-hours" class="mt-0.5 text-stone-100">-</div>
+          </div>
+          <div>
+            <div class="text-[11px] tracking-wider text-stone-400 uppercase">Instagram</div>
+            <div id="store-ig" class="mt-0.5 text-amber-300">-</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2.5 pt-2">
+          <a id="btn-wa-main" href="#" target="_blank" class="gold-btn inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition">
+            Chat WhatsApp
+          </a>
+          <a id="btn-maps" href="#" target="_blank" class="hidden rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-white transition hover:border-amber-400/50">
+            Google Maps
+          </a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-amber-200/60 py-6 text-center text-xs text-stone-500">
-    &copy; <span id="year"></span> <span id="footer-name">Gemilang Mas</span>. All rights reserved.
+  <footer class="mt-12 border-t border-white/10 py-8 text-center text-xs text-stone-500">
+    &copy; <span id="year"></span> <span id="footer-name" class="text-stone-300">Gemilang Mas</span>. Crafted for Timeless Value.
   </footer>
 
+  <!-- Modal Detail Produk -->
+  <div id="prod-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-md">
+    <div class="relative w-full max-w-xl overflow-hidden rounded-3xl border border-white/15 bg-[#121216] shadow-2xl">
+      <button id="modal-close" class="absolute top-4 right-4 z-10 rounded-full border border-white/15 bg-black/60 px-3 py-1 text-xs text-white hover:bg-black">Tutup</button>
+      <div class="grid sm:grid-cols-2">
+        <div class="aspect-square bg-black/50">
+          <img id="modal-img" src="" alt="" class="h-full w-full object-cover" />
+        </div>
+        <div class="flex flex-col justify-between p-6 space-y-4">
+          <div class="space-y-2">
+            <div id="modal-code" class="font-mono-num text-xs text-amber-300"></div>
+            <h3 id="modal-title" class="font-display text-2xl font-bold text-white"></h3>
+            <div id="modal-specs" class="text-xs text-stone-300"></div>
+            <p id="modal-desc" class="text-xs leading-relaxed text-stone-400"></p>
+            <div id="modal-price" class="gold-text pt-2 text-xl font-bold"></div>
+          </div>
+          <a id="modal-wa" href="#" target="_blank" class="gold-btn block w-full rounded-xl py-2.5 text-center text-xs font-semibold transition">
+            Tanya Produk via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // Sesuaikan API_ORIGIN ke URL backend ERP Anda saat deploy di Hostinger
     const API_ORIGIN = location.hostname === "localhost" || location.hostname === "127.0.0.1"
       ? "http://localhost:4000"
       : "https://erp.gemilangmas.com";
@@ -120,31 +278,34 @@
 
     function renderBanners(banners) {
       const sec = document.getElementById("banner-section");
+      const fb = document.getElementById("hero-fallback");
       const track = document.getElementById("banner-track");
       const dots = document.getElementById("banner-dots");
       if (!banners.length) {
         sec.classList.add("hidden");
+        fb.classList.remove("hidden");
         return;
       }
       sec.classList.remove("hidden");
+      fb.classList.add("hidden");
       track.innerHTML = banners.map((b) => `
-        <div class="relative min-w-full aspect-[16/7] sm:aspect-[16/6]">
+        <div class="relative min-w-full aspect-[16/8] sm:aspect-[16/6.5]">
           <img src="${asset(b.image)}" alt="${b.title || "Banner"}" class="h-full w-full object-cover" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex items-end p-6 sm:p-10">
-            <div class="text-white space-y-1 max-w-xl">
-              ${b.title ? `<h1 class="text-xl sm:text-3xl font-bold">${b.title}</h1>` : ""}
-              ${b.subtitle ? `<p class="text-xs sm:text-sm text-stone-200">${b.subtitle}</p>` : ""}
+          <div class="absolute inset-0 flex items-end bg-gradient-to-t from-[#070709] via-[#070709]/35 to-transparent p-6 sm:p-12">
+            <div class="max-w-2xl space-y-2">
+              ${b.title ? `<h1 class="font-display gold-text text-2xl font-bold sm:text-5xl">${b.title}</h1>` : ""}
+              ${b.subtitle ? `<p class="text-xs text-stone-200 sm:text-base">${b.subtitle}</p>` : ""}
             </div>
           </div>
         </div>
       `).join("");
-      dots.innerHTML = banners.map((_, i) => `<button data-i="${i}" class="h-2.5 w-2.5 rounded-full bg-white/50"></button>`).join("");
+      dots.innerHTML = banners.map((_, i) => `<button data-i="${i}" class="h-2 rounded-full transition-all"></button>`).join("");
 
       const go = (idx) => {
         state.slide = (idx + banners.length) % banners.length;
         track.style.transform = `translateX(-${state.slide * 100}%)`;
         [...dots.children].forEach((el, i) => {
-          el.className = "h-2.5 rounded-full transition-all " + (i === state.slide ? "w-6 bg-amber-400" : "w-2.5 bg-white/50");
+          el.className = "h-2 rounded-full transition-all " + (i === state.slide ? "w-7 bg-amber-400" : "w-2 bg-white/40");
         });
       };
       document.getElementById("banner-prev").onclick = () => go(state.slide - 1);
@@ -153,6 +314,21 @@
       go(0);
       if (state.timer) clearInterval(state.timer);
       if (banners.length > 1) state.timer = setInterval(() => go(state.slide + 1), 5000);
+    }
+
+    function openDetail(p) {
+      const est = Number(p.item?.weight || 0) * Number(p.price || 0) + Number(p.labor || 0);
+      document.getElementById("modal-img").src = asset(p.image) || "";
+      document.getElementById("modal-code").textContent = `${p.item?.code || ""} · Barcode ${p.barcode}`;
+      document.getElementById("modal-title").textContent = p.model || "-";
+      document.getElementById("modal-specs").textContent =
+        `${p.item?.itemType?.name || ""} · ${Number(p.item?.weight || 0)} g · Kadar ${p.item?.purity?.code || ""} (${Number(p.item?.purity?.percent || 0)}%)`;
+      document.getElementById("modal-desc").textContent = p.cmsDescription || "Perhiasan emas pilihan siap dikonsultasikan melalui WhatsApp.";
+      document.getElementById("modal-price").textContent = rupiah(est);
+      document.getElementById("modal-wa").href = buildWaLink(p);
+      const modal = document.getElementById("prod-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
     }
 
     function renderProducts() {
@@ -169,59 +345,75 @@
           (p.item?.purity?.code || "").toLowerCase().includes(q)
         );
       });
+      document.getElementById("catalog-count").textContent = `${list.length} item`;
       if (!list.length) {
-        grid.innerHTML = `<div class="col-span-full rounded-2xl border border-dashed p-8 text-center text-sm text-stone-500">Belum ada produk yang cocok.</div>`;
+        grid.innerHTML = `<div class="col-span-full rounded-2xl border border-dashed border-white/15 p-10 text-center text-sm text-stone-400">Belum ada produk yang cocok dengan filter.</div>`;
         return;
       }
-      grid.innerHTML = list.map((p) => {
+      grid.innerHTML = list.map((p, idx) => {
         const est = Number(p.item?.weight || 0) * Number(p.price || 0) + Number(p.labor || 0);
         return `
-          <div class="flex flex-col overflow-hidden rounded-2xl border border-amber-200/70 bg-white shadow-sm">
-            <div class="aspect-square bg-stone-100">
-              ${p.image ? `<img src="${asset(p.image)}" alt="${p.model}" class="h-full w-full object-cover" />` : `<div class="grid h-full place-items-center text-xs text-stone-400">Tanpa Foto</div>`}
-            </div>
-            <div class="flex flex-1 flex-col justify-between p-4 space-y-3">
-              <div>
-                <div class="text-xs font-mono text-stone-400">${p.item?.code || ""} · ${p.barcode}</div>
-                <h3 class="font-semibold text-stone-900">${p.model}</h3>
-                <div class="mt-1 text-xs text-stone-500">${p.item?.itemType?.name || ""} · ${Number(p.item?.weight || 0)} g · Kadar ${p.item?.purity?.code || ""}</div>
-                ${p.cmsDescription ? `<p class="mt-1 text-xs text-stone-500 line-clamp-2">${p.cmsDescription}</p>` : ""}
-                <div class="mt-1.5 text-sm font-bold text-amber-800">${rupiah(est)}</div>
+          <div class="glass-card group flex flex-col overflow-hidden rounded-2xl transition duration-300">
+            <button type="button" data-idx="${idx}" class="prod-open relative aspect-square overflow-hidden bg-black/40 text-left">
+              ${p.image
+                ? `<img src="${asset(p.image)}" alt="${p.model}" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />`
+                : `<div class="grid h-full place-items-center text-xs text-stone-500">Tanpa Foto</div>`}
+              <div class="absolute top-2.5 left-2.5 flex gap-1.5">
+                <span class="font-mono-num rounded-full border border-amber-400/30 bg-black/65 px-2.5 py-0.5 text-[10px] font-semibold text-amber-200 backdrop-blur">${Number(p.item?.weight || 0)} g</span>
+                <span class="font-mono-num rounded-full border border-white/15 bg-black/65 px-2.5 py-0.5 text-[10px] text-stone-200 backdrop-blur">${p.item?.purity?.code || "-"}</span>
               </div>
-              <a href="${buildWaLink(p)}" target="_blank" class="block w-full rounded-xl bg-emerald-600 py-2 text-center text-xs font-semibold text-white hover:bg-emerald-700">
+            </button>
+            <div class="flex flex-1 flex-col justify-between space-y-3 p-4">
+              <div>
+                <div class="font-mono-num text-[11px] text-stone-400">${p.item?.code || ""} · ${p.barcode}</div>
+                <h3 class="mt-0.5 line-clamp-1 text-base font-semibold text-white">${p.model}</h3>
+                <div class="text-xs text-stone-400">${p.item?.itemType?.name || ""}</div>
+                ${p.cmsDescription ? `<p class="mt-1 line-clamp-2 text-xs text-stone-400">${p.cmsDescription}</p>` : ""}
+                <div class="gold-text mt-2 text-base font-bold">${rupiah(est)}</div>
+              </div>
+              <a href="${buildWaLink(p)}" target="_blank" class="gold-btn block w-full rounded-xl py-2 text-center text-xs font-semibold transition">
                 Tanya via WhatsApp
               </a>
             </div>
           </div>
         `;
       }).join("");
+      grid.querySelectorAll(".prod-open").forEach((btn) => {
+        btn.addEventListener("click", () => openDetail(list[Number(btn.dataset.idx)]));
+      });
     }
 
     async function init() {
       document.getElementById("year").textContent = new Date().getFullYear();
+      document.getElementById("modal-close").onclick = () => {
+        const m = document.getElementById("prod-modal");
+        m.classList.add("hidden");
+        m.classList.remove("flex");
+      };
+      document.getElementById("prod-modal").onclick = (e) => {
+        if (e.target.id === "prod-modal") document.getElementById("modal-close").click();
+      };
+
       const res = await fetch(API_ORIGIN + "/api/cms/public");
       const json = await res.json();
       const d = json.data;
       state.data = d;
 
-      if (!d.cmsEnabled) {
-        document.getElementById("banner-section").classList.add("hidden");
-        document.getElementById("product-grid").innerHTML =
-          `<div class="col-span-full rounded-2xl border border-amber-200 bg-white p-8 text-center text-sm text-stone-600">Katalog sedang dalam pemeliharaan. Silakan hubungi kami melalui WhatsApp.</div>`;
-        return;
-      }
-
       document.title = d.cmsTitle || d.store?.name || "Gemilang Mas";
       document.getElementById("nav-title").textContent = d.cmsTitle || d.store?.name || "Gemilang Mas";
-      document.getElementById("nav-sub").textContent = d.cmsSubtitle || "";
+      document.getElementById("nav-sub").textContent = d.cmsSubtitle || "Fine Gold & Jewelry";
+      document.getElementById("hero-title").textContent = d.cmsTitle || "Kemewahan Emas Presisi & Modern";
+      document.getElementById("hero-desc").textContent = d.cmsSubtitle || "Koleksi perhiasan emas pilihan dengan kadar terjamin.";
       document.getElementById("footer-name").textContent = d.store?.name || "Gemilang Mas";
       if (d.store?.sidebarLogo) {
         const logo = document.getElementById("nav-logo");
         logo.src = asset(d.store.sidebarLogo);
         logo.classList.remove("hidden");
+        document.getElementById("nav-logo-fallback").classList.add("hidden");
       }
       const waMain = "https://wa.me/" + normalizeWa(d.cmsWhatsapp || d.store?.phone);
       document.getElementById("nav-wa").href = waMain;
+      document.getElementById("hero-wa").href = waMain;
       document.getElementById("btn-wa-main").href = waMain;
       document.getElementById("about-text").textContent = d.cmsAbout || d.cmsSubtitle || "Toko perhiasan emas terpercaya dengan kadar terjamin.";
       document.getElementById("store-address").textContent = d.store?.address || "-";
@@ -231,6 +423,14 @@
         const m = document.getElementById("btn-maps");
         m.href = d.cmsMapUrl;
         m.classList.remove("hidden");
+      }
+
+      if (!d.cmsEnabled) {
+        document.getElementById("banner-section").classList.add("hidden");
+        document.getElementById("hero-fallback").classList.remove("hidden");
+        document.getElementById("product-grid").innerHTML =
+          `<div class="col-span-full rounded-2xl border border-amber-400/20 bg-white/[0.03] p-10 text-center text-sm text-stone-300">Katalog sedang dalam pemeliharaan. Silakan hubungi kami via WhatsApp.</div>`;
+        return;
       }
 
       const sel = document.getElementById("type-filter");
@@ -248,7 +448,8 @@
     }
 
     init().catch(() => {
-      document.getElementById("product-grid").innerHTML = `<div class="col-span-full text-center text-sm text-rose-600">Gagal memuat katalog dari server ERP.</div>`;
+      document.getElementById("product-grid").innerHTML =
+        `<div class="col-span-full rounded-2xl border border-rose-500/30 bg-rose-500/10 p-8 text-center text-sm text-rose-300">Gagal memuat katalog dari server ERP.</div>`;
     });
   </script>
 </body>
