@@ -8,71 +8,86 @@
   <link id="site-apple-icon" rel="apple-touch-icon" href="https://erp.gemilangmas.com/icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --ease-cine: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --gold-1: #fff6db;
+      --gold-2: #ecc873;
+      --gold-3: #b98327;
     }
-    body {
-      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      background-color: #050507;
-      color: #f4f1ea;
+    * { box-sizing: border-box; }
+    html, body {
+      background-color: #030305;
+      color: #f5f2eb;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      overflow-x: hidden;
     }
-    .font-display { font-family: "Cormorant Garamond", Georgia, serif; }
-    .font-mono-num { font-family: "JetBrains Mono", monospace; }
+    .font-serif-lux { font-family: "Cormorant Garamond", Georgia, serif; }
+    .font-cinzel { font-family: "Cinzel", Georgia, serif; }
+    .font-mono-hud { font-family: "JetBrains Mono", monospace; }
 
-    /* Liquid Gold Text & Shimmer */
-    .gold-text {
-      background: linear-gradient(110deg, #fff5d6 0%, #e7be64 38%, #b37d24 65%, #fff0c2 100%);
-      background-size: 200% auto;
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #050507; }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 166, 74, 0.35); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(212, 166, 74, 0.65); }
+
+    /* Liquid Gold Typography */
+    .gold-gradient-text {
+      background: linear-gradient(115deg, #fff7e0 0%, #f1cf7a 32%, #b98225 60%, #ffeab5 85%, #fff7e0 100%);
+      background-size: 220% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: goldShimmer 7s linear infinite;
+      animation: goldFlow 8s linear infinite;
     }
-    @keyframes goldShimmer {
-      to { background-position: 200% center; }
+    @keyframes goldFlow {
+      to { background-position: 220% center; }
     }
 
-    .gold-btn {
+    /* Futuristic Primary Button */
+    .btn-cyber-gold {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, #f6dc93 0%, #d4a64a 52%, #a8741e 100%);
-      color: #120e06;
-      box-shadow: 0 10px 30px -8px rgba(212, 166, 74, 0.5);
-      transition: transform 0.35s var(--ease-cine), box-shadow 0.35s var(--ease-cine), filter 0.35s ease;
+      background: linear-gradient(135deg, #fae29c 0%, #d4a64a 52%, #9e6b16 100%);
+      color: #0c0904;
+      font-weight: 700;
+      box-shadow: 0 0 0 1px rgba(255, 232, 168, 0.4), 0 14px 36px -10px rgba(212, 166, 74, 0.55);
+      transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s var(--ease-out-expo);
     }
-    .gold-btn::after {
+    .btn-cyber-gold::before {
       content: "";
       position: absolute;
       inset: 0;
-      transform: translateX(-120%) skewX(-20deg);
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
-      transition: transform 0.7s var(--ease-cine);
+      transform: translateX(-130%) skewX(-22deg);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+      transition: transform 0.75s var(--ease-out-expo);
     }
-    .gold-btn:hover {
+    .btn-cyber-gold:hover {
       transform: translateY(-2px);
-      box-shadow: 0 16px 38px -6px rgba(212, 166, 74, 0.7);
+      box-shadow: 0 0 0 1px rgba(255, 240, 194, 0.7), 0 20px 44px -8px rgba(212, 166, 74, 0.75);
     }
-    .gold-btn:hover::after {
-      transform: translateX(120%) skewX(-20deg);
+    .btn-cyber-gold:hover::before {
+      transform: translateX(130%) skewX(-22deg);
     }
 
-    /* Spotlight Mouse-Tracking Glass Card */
-    .spotlight-card {
+    /* Glass & Spotlight Architecture */
+    .glass-panel {
       position: relative;
-      background: linear-gradient(180deg, rgba(255,255,255,0.048) 0%, rgba(255,255,255,0.014) 100%);
-      backdrop-filter: blur(20px);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.012) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: transform 0.45s var(--ease-cine), border-color 0.4s ease, box-shadow 0.45s var(--ease-cine);
+      transition: transform 0.5s var(--ease-out-expo), border-color 0.4s ease, box-shadow 0.5s var(--ease-out-expo);
     }
-    .spotlight-card::before {
+    .glass-panel::before {
       content: "";
       position: absolute;
       inset: -1px;
       border-radius: inherit;
       padding: 1px;
-      background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(243, 215, 138, 0.45), transparent 65%);
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(245, 212, 128, 0.55), transparent 62%);
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
@@ -80,282 +95,449 @@
       pointer-events: none;
       transition: opacity 0.35s ease;
     }
-    .spotlight-card:hover::before { opacity: 1; }
-    .spotlight-card:hover {
-      box-shadow: 0 24px 50px -24px rgba(212, 166, 74, 0.32);
+    .glass-panel:hover::before { opacity: 1; }
+    .glass-panel:hover {
+      border-color: rgba(236, 200, 115, 0.28);
+      box-shadow: 0 28px 60px -28px rgba(212, 166, 74, 0.32);
     }
 
-    /* Scroll Reveal Choreography */
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px) scale(0.985);
-      transition: opacity 0.8s var(--ease-cine), transform 0.8s var(--ease-cine);
+    /* 3D Tilt Wrapper */
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
     }
-    .reveal.in {
+
+    /* Architectural Noise + Grid */
+    .cyber-grid {
+      background-image:
+        linear-gradient(to right, rgba(236, 200, 115, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(236, 200, 115, 0.05) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 100%);
+    }
+
+    /* Reveal Choreography */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(36px) scale(0.98);
+      filter: blur(6px);
+      transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo), filter 0.9s var(--ease-out-expo);
+    }
+    .reveal-up.in {
       opacity: 1;
       transform: translateY(0) scale(1);
+      filter: blur(0);
     }
 
-    /* Ken Burns Banner Motion */
-    @keyframes kenBurns {
-      0% { transform: scale(1); }
-      100% { transform: scale(1.07); }
+    /* Ken Burns + Slide */
+    @keyframes kenBurnsSlow {
+      0% { transform: scale(1.0); }
+      100% { transform: scale(1.09); }
     }
-    .banner-active-img {
-      animation: kenBurns 7s ease-out forwards;
-    }
+    .slide-zoom { animation: kenBurnsSlow 7s ease-out forwards; }
 
-    /* Marquee Ticker */
-    @keyframes marquee {
+    /* Marquee */
+    @keyframes marqueeScroll {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
-    .marquee-track {
+    .marquee-loop {
       display: flex;
       width: max-content;
-      animation: marquee 28s linear infinite;
+      animation: marqueeScroll 32s linear infinite;
     }
-    .marquee-track:hover { animation-play-state: paused; }
+    .marquee-loop:hover { animation-play-state: paused; }
 
-    /* Floating Orbit Emblem */
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-10px) rotate(3deg); }
+    /* Orbit Rings */
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    @keyframes spinRev { to { transform: rotate(-360deg); } }
+    .orbit-cw { animation: spinSlow 28s linear infinite; }
+    .orbit-ccw { animation: spinRev 22s linear infinite; }
+
+    /* Preloader Curtain */
+    #preloader {
+      transition: opacity 0.7s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
     }
-    .float-slow { animation: floatSlow 6s ease-in-out infinite; }
+    #preloader.done {
+      opacity: 0;
+      transform: translateY(-20px);
+      pointer-events: none;
+    }
 
-    .bg-grid {
-      background-image:
-        linear-gradient(to right, rgba(212, 166, 74, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(212, 166, 74, 0.045) 1px, transparent 1px);
-      background-size: 56px 56px;
+    /* Cursor Halo (Desktop) */
+    #cursor-halo {
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 420px;
+      height: 420px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(236, 200, 115, 0.11) 0%, rgba(236, 200, 115, 0.03) 40%, transparent 70%);
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      transition: opacity 0.3s ease;
+    }
+    @media (pointer: coarse) {
+      #cursor-halo { display: none; }
     }
   </style>
 </head>
-<body class="relative min-h-screen overflow-x-hidden selection:bg-amber-400/30 selection:text-amber-100">
-  <!-- Top Scroll Progress Line -->
-  <div id="scroll-progress" class="fixed top-0 left-0 z-50 h-[2px] w-0 bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 transition-[width] duration-75"></div>
+<body class="relative min-h-screen selection:bg-amber-400/30 selection:text-amber-100">
+  <!-- Cinematic Preloader -->
+  <div id="preloader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#030305]">
+    <div class="relative flex h-20 w-20 items-center justify-center">
+      <div class="orbit-cw absolute inset-0 rounded-full border border-amber-400/30 border-t-amber-300"></div>
+      <div class="orbit-ccw absolute inset-2 rounded-full border border-white/10 border-b-amber-400/70"></div>
+      <span class="font-cinzel gold-gradient-text text-lg font-bold tracking-widest">GM</span>
+    </div>
+    <div class="mt-5 font-mono-hud text-[10px] tracking-[0.35em] text-amber-200/70 uppercase">
+      Initializing Luxury Vault
+    </div>
+  </div>
 
-  <!-- Ambient Futuristic Aurora & Grid -->
+  <!-- Top Scroll Progress -->
+  <div id="scroll-progress" class="fixed top-0 left-0 z-50 h-[2px] w-0 bg-gradient-to-r from-amber-100 via-amber-400 to-amber-600"></div>
+
+  <!-- Ambient Particle Canvas & Cursor Halo -->
+  <canvas id="gold-particles" class="pointer-events-none fixed inset-0 z-0 opacity-65"></canvas>
+  <div id="cursor-halo" class="opacity-0"></div>
+
+  <!-- Deep Futuristic Background -->
   <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-    <div class="bg-grid absolute inset-0 opacity-60"></div>
-    <div class="absolute -top-56 left-1/2 h-[560px] w-[920px] -translate-x-1/2 rounded-full bg-amber-500/15 blur-[150px]"></div>
-    <div class="absolute top-1/3 -left-32 h-[380px] w-[380px] rounded-full bg-amber-400/10 blur-[140px]"></div>
-    <div class="absolute bottom-0 right-0 h-[440px] w-[440px] rounded-full bg-amber-600/10 blur-[150px]"></div>
+    <div class="cyber-grid absolute inset-0"></div>
+    <div class="absolute -top-64 left-1/2 h-[640px] w-[1080px] -translate-x-1/2 rounded-full bg-amber-500/15 blur-[170px]"></div>
+    <div class="absolute top-[40%] -left-44 h-[420px] w-[420px] rounded-full bg-amber-400/10 blur-[160px]"></div>
+    <div class="absolute -bottom-32 right-0 h-[500px] w-[500px] rounded-full bg-amber-600/10 blur-[170px]"></div>
   </div>
 
   <!-- Layar Pemeliharaan (tampil jika cmsEnabled = false) -->
-  <section id="maintenance-screen" class="hidden min-h-screen items-center justify-center px-4 py-12">
-    <div class="spotlight-card mx-auto max-w-lg rounded-3xl p-8 text-center space-y-5">
-      <div class="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-2xl border border-amber-400/30 bg-amber-400/10 text-amber-300">
-        <svg class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86l-7.4 12.82A2 2 0 004.62 19.5h14.76a2 2 0 001.73-2.82l-7.4-12.82a2 2 0 00-3.42 0z"/></svg>
+  <section id="maintenance-screen" class="relative z-10 hidden min-h-screen items-center justify-center px-4 py-12">
+    <div class="glass-panel mx-auto max-w-lg rounded-[2rem] p-8 text-center space-y-6 sm:p-10">
+      <div class="relative mx-auto flex h-20 w-20 items-center justify-center">
+        <div class="orbit-cw absolute inset-0 rounded-full border border-amber-400/35 border-t-amber-300"></div>
+        <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-400/30 bg-amber-400/10 text-amber-300">
+          <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86l-7.4 12.82A2 2 0 004.62 19.5h14.76a2 2 0 001.73-2.82l-7.4-12.82a2 2 0 00-3.42 0z"/></svg>
+        </div>
       </div>
-      <h1 id="maint-title" class="font-display gold-text text-3xl font-bold sm:text-4xl">Sedang Dalam Pemeliharaan</h1>
+      <div class="space-y-2">
+        <div class="font-mono-hud text-[10px] tracking-[0.28em] text-amber-400 uppercase">System Maintenance</div>
+        <h1 id="maint-title" class="font-serif-lux gold-gradient-text text-3xl font-bold sm:text-4xl">Sedang Dalam Pemeliharaan</h1>
+      </div>
       <p class="text-sm leading-relaxed text-stone-300">
-        Website sedang kami perbarui untuk pengalaman terbaik. Silakan hubungi admin kami melalui WhatsApp untuk informasi produk &amp; layanan.
+        Website sedang kami tingkatkan untuk pengalaman terbaik. Hubungi admin kami melalui WhatsApp untuk informasi stok, kadar, maupun pemesanan.
       </p>
-      <div class="pt-2">
-        <a id="maint-wa" href="#" target="_blank" class="gold-btn inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-semibold">
+      <div class="pt-1">
+        <a id="maint-wa" href="#" target="_blank" class="btn-cyber-gold inline-flex items-center gap-2 rounded-full px-7 py-3 text-xs tracking-wider uppercase">
           Hubungi via WhatsApp &rarr;
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Floating Glass Navbar -->
-  <header id="site-header" class="sticky top-0 z-40 border-b border-white/10 bg-[#050507]/70 backdrop-blur-2xl transition-all">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6">
+  <!-- Floating Pill Navbar -->
+  <header id="site-header" class="fixed top-4 right-0 left-0 z-40 px-4 transition-all duration-500">
+    <div id="nav-pill" class="mx-auto flex max-w-6xl items-center justify-between rounded-full border border-white/10 bg-[#07070b]/75 px-4 py-2.5 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-2xl sm:px-6">
       <a href="#beranda" class="group flex items-center gap-3">
-        <img id="nav-logo" src="" alt="Logo" class="hidden h-10 w-10 rounded-xl border border-amber-400/35 object-cover shadow-md transition duration-300 group-hover:scale-105" />
-        <div id="nav-logo-fallback" class="gold-btn grid h-10 w-10 place-items-center rounded-xl text-sm font-bold">GM</div>
-        <div>
-          <div id="nav-title" class="text-base font-bold tracking-wide text-white sm:text-lg">Gemilang Mas</div>
-          <div id="nav-sub" class="text-[11px] text-amber-200/70">Fine Gold &amp; Jewelry</div>
+        <img id="nav-logo" src="" alt="Logo" class="hidden h-9 w-9 rounded-full border border-amber-400/40 object-cover transition duration-300 group-hover:scale-105" />
+        <div id="nav-logo-fallback" class="btn-cyber-gold grid h-9 w-9 place-items-center rounded-full font-cinzel text-xs">GM</div>
+        <div class="leading-tight">
+          <div id="nav-title" class="text-sm font-bold tracking-wide text-white sm:text-base">Gemilang Mas</div>
+          <div id="nav-sub" class="text-[10px] tracking-wider text-amber-200/70">Fine Gold &amp; Jewelry</div>
         </div>
       </a>
-      <nav class="hidden items-center gap-8 text-[11px] font-semibold tracking-[0.16em] text-stone-300 uppercase md:flex">
+
+      <nav class="hidden items-center gap-7 text-[11px] font-medium tracking-[0.18em] text-stone-300 uppercase md:flex">
         <a href="#beranda" class="transition hover:text-amber-300">Beranda</a>
         <a href="#keunggulan" class="transition hover:text-amber-300">Keunggulan</a>
         <a href="#katalog" class="transition hover:text-amber-300">Koleksi</a>
-        <a href="#tentang" class="transition hover:text-amber-300">Tentang Kami</a>
+        <a href="#tentang" class="transition hover:text-amber-300">Atelier</a>
       </nav>
-      <a id="nav-wa" href="#kontak" target="_blank" class="gold-btn inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold">
+
+      <a id="nav-wa" href="#kontak" target="_blank" class="btn-cyber-gold inline-flex items-center gap-2 rounded-full px-4 py-2 text-[11px] tracking-wider uppercase sm:px-5">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-950 animate-pulse"></span>
         <span>Konsultasi WA</span>
-        <span aria-hidden="true">&rarr;</span>
       </a>
     </div>
   </header>
 
-  <main id="beranda" class="mx-auto max-w-7xl space-y-20 px-4 py-8 sm:px-6">
-    <!-- Hero / Banner Carousel -->
-    <section id="hero-wrap" class="reveal in relative overflow-hidden rounded-[2.2rem] border border-white/10 bg-[#0b0b0f] shadow-[0_30px_80px_-30px_rgba(212,166,74,0.28)]">
-      <div id="banner-section" class="relative">
-        <div id="banner-track" class="flex transition-transform duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)]"></div>
-        <button id="banner-prev" aria-label="Banner sebelumnya" class="absolute top-1/2 left-4 -translate-y-1/2 rounded-full border border-white/15 bg-black/45 px-3.5 py-2 text-sm text-white backdrop-blur-md transition hover:scale-105 hover:border-amber-400/60">&#10094;</button>
-        <button id="banner-next" aria-label="Banner berikutnya" class="absolute top-1/2 right-4 -translate-y-1/2 rounded-full border border-white/15 bg-black/45 px-3.5 py-2 text-sm text-white backdrop-blur-md transition hover:scale-105 hover:border-amber-400/60">&#10095;</button>
-        <div id="banner-dots" class="absolute bottom-5 left-1/2 flex -translate-x-1/2 gap-2"></div>
+  <main id="beranda" class="relative z-10">
+    <!-- FULL-BLEED FUTURISTIC HERO -->
+    <section id="hero-wrap" class="relative min-h-[92vh] w-full overflow-hidden pt-20">
+      <!-- Dynamic Banner Carousel -->
+      <div id="banner-section" class="relative h-[86vh] min-h-[540px] w-full">
+        <div id="banner-track" class="flex h-full transition-transform duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)]"></div>
+
+        <!-- HUD Controls -->
+        <div class="pointer-events-none absolute inset-x-0 bottom-8 z-20 mx-auto flex max-w-7xl items-end justify-between px-4 sm:px-8">
+          <div class="pointer-events-auto flex items-center gap-3 rounded-full border border-white/15 bg-black/55 px-4 py-2 backdrop-blur-xl">
+            <span id="slide-counter" class="font-mono-hud text-xs text-amber-300">01 / 01</span>
+            <div id="banner-dots" class="flex items-center gap-1.5"></div>
+          </div>
+          <div class="pointer-events-auto flex items-center gap-2">
+            <button id="banner-prev" aria-label="Banner sebelumnya" class="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-black/55 text-sm text-white backdrop-blur-xl transition hover:border-amber-400/60 hover:text-amber-300">&#10094;</button>
+            <button id="banner-next" aria-label="Banner berikutnya" class="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-black/55 text-sm text-white backdrop-blur-xl transition hover:border-amber-400/60 hover:text-amber-300">&#10095;</button>
+          </div>
+        </div>
       </div>
 
-      <!-- Fallback Futuristic Hero -->
-      <div id="hero-fallback" class="hidden relative overflow-hidden px-6 py-16 sm:px-14 sm:py-24">
-        <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full border border-amber-400/20 opacity-50 float-slow"></div>
-        <div class="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full border border-amber-300/15 opacity-60"></div>
-        <div class="mx-auto max-w-3xl text-center">
-          <span class="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1 text-[11px] font-semibold tracking-[0.22em] text-amber-300 uppercase">
-            <span class="h-1.5 w-1.5 rounded-full bg-amber-400 animate-ping"></span>
-            Digital Gold Flagship
-          </span>
-          <h1 id="hero-title" class="font-display gold-text mt-5 text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
-            Kemewahan Emas Presisi &amp; Modern
-          </h1>
-          <p id="hero-desc" class="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-stone-300 sm:text-base">
-            Koleksi perhiasan emas pilihan dengan kadar teruji, pencatatan digital transparan, serta kemudahan konsultasi langsung bersama tim kami.
-          </p>
-          <div class="mt-9 flex flex-wrap justify-center gap-3.5">
-            <a href="#katalog" class="gold-btn rounded-full px-7 py-3 text-xs font-semibold tracking-wider uppercase">
-              Jelajahi Koleksi
-            </a>
-            <a id="hero-wa" href="#kontak" target="_blank" class="rounded-full border border-white/15 bg-white/5 px-7 py-3 text-xs font-semibold tracking-wider text-white uppercase backdrop-blur transition hover:border-amber-400/50 hover:bg-white/10">
-              Hubungi WhatsApp
-            </a>
+      <!-- Asymmetric Futuristic Fallback Hero (when no banners) -->
+      <div id="hero-fallback" class="hidden mx-auto flex min-h-[82vh] max-w-7xl items-center px-4 py-12 sm:px-8">
+        <div class="grid w-full items-center gap-12 lg:grid-cols-12">
+          <div class="space-y-7 lg:col-span-7">
+            <div class="inline-flex items-center gap-2.5 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1.5 text-[11px] font-mono-hud tracking-[0.22em] text-amber-300 uppercase">
+              <span class="h-2 w-2 rounded-full bg-amber-400 animate-ping"></span>
+              Next-Gen Gold Atelier
+            </div>
+
+            <h1 id="hero-title" class="font-serif-lux gold-gradient-text text-5xl leading-[1.02] font-bold tracking-tight sm:text-7xl lg:text-[5.2rem]">
+              Kemewahan Emas Presisi &amp; Modern
+            </h1>
+
+            <p id="hero-desc" class="max-w-xl text-sm leading-relaxed text-stone-300 sm:text-base">
+              Koleksi perhiasan emas pilihan dengan kadar teruji, identitas barcode digital per seri, serta konsultasi instan langsung bersama tim ahli kami.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#katalog" class="btn-cyber-gold rounded-full px-8 py-3.5 text-xs tracking-[0.16em] uppercase">
+                Eksplorasi Koleksi &rarr;
+              </a>
+              <a id="hero-wa" href="#kontak" target="_blank" class="rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-xs font-semibold tracking-[0.16em] text-white uppercase backdrop-blur transition hover:border-amber-400/50 hover:bg-white/10">
+                Konsultasi WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive 3D Holographic Vault Card -->
+          <div class="lg:col-span-5">
+            <div class="glass-panel tilt-card relative mx-auto max-w-md overflow-hidden rounded-[2.2rem] p-7 sm:p-8">
+              <div class="orbit-cw pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full border border-dashed border-amber-400/25"></div>
+              <div class="orbit-ccw pointer-events-none absolute -bottom-16 -left-16 h-44 w-44 rounded-full border border-amber-300/15"></div>
+
+              <div class="relative space-y-6">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono-hud text-[10px] tracking-[0.26em] text-amber-300 uppercase">Digital Gold Passport</span>
+                  <span class="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-0.5 font-mono-hud text-[10px] text-emerald-300">LIVE SYNC</span>
+                </div>
+
+                <div class="rounded-2xl border border-amber-400/20 bg-black/50 p-5">
+                  <div class="font-mono-hud text-[10px] tracking-widest text-stone-400 uppercase">Koleksi Siap Tayang</div>
+                  <div id="hero-live-count" class="font-cinzel gold-gradient-text mt-1 text-4xl font-bold">00</div>
+                  <div class="mt-2 text-xs text-stone-400">Terverifikasi kadar, berat, &amp; seri barcode unik.</div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 font-mono-hud text-xs">
+                  <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+                    <div class="text-[10px] text-stone-400 uppercase">Verifikasi</div>
+                    <div class="mt-1 font-semibold text-amber-200">100% Presisi</div>
+                  </div>
+                  <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+                    <div class="text-[10px] text-stone-400 uppercase">Buyback</div>
+                    <div class="mt-1 font-semibold text-amber-200">Nota Digital</div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Infinite Motion Marquee -->
-    <div class="reveal overflow-hidden rounded-full border border-white/10 bg-white/[0.02] py-3 backdrop-blur">
-      <div class="marquee-track flex items-center gap-10 text-[11px] font-semibold tracking-[0.25em] text-amber-200/80 uppercase">
-        <span>Kadar Teruji &amp; Presisi</span><span class="text-amber-500">&#10022;</span>
-        <span>Barcode &amp; Nota Digital</span><span class="text-amber-500">&#10022;</span>
-        <span>Jaminan Buyback Transparan</span><span class="text-amber-500">&#10022;</span>
-        <span>Konsultasi Instan WhatsApp</span><span class="text-amber-500">&#10022;</span>
-        <span>Koleksi Emas Pilihan</span><span class="text-amber-500">&#10022;</span>
-        <span>Kadar Teruji &amp; Presisi</span><span class="text-amber-500">&#10022;</span>
-        <span>Barcode &amp; Nota Digital</span><span class="text-amber-500">&#10022;</span>
-        <span>Jaminan Buyback Transparan</span><span class="text-amber-500">&#10022;</span>
-        <span>Konsultasi Instan WhatsApp</span><span class="text-amber-500">&#10022;</span>
-        <span>Koleksi Emas Pilihan</span><span class="text-amber-500">&#10022;</span>
+    <!-- Infinite Telemetry Ribbon -->
+    <div class="border-y border-white/10 bg-white/[0.02] py-3.5 backdrop-blur-xl">
+      <div class="marquee-loop flex items-center gap-10 font-mono-hud text-[11px] tracking-[0.28em] text-amber-200/80 uppercase">
+        <span>Verified Gold Purity</span><span class="text-amber-500">&#10022;</span>
+        <span>Unique Barcode Registry</span><span class="text-amber-500">&#10022;</span>
+        <span>Transparent Buyback Guarantee</span><span class="text-amber-500">&#10022;</span>
+        <span>Direct WhatsApp Concierge</span><span class="text-amber-500">&#10022;</span>
+        <span>Curated Fine Jewelry</span><span class="text-amber-500">&#10022;</span>
+        <span>Verified Gold Purity</span><span class="text-amber-500">&#10022;</span>
+        <span>Unique Barcode Registry</span><span class="text-amber-500">&#10022;</span>
+        <span>Transparent Buyback Guarantee</span><span class="text-amber-500">&#10022;</span>
+        <span>Direct WhatsApp Concierge</span><span class="text-amber-500">&#10022;</span>
+        <span>Curated Fine Jewelry</span><span class="text-amber-500">&#10022;</span>
       </div>
     </div>
 
-    <!-- Futuristic Trust Pillars -->
-    <section id="keunggulan" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="spotlight-card reveal rounded-2xl p-6">
-        <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-400/10 text-amber-300">
-          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/></svg>
-        </div>
-        <h3 class="text-sm font-semibold text-white">Kadar Terverifikasi</h3>
-        <p class="mt-1.5 text-xs leading-relaxed text-stone-400">Setiap perhiasan melalui pengecekan kadar dan timbangan presisi digital.</p>
-      </div>
-      <div class="spotlight-card reveal rounded-2xl p-6" style="transition-delay: 80ms">
-        <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-400/10 text-amber-300">
-          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18M3 12h18M3 17h12"/></svg>
-        </div>
-        <h3 class="text-sm font-semibold text-white">Barcode &amp; Nota Digital</h3>
-        <p class="mt-1.5 text-xs leading-relaxed text-stone-400">Identitas unik per seri barang dengan riwayat nota yang jelas dan rapi.</p>
-      </div>
-      <div class="spotlight-card reveal rounded-2xl p-6" style="transition-delay: 160ms">
-        <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-400/10 text-amber-300">
-          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-        </div>
-        <h3 class="text-sm font-semibold text-white">Jaminan Buyback</h3>
-        <p class="mt-1.5 text-xs leading-relaxed text-stone-400">Kemudahan jual kembali dan tukar tambah dengan perhitungan transparan.</p>
-      </div>
-      <div class="spotlight-card reveal rounded-2xl p-6" style="transition-delay: 240ms">
-        <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-400/10 text-amber-300">
-          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
-        </div>
-        <h3 class="text-sm font-semibold text-white">Layanan WhatsApp Instan</h3>
-        <p class="mt-1.5 text-xs leading-relaxed text-stone-400">Tanyakan stok, detail foto, maupun harga terkini langsung ke admin toko.</p>
-      </div>
-    </section>
-
-    <!-- Katalog Produk -->
-    <section id="katalog" class="reveal space-y-6">
-      <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-        <div>
-          <span class="text-[11px] font-semibold tracking-[0.22em] text-amber-400 uppercase">Curated Collection</span>
-          <h2 class="font-display mt-1 text-3xl font-bold text-white sm:text-5xl">Katalog Produk Siap Tayang</h2>
-          <p class="mt-1.5 text-xs text-stone-400 sm:text-sm">Pilih perhiasan favorit Anda untuk melihat detail atau langsung konsultasi via WhatsApp.</p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2.5">
-          <div class="relative">
-            <svg class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-stone-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input id="search-input" type="text" placeholder="Cari model, kode, kadar..." class="w-56 rounded-full border border-white/15 bg-white/5 py-2 pr-4 pl-10 text-xs text-white placeholder-stone-400 backdrop-blur transition focus:border-amber-400/60 focus:outline-none sm:w-64" />
-          </div>
-          <span id="catalog-count" class="font-mono-num rounded-full border border-amber-400/25 bg-amber-400/10 px-3.5 py-2 text-[11px] text-amber-200">0 item</span>
-        </div>
-      </div>
-
-      <!-- Pill Filter Jenis Barang -->
-      <div id="type-pills" class="flex gap-2 overflow-x-auto pb-1"></div>
-
-      <div id="product-grid" class="grid gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-        <div class="col-span-full rounded-2xl border border-white/10 bg-white/[0.02] p-12 text-center text-sm text-stone-400">
-          Memuat koleksi perhiasan...
-        </div>
-      </div>
-    </section>
-
-    <!-- Tentang Kami & Kontak Bento -->
-    <section id="tentang" class="spotlight-card reveal grid gap-8 rounded-[2.2rem] p-6 md:grid-cols-12 md:p-10">
-      <div class="space-y-4 md:col-span-7">
-        <span class="text-[11px] font-semibold tracking-[0.22em] text-amber-400 uppercase">Company Profile</span>
-        <h2 class="font-display text-3xl font-bold text-white sm:text-5xl">Tentang Kami</h2>
-        <p id="about-text" class="whitespace-pre-line text-sm leading-relaxed text-stone-300 sm:text-base"></p>
-      </div>
-      <div id="kontak" class="flex flex-col justify-between space-y-5 rounded-2xl border border-amber-400/20 bg-black/50 p-6 md:col-span-5">
-        <div class="space-y-3.5 text-sm">
-          <h3 class="text-base font-bold text-amber-200">Informasi &amp; Kunjungan Toko</h3>
+    <div class="mx-auto max-w-7xl space-y-24 px-4 py-16 sm:px-8">
+      <!-- BENTO ARCHITECTURE: THE GEMILANG STANDARD -->
+      <section id="keunggulan" class="space-y-8">
+        <div class="reveal-up flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <div class="text-[11px] tracking-wider text-stone-400 uppercase">Alamat</div>
-            <div id="store-address" class="mt-0.5 text-stone-100">-</div>
+            <span class="font-mono-hud text-[11px] tracking-[0.26em] text-amber-400 uppercase">01 // Architecture of Trust</span>
+            <h2 class="font-serif-lux mt-1 text-4xl font-bold text-white sm:text-5xl">Standar Kemewahan Masa Depan</h2>
           </div>
-          <div>
-            <div class="text-[11px] tracking-wider text-stone-400 uppercase">Jam Operasional</div>
-            <div id="store-hours" class="mt-0.5 text-stone-100">-</div>
+          <p class="max-w-md text-xs leading-relaxed text-stone-400 sm:text-sm">
+            Menggabungkan keahlian perhiasan emas klasik dengan pencatatan inventori digital real-time.
+          </p>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-12">
+          <!-- Large Feature Bento -->
+          <div class="glass-panel tilt-card reveal-up relative overflow-hidden rounded-3xl p-7 md:col-span-6 md:row-span-2 flex flex-col justify-between">
+            <div class="orbit-cw pointer-events-none absolute -right-14 -bottom-14 h-56 w-56 rounded-full border border-amber-400/20"></div>
+            <div class="space-y-4">
+              <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-400/30 bg-amber-400/10 text-amber-300">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/></svg>
+              </span>
+              <div class="font-mono-hud text-[10px] tracking-[0.25em] text-amber-300/80 uppercase">Precision Assay</div>
+              <h3 class="font-serif-lux text-3xl font-bold text-white">Kadar &amp; Timbangan Terverifikasi</h3>
+              <p class="max-w-md text-sm leading-relaxed text-stone-300">
+                Setiap gram emas diuji kadarnya secara akurat dan tercatat langsung ke sistem ERP, menjamin keaslian serta nilai investasi jangka panjang Anda.
+              </p>
+            </div>
+            <div class="mt-8 flex items-center gap-3 font-mono-hud text-xs text-amber-200/80">
+              <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+              <span>Digital Weight &amp; Purity Telemetry</span>
+            </div>
           </div>
-          <div>
-            <div class="text-[11px] tracking-wider text-stone-400 uppercase">Instagram</div>
-            <div id="store-ig" class="mt-0.5 text-amber-300">-</div>
+
+          <!-- Wide Top Right Bento -->
+          <div class="glass-panel tilt-card reveal-up rounded-3xl p-6 md:col-span-6" style="transition-delay: 80ms">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <div class="font-mono-hud text-[10px] tracking-[0.24em] text-amber-300/80 uppercase">Serial Identity</div>
+                <h3 class="mt-1 text-lg font-bold text-white">Barcode Unik &amp; Nota Digital</h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-stone-400">Setiap unit perhiasan memiliki seri barcode tersendiri untuk pelacakan riwayat nota yang rapi dan aman.</p>
+              </div>
+              <div class="shrink-0 rounded-xl border border-amber-400/25 bg-amber-400/10 p-3 text-amber-300">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18M3 12h18M3 17h12"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Right Split 1 -->
+          <div class="glass-panel tilt-card reveal-up rounded-3xl p-6 md:col-span-3" style="transition-delay: 140ms">
+            <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-400/10 text-amber-300">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            </div>
+            <h3 class="text-sm font-bold text-white">Jaminan Buyback</h3>
+            <p class="mt-1 text-xs leading-relaxed text-stone-400">Jual kembali &amp; tukar tambah dengan kalkulasi transparan.</p>
+          </div>
+
+          <!-- Bottom Right Split 2 -->
+          <div class="glass-panel tilt-card reveal-up rounded-3xl p-6 md:col-span-3" style="transition-delay: 200ms">
+            <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-400/10 text-amber-300">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+            </div>
+            <h3 class="text-sm font-bold text-white">Concierge WA</h3>
+            <p class="mt-1 text-xs leading-relaxed text-stone-400">Tanya stok, foto detail, &amp; harga terkini secara instan.</p>
           </div>
         </div>
-        <div class="flex flex-wrap gap-2.5 pt-2">
-          <a id="btn-wa-main" href="#" target="_blank" class="gold-btn inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold">
-            Chat WhatsApp
-          </a>
-          <a id="btn-maps" href="#" target="_blank" class="hidden rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-white transition hover:border-amber-400/50">
-            Google Maps
-          </a>
+      </section>
+
+      <!-- KATALOG PRODUK FUTURISTIK -->
+      <section id="katalog" class="space-y-7">
+        <div class="reveal-up flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+          <div>
+            <span class="font-mono-hud text-[11px] tracking-[0.26em] text-amber-400 uppercase">02 // Curated Vault</span>
+            <h2 class="font-serif-lux mt-1 text-4xl font-bold text-white sm:text-5xl">Koleksi Siap Tayang</h2>
+            <p class="mt-1.5 text-xs text-stone-400 sm:text-sm">Klik kartu untuk inspeksi detail atau langsung konsultasi ke WhatsApp admin.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="relative">
+              <svg class="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-amber-300/70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="search-input" type="text" placeholder="Cari model, kode, kadar..." class="w-60 rounded-full border border-white/15 bg-white/[0.04] py-2.5 pr-4 pl-11 text-xs text-white placeholder-stone-400 backdrop-blur-xl transition focus:border-amber-400/60 focus:outline-none sm:w-72" />
+            </div>
+            <span id="catalog-count" class="font-mono-hud rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-2.5 text-[11px] text-amber-200">0 item</span>
+          </div>
         </div>
-      </div>
-    </section>
+
+        <!-- Animated Pill Filters -->
+        <div id="type-pills" class="reveal-up flex gap-2 overflow-x-auto pb-1"></div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="col-span-full rounded-3xl border border-white/10 bg-white/[0.02] p-14 text-center font-mono-hud text-xs tracking-wider text-stone-400 uppercase">
+            Menghubungkan ke brankas katalog...
+          </div>
+        </div>
+      </section>
+
+      <!-- ATELIER / TENTANG KAMI & CONCIERGE -->
+      <section id="tentang" class="glass-panel reveal-up relative overflow-hidden rounded-[2.4rem] p-7 sm:p-10 lg:p-12">
+        <div class="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-amber-500/10 blur-[100px]"></div>
+        <div class="grid gap-10 lg:grid-cols-12">
+          <div class="flex flex-col justify-between space-y-6 lg:col-span-7">
+            <div class="space-y-4">
+              <span class="font-mono-hud text-[11px] tracking-[0.26em] text-amber-400 uppercase">03 // The Atelier</span>
+              <h2 class="font-serif-lux gold-gradient-text text-4xl font-bold sm:text-5xl">Tentang Kami</h2>
+              <p id="about-text" class="whitespace-pre-line text-sm leading-relaxed text-stone-300 sm:text-base"></p>
+            </div>
+            <div class="flex flex-wrap gap-3 font-mono-hud text-[11px] text-stone-400">
+              <span class="rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5">Trusted Craftsmanship</span>
+              <span class="rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5">Real-Time Inventory</span>
+            </div>
+          </div>
+
+          <div id="kontak" class="flex flex-col justify-between space-y-6 rounded-3xl border border-amber-400/25 bg-black/60 p-6 backdrop-blur-xl lg:col-span-5">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-amber-200">Concierge &amp; Kunjungan</h3>
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-0.5 font-mono-hud text-[10px] text-emerald-300">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  ONLINE
+                </span>
+              </div>
+              <div class="space-y-3 text-sm">
+                <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-3.5">
+                  <div class="font-mono-hud text-[10px] tracking-wider text-stone-400 uppercase">Alamat Toko</div>
+                  <div id="store-address" class="mt-1 text-stone-100">-</div>
+                </div>
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-3.5">
+                    <div class="font-mono-hud text-[10px] tracking-wider text-stone-400 uppercase">Jam Operasional</div>
+                    <div id="store-hours" class="mt-1 text-xs text-stone-100">-</div>
+                  </div>
+                  <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-3.5">
+                    <div class="font-mono-hud text-[10px] tracking-wider text-stone-400 uppercase">Instagram</div>
+                    <div id="store-ig" class="mt-1 text-xs text-amber-300">-</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5">
+              <a id="btn-wa-main" href="#" target="_blank" class="btn-cyber-gold inline-flex flex-1 items-center justify-center gap-2 rounded-2xl px-4 py-3 text-xs tracking-wider uppercase">
+                Chat WhatsApp &rarr;
+              </a>
+              <a id="btn-maps" href="#" target="_blank" class="hidden rounded-2xl border border-white/15 bg-white/[0.05] px-4 py-3 text-xs font-semibold text-white transition hover:border-amber-400/50">
+                Google Maps
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <footer id="site-footer" class="mt-12 border-t border-white/10 py-8 text-center text-xs text-stone-500">
-    &copy; <span id="year"></span> <span id="footer-name" class="text-stone-300">Gemilang Mas</span>. Crafted for Timeless Value.
+  <footer id="site-footer" class="relative z-10 border-t border-white/10 bg-black/40 py-8 text-center font-mono-hud text-[11px] tracking-wider text-stone-500">
+    &copy; <span id="year"></span> <span id="footer-name" class="text-amber-200/90">Gemilang Mas</span> &mdash; Engineered for Timeless Value.
   </footer>
 
   <!-- Modal Detail Produk -->
-  <div id="prod-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-lg transition-opacity">
-    <div id="prod-modal-box" class="relative w-full max-w-xl scale-95 overflow-hidden rounded-3xl border border-white/15 bg-[#101015] opacity-0 shadow-2xl transition-all duration-300">
-      <button id="modal-close" class="absolute top-4 right-4 z-10 rounded-full border border-white/15 bg-black/65 px-3.5 py-1.5 text-xs text-white transition hover:bg-black">Tutup</button>
+  <div id="prod-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-xl transition-opacity">
+    <div id="prod-modal-box" class="relative w-full max-w-2xl scale-95 overflow-hidden rounded-[2rem] border border-amber-400/25 bg-[#0c0c12] opacity-0 shadow-[0_30px_90px_-20px_rgba(212,166,74,0.45)] transition-all duration-300">
+      <button id="modal-close" class="absolute top-4 right-4 z-10 rounded-full border border-white/15 bg-black/70 px-3.5 py-1.5 font-mono-hud text-[11px] text-white transition hover:border-amber-400/60 hover:bg-black">ESC / Tutup</button>
       <div class="grid sm:grid-cols-2">
-        <div class="aspect-square bg-black/50">
+        <div class="relative aspect-square bg-black/60">
           <img id="modal-img" src="" alt="" class="h-full w-full object-cover" />
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0c0c12] via-transparent to-transparent sm:hidden"></div>
         </div>
-        <div class="flex flex-col justify-between space-y-4 p-6">
-          <div class="space-y-2">
-            <div id="modal-code" class="font-mono-num text-xs text-amber-300"></div>
-            <h3 id="modal-title" class="font-display text-2xl font-bold text-white"></h3>
-            <div id="modal-specs" class="text-xs text-stone-300"></div>
+        <div class="flex flex-col justify-between space-y-5 p-6 sm:p-7">
+          <div class="space-y-2.5">
+            <div id="modal-code" class="font-mono-hud text-[11px] text-amber-300"></div>
+            <h3 id="modal-title" class="font-serif-lux text-3xl font-bold text-white"></h3>
+            <div id="modal-specs" class="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 font-mono-hud text-[11px] text-stone-300"></div>
             <p id="modal-desc" class="text-xs leading-relaxed text-stone-400"></p>
-            <div id="modal-price" class="gold-text pt-2 text-xl font-bold"></div>
+            <div class="pt-2">
+              <div class="font-mono-hud text-[10px] tracking-widest text-stone-400 uppercase">Estimasi Nilai</div>
+              <div id="modal-price" class="gold-gradient-text font-cinzel text-2xl font-bold"></div>
+            </div>
           </div>
-          <a id="modal-wa" href="#" target="_blank" class="gold-btn block w-full rounded-xl py-2.5 text-center text-xs font-semibold">
-            Tanya Produk via WhatsApp
+          <a id="modal-wa" href="#" target="_blank" class="btn-cyber-gold block w-full rounded-2xl py-3 text-center text-xs tracking-wider uppercase">
+            Tanya Produk via WhatsApp &rarr;
           </a>
         </div>
       </div>
@@ -369,13 +551,72 @@
 
     let state = { data: null, slide: 0, timer: null, selectedType: "" };
 
-    // Scroll Progress & Reveal Observer
+    // Dismiss Preloader
+    function hidePreloader() {
+      const p = document.getElementById("preloader");
+      if (p && !p.classList.contains("done")) p.classList.add("done");
+    }
+
+    // Gold Particle Canvas
+    (function initParticles() {
+      const canvas = document.getElementById("gold-particles");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+      const count = Math.min(48, Math.floor((w * h) / 36000));
+      const dots = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.6 + 0.5,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: -Math.random() * 0.35 - 0.08,
+        a: Math.random() * 0.55 + 0.15,
+      }));
+      window.addEventListener("resize", () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (const d of dots) {
+          d.x += d.vx;
+          d.y += d.vy;
+          if (d.y < -10) { d.y = h + 10; d.x = Math.random() * w; }
+          if (d.x < -10) d.x = w + 10;
+          if (d.x > w + 10) d.x = -10;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(241, 207, 122, ${d.a})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+    })();
+
+    // Cursor Halo
+    const halo = document.getElementById("cursor-halo");
+    window.addEventListener("mousemove", (e) => {
+      if (!halo) return;
+      halo.style.opacity = "1";
+      halo.style.left = e.clientX + "px";
+      halo.style.top = e.clientY + "px";
+    }, { passive: true });
+
+    // Scroll Progress & Navbar Compact
     window.addEventListener("scroll", () => {
       const h = document.documentElement;
       const pct = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
       document.getElementById("scroll-progress").style.width = pct + "%";
+      const pill = document.getElementById("nav-pill");
+      if (pill) {
+        pill.classList.toggle("border-amber-400/25", h.scrollTop > 40);
+        pill.classList.toggle("bg-[#07070b]/90", h.scrollTop > 40);
+      }
     }, { passive: true });
 
+    // Reveal Observer
     const revealObs = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) {
@@ -383,16 +624,29 @@
           revealObs.unobserve(e.target);
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.08 });
 
-    function attachSpotlight(root = document) {
-      root.querySelectorAll(".spotlight-card").forEach((card) => {
-        if (card.dataset.spotBound) return;
-        card.dataset.spotBound = "1";
+    // Spotlight + Subtle 3D Tilt
+    function bindInteractiveCards(root = document) {
+      root.querySelectorAll(".glass-panel").forEach((card) => {
+        if (card.dataset.bound) return;
+        card.dataset.bound = "1";
         card.addEventListener("mousemove", (e) => {
           const r = card.getBoundingClientRect();
-          card.style.setProperty("--mx", (e.clientX - r.left) + "px");
-          card.style.setProperty("--my", (e.clientY - r.top) + "px");
+          const x = e.clientX - r.left;
+          const y = e.clientY - r.top;
+          card.style.setProperty("--mx", x + "px");
+          card.style.setProperty("--my", y + "px");
+          if (card.classList.contains("tilt-card")) {
+            const rx = ((y / r.height) - 0.5) * -6;
+            const ry = ((x / r.width) - 0.5) * 6;
+            card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+          }
+        });
+        card.addEventListener("mouseleave", () => {
+          if (card.classList.contains("tilt-card")) {
+            card.style.transform = "";
+          }
         });
       });
     }
@@ -432,6 +686,7 @@
       const fb = document.getElementById("hero-fallback");
       const track = document.getElementById("banner-track");
       const dots = document.getElementById("banner-dots");
+      const counter = document.getElementById("slide-counter");
       if (!banners.length) {
         sec.classList.add("hidden");
         fb.classList.remove("hidden");
@@ -440,26 +695,38 @@
       sec.classList.remove("hidden");
       fb.classList.add("hidden");
       track.innerHTML = banners.map((b) => `
-        <div class="relative min-w-full overflow-hidden aspect-[16/8] sm:aspect-[16/6.5]">
+        <div class="relative h-full min-w-full overflow-hidden">
           <img src="${asset(b.image)}" alt="${b.title || "Banner"}" class="banner-img h-full w-full object-cover" />
-          <div class="absolute inset-0 flex items-end bg-gradient-to-t from-[#050507] via-[#050507]/35 to-transparent p-6 sm:p-12">
-            <div class="max-w-2xl space-y-2">
-              ${b.title ? `<h1 class="font-display gold-text text-2xl font-bold sm:text-5xl">${b.title}</h1>` : ""}
-              ${b.subtitle ? `<p class="text-xs text-stone-200 sm:text-base">${b.subtitle}</p>` : ""}
+          <div class="absolute inset-0 bg-gradient-to-t from-[#030305] via-[#030305]/45 to-black/30"></div>
+          <div class="absolute inset-x-0 bottom-24 mx-auto max-w-7xl px-4 sm:px-8">
+            <div class="max-w-2xl space-y-3">
+              <span class="inline-flex items-center gap-2 rounded-full border border-amber-400/35 bg-black/50 px-3.5 py-1 font-mono-hud text-[10px] tracking-[0.24em] text-amber-300 uppercase backdrop-blur">
+                Featured Showcase
+              </span>
+              ${b.title ? `<h1 class="font-serif-lux gold-gradient-text text-4xl leading-tight font-bold sm:text-6xl">${b.title}</h1>` : ""}
+              ${b.subtitle ? `<p class="text-sm text-stone-200 sm:text-base">${b.subtitle}</p>` : ""}
+              <div class="pt-2">
+                <a href="#katalog" class="btn-cyber-gold inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs tracking-wider uppercase">
+                  Lihat Koleksi &rarr;
+                </a>
+              </div>
             </div>
           </div>
         </div>
       `).join("");
-      dots.innerHTML = banners.map((_, i) => `<button data-i="${i}" class="h-2 rounded-full transition-all"></button>`).join("");
+      dots.innerHTML = banners.map((_, i) => `<button data-i="${i}" class="h-1.5 rounded-full transition-all"></button>`).join("");
 
       const go = (idx) => {
         state.slide = (idx + banners.length) % banners.length;
         track.style.transform = `translateX(-${state.slide * 100}%)`;
         track.querySelectorAll(".banner-img").forEach((img, i) => {
-          img.classList.toggle("banner-active-img", i === state.slide);
+          img.classList.toggle("slide-zoom", i === state.slide);
         });
+        if (counter) {
+          counter.textContent = String(state.slide + 1).padStart(2, "0") + " / " + String(banners.length).padStart(2, "0");
+        }
         [...dots.children].forEach((el, i) => {
-          el.className = "h-2 rounded-full transition-all duration-500 " + (i === state.slide ? "w-8 bg-amber-400" : "w-2 bg-white/35");
+          el.className = "h-1.5 rounded-full transition-all duration-500 " + (i === state.slide ? "w-7 bg-amber-400" : "w-1.5 bg-white/35");
         });
       };
       document.getElementById("banner-prev").onclick = () => go(state.slide - 1);
@@ -467,16 +734,16 @@
       [...dots.children].forEach((el) => (el.onclick = () => go(Number(el.dataset.i))));
       go(0);
       if (state.timer) clearInterval(state.timer);
-      if (banners.length > 1) state.timer = setInterval(() => go(state.slide + 1), 5500);
+      if (banners.length > 1) state.timer = setInterval(() => go(state.slide + 1), 5800);
     }
 
     function openDetail(p) {
       const est = Number(p.item?.weight || 0) * Number(p.price || 0) + Number(p.labor || 0);
       document.getElementById("modal-img").src = asset(p.image) || "";
-      document.getElementById("modal-code").textContent = `${p.item?.code || ""} · Barcode ${p.barcode}`;
+      document.getElementById("modal-code").textContent = `${p.item?.code || ""} · BARCODE ${p.barcode}`;
       document.getElementById("modal-title").textContent = p.model || "-";
       document.getElementById("modal-specs").textContent =
-        `${p.item?.itemType?.name || ""} · ${Number(p.item?.weight || 0)} g · Kadar ${p.item?.purity?.code || ""} (${Number(p.item?.purity?.percent || 0)}%)`;
+        `${p.item?.itemType?.name || "-"} · ${Number(p.item?.weight || 0)} g · Kadar ${p.item?.purity?.code || "-"} (${Number(p.item?.purity?.percent || 0)}%)`;
       document.getElementById("modal-desc").textContent = p.cmsDescription || "Perhiasan emas pilihan siap dikonsultasikan melalui WhatsApp.";
       document.getElementById("modal-price").textContent = rupiah(est);
       document.getElementById("modal-wa").href = buildWaLink(p);
@@ -494,9 +761,9 @@
       const wrap = document.getElementById("type-pills");
       const items = [{ id: "", name: "Semua Koleksi" }, ...(itemTypes || [])];
       wrap.innerHTML = items.map((it) => `
-        <button type="button" data-id="${it.id}" class="type-pill shrink-0 rounded-full px-4 py-1.5 text-xs font-medium transition ${
+        <button type="button" data-id="${it.id}" class="type-pill shrink-0 rounded-full px-4 py-2 text-xs font-medium transition ${
           state.selectedType === it.id
-            ? "gold-btn"
+            ? "btn-cyber-gold"
             : "border border-white/10 bg-white/[0.04] text-stone-300 hover:border-amber-400/40 hover:text-white"
         }">${it.name}</button>
       `).join("");
@@ -525,32 +792,35 @@
       });
       document.getElementById("catalog-count").textContent = `${list.length} item`;
       if (!list.length) {
-        grid.innerHTML = `<div class="col-span-full rounded-2xl border border-dashed border-white/15 p-10 text-center text-sm text-stone-400">Belum ada produk yang cocok dengan filter.</div>`;
+        grid.innerHTML = `<div class="col-span-full rounded-3xl border border-dashed border-white/15 p-12 text-center text-sm text-stone-400">Belum ada produk yang cocok dengan filter.</div>`;
         return;
       }
       grid.innerHTML = list.map((p, idx) => {
         const est = Number(p.item?.weight || 0) * Number(p.price || 0) + Number(p.labor || 0);
         return `
-          <div class="spotlight-card reveal group flex flex-col overflow-hidden rounded-2xl" style="transition-delay: ${Math.min(idx * 45, 360)}ms">
-            <button type="button" data-idx="${idx}" class="prod-open relative aspect-square overflow-hidden bg-black/40 text-left">
+          <div class="glass-panel tilt-card reveal-up group flex flex-col overflow-hidden rounded-3xl" style="transition-delay: ${Math.min(idx * 45, 360)}ms">
+            <button type="button" data-idx="${idx}" class="prod-open relative aspect-square overflow-hidden bg-black/50 text-left">
               ${p.image
                 ? `<img src="${asset(p.image)}" alt="${p.model}" class="h-full w-full object-cover transition duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110" />`
-                : `<div class="grid h-full place-items-center text-xs text-stone-500">Tanpa Foto</div>`}
-              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition duration-300 group-hover:opacity-100"></div>
-              <div class="absolute top-2.5 left-2.5 flex gap-1.5">
-                <span class="font-mono-num rounded-full border border-amber-400/35 bg-black/70 px-2.5 py-0.5 text-[10px] font-semibold text-amber-200 backdrop-blur">${Number(p.item?.weight || 0)} g</span>
-                <span class="font-mono-num rounded-full border border-white/15 bg-black/70 px-2.5 py-0.5 text-[10px] text-stone-200 backdrop-blur">${p.item?.purity?.code || "-"}</span>
+                : `<div class="grid h-full place-items-center font-mono-hud text-xs text-stone-500">NO IMAGE</div>`}
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-60 transition duration-300 group-hover:opacity-90"></div>
+              <div class="absolute top-3 left-3 flex gap-1.5">
+                <span class="font-mono-hud rounded-full border border-amber-400/40 bg-black/75 px-2.5 py-0.5 text-[10px] font-semibold text-amber-200 backdrop-blur">${Number(p.item?.weight || 0)} g</span>
+                <span class="font-mono-hud rounded-full border border-white/15 bg-black/75 px-2.5 py-0.5 text-[10px] text-stone-200 backdrop-blur">${p.item?.purity?.code || "-"}</span>
               </div>
+              <span class="absolute right-3 bottom-3 rounded-full border border-white/20 bg-black/70 px-3 py-1 font-mono-hud text-[10px] text-white opacity-0 backdrop-blur transition duration-300 group-hover:opacity-100">
+                Inspeksi &rarr;
+              </span>
             </button>
-            <div class="flex flex-1 flex-col justify-between space-y-3 p-4">
+            <div class="flex flex-1 flex-col justify-between space-y-3 p-5">
               <div>
-                <div class="font-mono-num text-[11px] text-stone-400">${p.item?.code || ""} · ${p.barcode}</div>
-                <h3 class="mt-0.5 line-clamp-1 text-base font-semibold text-white transition group-hover:text-amber-200">${p.model}</h3>
+                <div class="font-mono-hud text-[10px] tracking-wider text-stone-400">${p.item?.code || ""} · ${p.barcode}</div>
+                <h3 class="mt-1 line-clamp-1 text-base font-bold text-white transition group-hover:text-amber-200">${p.model}</h3>
                 <div class="text-xs text-stone-400">${p.item?.itemType?.name || ""}</div>
-                ${p.cmsDescription ? `<p class="mt-1 line-clamp-2 text-xs text-stone-400">${p.cmsDescription}</p>` : ""}
-                <div class="gold-text mt-2 text-base font-bold">${rupiah(est)}</div>
+                ${p.cmsDescription ? `<p class="mt-1.5 line-clamp-2 text-xs text-stone-400">${p.cmsDescription}</p>` : ""}
+                <div class="gold-gradient-text font-cinzel mt-2.5 text-lg font-bold">${rupiah(est)}</div>
               </div>
-              <a href="${buildWaLink(p)}" target="_blank" class="gold-btn block w-full rounded-xl py-2.5 text-center text-xs font-semibold">
+              <a href="${buildWaLink(p)}" target="_blank" class="btn-cyber-gold block w-full rounded-2xl py-2.5 text-center text-xs tracking-wider uppercase">
                 Tanya via WhatsApp
               </a>
             </div>
@@ -560,14 +830,14 @@
       grid.querySelectorAll(".prod-open").forEach((btn) => {
         btn.addEventListener("click", () => openDetail(list[Number(btn.dataset.idx)]));
       });
-      grid.querySelectorAll(".reveal").forEach((el) => revealObs.observe(el));
-      attachSpotlight(grid);
+      grid.querySelectorAll(".reveal-up").forEach((el) => revealObs.observe(el));
+      bindInteractiveCards(grid);
     }
 
     async function init() {
       document.getElementById("year").textContent = new Date().getFullYear();
-      document.querySelectorAll(".reveal").forEach((el) => revealObs.observe(el));
-      attachSpotlight();
+      document.querySelectorAll(".reveal-up").forEach((el) => revealObs.observe(el));
+      bindInteractiveCards();
 
       const closeModal = () => {
         const m = document.getElementById("prod-modal");
@@ -582,6 +852,9 @@
       document.getElementById("prod-modal").onclick = (e) => {
         if (e.target.id === "prod-modal") closeModal();
       };
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModal();
+      });
 
       const res = await fetch(API_ORIGIN + "/api/cms/public", { cache: "no-store" });
       const json = await res.json();
@@ -594,6 +867,9 @@
       document.getElementById("hero-title").textContent = d.cmsTitle || "Kemewahan Emas Presisi & Modern";
       document.getElementById("hero-desc").textContent = d.cmsSubtitle || "Koleksi perhiasan emas pilihan dengan kadar terjamin.";
       document.getElementById("footer-name").textContent = d.store?.name || "Gemilang Mas";
+      const liveCount = document.getElementById("hero-live-count");
+      if (liveCount) liveCount.textContent = String((d.products || []).length).padStart(2, "0") + " Items";
+
       if (d.store?.sidebarLogo) {
         const logo = document.getElementById("nav-logo");
         logo.src = asset(d.store.sidebarLogo);
@@ -621,6 +897,7 @@
         const ms = document.getElementById("maintenance-screen");
         ms.classList.remove("hidden");
         ms.classList.add("flex");
+        setTimeout(hidePreloader, 350);
         return;
       }
 
@@ -638,11 +915,13 @@
       renderTypePills(d.itemTypes || []);
       renderProducts();
       document.getElementById("search-input").addEventListener("input", renderProducts);
+      setTimeout(hidePreloader, 450);
     }
 
     init().catch(() => {
+      hidePreloader();
       document.getElementById("product-grid").innerHTML =
-        `<div class="col-span-full rounded-2xl border border-rose-500/30 bg-rose-500/10 p-8 text-center text-sm text-rose-300">Gagal memuat katalog dari server ERP.</div>`;
+        `<div class="col-span-full rounded-3xl border border-rose-500/30 bg-rose-500/10 p-8 text-center text-sm text-rose-300">Gagal memuat katalog dari server ERP.</div>`;
     });
   </script>
 </body>
