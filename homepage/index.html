@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gemilang Mas — Perhiasan Emas Masa Kini</title>
+  <link id="site-favicon" rel="icon" href="https://erp.gemilangmas.com/icon.svg" />
+  <link id="site-apple-icon" rel="apple-touch-icon" href="https://erp.gemilangmas.com/icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -410,6 +412,12 @@
         logo.src = asset(d.store.sidebarLogo);
         logo.classList.remove("hidden");
         document.getElementById("nav-logo-fallback").classList.add("hidden");
+      }
+      const fav = d.store?.favicon || d.store?.sidebarLogo;
+      if (fav) {
+        const favUrl = asset(fav);
+        document.getElementById("site-favicon").href = favUrl;
+        document.getElementById("site-apple-icon").href = favUrl;
       }
       const waMain = "https://wa.me/" + normalizeWa(d.cmsWhatsapp || d.store?.phone);
       document.getElementById("nav-wa").href = waMain;
