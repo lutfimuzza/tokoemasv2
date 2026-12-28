@@ -8,84 +8,86 @@
   <link id="site-apple-icon" rel="apple-touch-icon" href="https://erp.gemilangmas.com/icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --ease-cine: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
+      --bg: #08070a;
+      --surface: #111015;
+      --gold: #e6c373;
+      --gold-soft: rgba(230, 195, 115, 0.18);
     }
     * { box-sizing: border-box; }
     html, body {
-      background-color: #050507;
-      color: #f5f1e8;
+      background-color: var(--bg);
+      color: #f4efe6;
       font-family: "Space Grotesk", system-ui, sans-serif;
       overflow-x: hidden;
     }
-    .font-serif-lux { font-family: "Cormorant Garamond", Georgia, serif; }
-    .font-cinzel { font-family: "Cinzel", Georgia, serif; }
+    .font-editorial { font-family: "Cormorant Garamond", Georgia, serif; }
     .font-mono-hud { font-family: "JetBrains Mono", monospace; }
 
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #050507; }
-    ::-webkit-scrollbar-thumb { background: rgba(212, 166, 74, 0.35); border-radius: 99px; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #08070a; }
+    ::-webkit-scrollbar-thumb { background: rgba(230, 195, 115, 0.3); border-radius: 99px; }
 
-    /* Liquid Gold Text (GPU-friendly background-position) */
+    /* Subtle Editorial Gold Gradient Text */
     .gold-text {
-      background: linear-gradient(115deg, #fff6db 0%, #efc96d 35%, #b88124 62%, #ffeab0 88%, #fff6db 100%);
+      background: linear-gradient(120deg, #fbf4e4 0%, #ebd08b 42%, #be8c32 75%, #f7e6b7 100%);
       background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: goldShimmer 8s linear infinite;
+      animation: goldFlow 10s linear infinite;
     }
-    @keyframes goldShimmer {
+    @keyframes goldFlow {
       to { background-position: 200% center; }
     }
 
-    /* Smooth Specular Gold Button */
+    /* Luxury Primary Button */
     .btn-gold {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, #fae29c 0%, #d4a64a 55%, #9f6d18 100%);
-      color: #0e0a04;
-      font-weight: 700;
-      box-shadow: 0 10px 30px -10px rgba(212, 166, 74, 0.55);
-      transition: transform 0.35s var(--ease-cine), box-shadow 0.35s var(--ease-cine);
+      background: linear-gradient(135deg, #f3dca0 0%, #d4a64a 58%, #a6741e 100%);
+      color: #120d05;
+      font-weight: 600;
+      transition: transform 0.35s var(--ease-lux), box-shadow 0.35s var(--ease-lux);
       will-change: transform;
     }
     .btn-gold::after {
       content: "";
       position: absolute;
       inset: 0;
-      transform: translate3d(-130%, 0, 0) skewX(-22deg);
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
-      transition: transform 0.7s var(--ease-cine);
+      transform: translate3d(-130%, 0, 0) skewX(-20deg);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transition: transform 0.7s var(--ease-lux);
     }
     .btn-gold:hover {
       transform: translate3d(0, -2px, 0);
-      box-shadow: 0 16px 38px -8px rgba(212, 166, 74, 0.75);
+      box-shadow: 0 14px 32px -10px rgba(212, 166, 74, 0.55);
     }
     .btn-gold:hover::after {
-      transform: translate3d(130%, 0, 0) skewX(-22deg);
+      transform: translate3d(130%, 0, 0) skewX(-20deg);
     }
 
-    /* Fast Compositor Luxury Card (Zero backdrop-filter lag) */
-    .lux-card {
-      background: linear-gradient(165deg, rgba(255, 255, 255, 0.048) 0%, rgba(16, 15, 20, 0.92) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: transform 0.4s var(--ease-cine), border-color 0.35s ease, box-shadow 0.4s var(--ease-cine);
+    /* Editorial Gallery Card */
+    .gallery-card {
+      background: #100f14;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: transform 0.45s var(--ease-lux), border-color 0.35s ease, box-shadow 0.45s var(--ease-lux);
       will-change: transform;
     }
-    .lux-card:hover {
-      transform: translate3d(0, -5px, 0);
-      border-color: rgba(236, 200, 115, 0.35);
-      box-shadow: 0 22px 48px -24px rgba(212, 166, 74, 0.35);
+    .gallery-card:hover {
+      transform: translate3d(0, -6px, 0);
+      border-color: rgba(230, 195, 115, 0.38);
+      box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(230, 195, 115, 0.12);
     }
 
-    /* Pure GPU Scroll Reveal (no blur transition = 60/120fps) */
+    /* Pure GPU Scroll Reveal */
     .reveal {
       opacity: 0;
-      transform: translate3d(0, 28px, 0);
-      transition: opacity 0.75s var(--ease-cine), transform 0.75s var(--ease-cine);
+      transform: translate3d(0, 24px, 0);
+      transition: opacity 0.75s var(--ease-lux), transform 0.75s var(--ease-lux);
       will-change: transform, opacity;
     }
     .reveal.in {
@@ -93,15 +95,7 @@
       transform: translate3d(0, 0, 0);
     }
 
-    /* Subtle Architectural Grid */
-    .bg-grid {
-      background-image:
-        linear-gradient(to right, rgba(236, 200, 115, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(236, 200, 115, 0.04) 1px, transparent 1px);
-      background-size: 64px 64px;
-    }
-
-    /* Marquee (GPU translate3d) */
+    /* Marquee */
     @keyframes marqueeMove {
       0% { transform: translate3d(0, 0, 0); }
       100% { transform: translate3d(-50%, 0, 0); }
@@ -109,78 +103,66 @@
     .marquee-track {
       display: flex;
       width: max-content;
-      animation: marqueeMove 30s linear infinite;
+      animation: marqueeMove 34s linear infinite;
       will-change: transform;
     }
     .marquee-track:hover { animation-play-state: paused; }
 
-    /* Ring Float & Orbit */
-    @keyframes orbitSpin { to { transform: rotate(360deg); } }
-    @keyframes ringFloat {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      50% { transform: translate3d(0, -10px, 0); }
-    }
-    .orbit-ring { animation: orbitSpin 30s linear infinite; will-change: transform; }
-    .ring-float { animation: ringFloat 6s ease-in-out infinite; will-change: transform; }
-
-    /* Ken Burns for Banner */
+    /* Ken Burns Banner */
     @keyframes kenBurns {
       0% { transform: scale(1); }
-      100% { transform: scale(1.07); }
+      100% { transform: scale(1.06); }
     }
-    .slide-zoom { animation: kenBurns 7s ease-out forwards; will-change: transform; }
+    .slide-zoom { animation: kenBurns 7.5s ease-out forwards; will-change: transform; }
+
+    /* Stage Active */
+    .stage-item {
+      border-left: 2px solid rgba(255, 255, 255, 0.08);
+      transition: border-color 0.35s ease, background-color 0.35s ease, transform 0.35s var(--ease-lux);
+    }
+    .stage-item.active {
+      border-left-color: #e6c373;
+      background: linear-gradient(90deg, rgba(230, 195, 115, 0.08), transparent);
+      transform: translate3d(6px, 0, 0);
+    }
 
     /* Preloader */
     #preloader {
-      transition: opacity 0.55s var(--ease-cine), transform 0.65s var(--ease-cine);
+      transition: opacity 0.5s var(--ease-lux), transform 0.6s var(--ease-lux);
     }
     #preloader.done {
       opacity: 0;
-      transform: translate3d(0, -16px, 0);
+      transform: translate3d(0, -12px, 0);
       pointer-events: none;
-    }
-
-    /* Stage Active State */
-    .stage-item {
-      border-left: 2px solid rgba(255, 255, 255, 0.09);
-      transition: border-color 0.35s ease, background-color 0.35s ease, transform 0.35s var(--ease-cine);
-    }
-    .stage-item.active {
-      border-left-color: #ecc873;
-      background: linear-gradient(90deg, rgba(236, 200, 115, 0.08), transparent);
-      transform: translate3d(6px, 0, 0);
     }
   </style>
 </head>
-<body class="relative min-h-screen selection:bg-amber-400/30 selection:text-amber-100">
+<body class="relative min-h-screen selection:bg-amber-400/25 selection:text-amber-100">
   <!-- Preloader -->
-  <div id="preloader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#050507]">
-    <div class="relative flex h-20 w-20 items-center justify-center">
-      <div class="orbit-ring absolute inset-0 rounded-full border border-amber-400/30 border-t-amber-300"></div>
-      <span class="font-cinzel gold-text text-lg font-bold tracking-widest">GM</span>
+  <div id="preloader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#08070a]">
+    <div class="font-editorial gold-text text-3xl font-semibold tracking-[0.22em]">GEMILANG MAS</div>
+    <div class="mt-3 h-[1px] w-28 overflow-hidden bg-white/10">
+      <div class="h-full w-1/2 animate-pulse bg-amber-300"></div>
     </div>
-    <div class="mt-4 font-mono-hud text-[10px] tracking-[0.34em] text-amber-200/70 uppercase">Aurel Gold Experience</div>
   </div>
 
-  <!-- Scroll Progress Bar (GPU transform scaleX) -->
+  <!-- Top Scroll Progress -->
   <div id="scroll-progress" class="fixed top-0 left-0 z-50 h-[2px] w-full origin-left scale-x-0 bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 will-change-transform"></div>
 
-  <!-- Static Lightweight Ambient Background -->
+  <!-- Ambient Top Glow -->
   <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-    <div class="bg-grid absolute inset-0 opacity-60"></div>
-    <div class="absolute -top-60 left-1/2 h-[540px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(212,166,74,0.16)_0%,transparent_70%)]"></div>
-    <div class="absolute bottom-0 right-0 h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,rgba(212,166,74,0.1)_0%,transparent_70%)]"></div>
+    <div class="absolute -top-64 left-1/2 h-[560px] w-[980px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(230,195,115,0.12)_0%,transparent_68%)]"></div>
   </div>
 
   <!-- Maintenance Screen -->
   <section id="maintenance-screen" class="relative z-10 hidden min-h-screen items-center justify-center px-4 py-12">
-    <div class="lux-card mx-auto max-w-lg rounded-[2rem] p-8 text-center space-y-6 sm:p-10">
-      <div class="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-2xl border border-amber-400/30 bg-amber-400/10 text-amber-300">
-        <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86l-7.4 12.82A2 2 0 004.62 19.5h14.76a2 2 0 001.73-2.82l-7.4-12.82a2 2 0 00-3.42 0z"/></svg>
+    <div class="gallery-card mx-auto max-w-lg rounded-2xl p-8 text-center space-y-6 sm:p-10">
+      <div class="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-xl border border-amber-400/30 bg-amber-400/10 text-amber-300">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86l-7.4 12.82A2 2 0 004.62 19.5h14.76a2 2 0 001.73-2.82l-7.4-12.82a2 2 0 00-3.42 0z"/></svg>
       </div>
       <div class="space-y-2">
         <div class="font-mono-hud text-[10px] tracking-[0.28em] text-amber-400 uppercase">System Maintenance</div>
-        <h1 id="maint-title" class="font-serif-lux gold-text text-3xl font-bold sm:text-4xl">Sedang Dalam Pemeliharaan</h1>
+        <h1 id="maint-title" class="font-editorial gold-text text-3xl font-semibold sm:text-4xl">Sedang Dalam Pemeliharaan</h1>
       </div>
       <p class="text-sm leading-relaxed text-stone-300">
         Website sedang kami perbarui untuk pengalaman terbaik. Hubungi admin kami melalui WhatsApp untuk informasi stok, kadar, maupun pemesanan.
@@ -191,19 +173,19 @@
     </div>
   </section>
 
-  <!-- Floating Glass Pill Navbar -->
+  <!-- Minimalist Floating Pill Navbar -->
   <header id="site-header" class="fixed top-4 right-0 left-0 z-40 px-4">
-    <div id="nav-pill" class="mx-auto flex max-w-6xl items-center justify-between rounded-full border border-white/10 bg-[#07070b]/80 px-4 py-2.5 shadow-2xl backdrop-blur-xl transition-colors duration-300 sm:px-6">
-      <a href="#beranda" class="group flex items-center gap-3">
-        <img id="nav-logo" src="" alt="Logo" class="hidden h-9 w-9 rounded-full border border-amber-400/40 object-cover" />
-        <div id="nav-logo-fallback" class="btn-gold grid h-9 w-9 place-items-center rounded-full font-cinzel text-xs">GM</div>
+    <div id="nav-pill" class="mx-auto flex max-w-6xl items-center justify-between rounded-full border border-white/10 bg-[#0b0a0e]/85 px-4 py-2.5 shadow-2xl backdrop-blur-xl transition-colors duration-300 sm:px-6">
+      <a href="#beranda" class="flex items-center gap-3">
+        <img id="nav-logo" src="" alt="Logo" class="hidden h-8 w-8 rounded-full border border-amber-400/40 object-cover" />
+        <div id="nav-logo-fallback" class="btn-gold grid h-8 w-8 place-items-center rounded-full font-editorial text-sm font-bold">G</div>
         <div class="leading-tight">
-          <div id="nav-title" class="text-sm font-bold tracking-wide text-white sm:text-base">Gemilang Mas</div>
-          <div id="nav-sub" class="text-[10px] tracking-wider text-amber-200/70">Fine Gold &amp; Jewelry</div>
+          <div id="nav-title" class="text-sm font-semibold tracking-wide text-white">Gemilang Mas</div>
+          <div id="nav-sub" class="text-[10px] text-stone-400">Fine Gold &amp; Jewelry</div>
         </div>
       </a>
 
-      <nav class="hidden items-center gap-7 text-[11px] font-medium tracking-[0.18em] text-stone-300 uppercase md:flex">
+      <nav class="hidden items-center gap-8 text-[11px] font-medium tracking-[0.18em] text-stone-300 uppercase md:flex">
         <a href="#beranda" class="transition hover:text-amber-300">Beranda</a>
         <a href="#proses" class="transition hover:text-amber-300">Proses</a>
         <a href="#katalog" class="transition hover:text-amber-300">Koleksi</a>
@@ -217,21 +199,21 @@
   </header>
 
   <main id="beranda" class="relative z-10">
-    <!-- UNIFIED HERO + BANNER CAROUSEL -->
+    <!-- EDITORIAL HERO + BANNER CAROUSEL -->
     <section id="hero-wrap" class="relative min-h-[90vh] w-full overflow-hidden pt-20">
       <div id="banner-section" class="relative min-h-[82vh] w-full">
         <div id="banner-track" class="flex min-h-[82vh] transition-transform duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)]">
-          <!-- Slide 1: Aurel-Inspired Interactive Gold Ring Hero -->
+          <!-- Slide 1: Editorial Luxury Hero -->
           <div id="hero-primary-slide" class="flex min-h-[82vh] min-w-full items-center">
             <div class="mx-auto w-full max-w-7xl px-4 py-10 sm:px-8">
-              <div class="grid w-full items-center gap-10 lg:grid-cols-12">
-                <div class="space-y-6 lg:col-span-7">
-                  <div class="inline-flex items-center gap-2.5 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1.5 font-mono-hud text-[11px] tracking-[0.22em] text-amber-300 uppercase">
-                    <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+              <div class="grid w-full items-center gap-12 lg:grid-cols-12">
+                <div class="space-y-7 lg:col-span-7">
+                  <div class="inline-flex items-center gap-2.5 border-b border-amber-400/35 pb-2 font-mono-hud text-[11px] tracking-[0.24em] text-amber-300 uppercase">
+                    <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
                     <span id="hero-badge-text">NEXT-GEN GOLD ATELIER</span>
                   </div>
 
-                  <h1 id="hero-title" class="font-serif-lux gold-text text-5xl leading-[1.03] font-bold tracking-tight sm:text-7xl lg:text-[5.2rem]">
+                  <h1 id="hero-title" class="font-editorial gold-text text-5xl leading-[1.03] font-semibold tracking-tight sm:text-7xl lg:text-[5.25rem]">
                     Kemewahan Emas Presisi &amp; Modern
                   </h1>
 
@@ -243,53 +225,49 @@
                     <a href="#katalog" class="btn-gold rounded-full px-8 py-3.5 text-xs tracking-[0.16em] uppercase">
                       Eksplorasi Koleksi &rarr;
                     </a>
-                    <a id="hero-wa" href="#kontak" target="_blank" class="rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-xs font-semibold tracking-[0.16em] text-white uppercase transition hover:border-amber-400/50 hover:bg-white/10">
+                    <a id="hero-wa" href="#kontak" target="_blank" class="rounded-full border border-white/15 bg-white/[0.03] px-7 py-3.5 text-xs font-medium tracking-[0.16em] text-white uppercase transition hover:border-amber-400/50 hover:bg-white/[0.08]">
                       Konsultasi WhatsApp
                     </a>
                   </div>
+
+                  <div class="grid max-w-lg grid-cols-3 gap-6 border-t border-white/10 pt-6">
+                    <div>
+                      <div id="hero-live-count" class="font-editorial gold-text text-2xl font-semibold sm:text-3xl">00</div>
+                      <div class="mt-0.5 font-mono-hud text-[10px] tracking-wider text-stone-400 uppercase">Koleksi Siap</div>
+                    </div>
+                    <div>
+                      <div class="font-editorial text-2xl font-semibold text-white sm:text-3xl">100%</div>
+                      <div class="mt-0.5 font-mono-hud text-[10px] tracking-wider text-stone-400 uppercase">Kadar Teruji</div>
+                    </div>
+                    <div>
+                      <div class="font-editorial text-2xl font-semibold text-white sm:text-3xl">Digital</div>
+                      <div class="mt-0.5 font-mono-hud text-[10px] tracking-wider text-stone-400 uppercase">Nota &amp; Buyback</div>
+                    </div>
+                  </div>
                 </div>
 
-                <!-- Interactive Procedural 3D-Shaded Gold Ring Centerpiece -->
+                <!-- Right Editorial Arch Showcase (uses real featured CMS product photo if available) -->
                 <div class="lg:col-span-5">
-                  <div class="relative mx-auto flex max-w-md flex-col items-center justify-center py-6">
-                    <div class="orbit-ring pointer-events-none absolute h-72 w-72 rounded-full border border-dashed border-amber-400/25 sm:h-80 sm:w-80"></div>
-                    <div class="pointer-events-none absolute h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(236,200,115,0.22)_0%,transparent_70%)]"></div>
-
-                    <div id="hero-ring-stage" class="ring-float relative z-10 w-60 sm:w-72">
-                      <svg viewBox="0 0 260 260" class="h-full w-full drop-shadow-[0_24px_45px_rgba(212,166,74,0.35)]">
-                        <defs>
-                          <linearGradient id="ringGoldOuter" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#fff7db" />
-                            <stop offset="30%" stop-color="#f0c766" />
-                            <stop offset="65%" stop-color="#a87018" />
-                            <stop offset="100%" stop-color="#ffe7a3" />
-                          </linearGradient>
-                          <linearGradient id="ringGoldInner" x1="100%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#7a4e0c" />
-                            <stop offset="50%" stop-color="#f7da88" />
-                            <stop offset="100%" stop-color="#5c3a06" />
-                          </linearGradient>
-                          <radialGradient id="diamondGlow" cx="50%" cy="50%" r="50%">
-                            <stop offset="0%" stop-color="#ffffff" />
-                            <stop offset="45%" stop-color="#ffeab3" />
-                            <stop offset="100%" stop-color="#d4a64a" stop-opacity="0" />
-                          </radialGradient>
-                        </defs>
-                        <!-- Crown / Solitaire Facet -->
-                        <polygon points="130,22 152,44 130,66 108,44" fill="url(#diamondGlow)" stroke="#fff7db" stroke-width="1.5" />
-                        <polygon points="130,28 144,44 130,60 116,44" fill="#ffffff" fill-opacity="0.7" />
-                        <!-- Outer Gold Band -->
-                        <circle cx="130" cy="144" r="76" fill="none" stroke="url(#ringGoldOuter)" stroke-width="22" />
-                        <!-- Inner Bevel Highlight -->
-                        <circle cx="130" cy="144" r="65" fill="none" stroke="url(#ringGoldInner)" stroke-width="3" opacity="0.85" />
-                        <circle cx="130" cy="144" r="87" fill="none" stroke="#fff4d1" stroke-width="1" opacity="0.45" />
-                      </svg>
-                    </div>
-
-                    <div class="lux-card relative z-10 -mt-2 flex items-center gap-4 rounded-full px-5 py-2.5">
-                      <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-                      <span class="font-mono-hud text-[11px] tracking-wider text-stone-300">READY STOCK</span>
-                      <span id="hero-live-count" class="font-cinzel gold-text text-sm font-bold">00 ITEMS</span>
+                  <div class="relative mx-auto max-w-sm">
+                    <div class="relative overflow-hidden rounded-t-[14rem] rounded-b-2xl border border-amber-400/25 bg-[#111015] p-3 shadow-[0_30px_70px_-25px_rgba(0,0,0,0.9)]">
+                      <div class="relative aspect-[4/5] overflow-hidden rounded-t-[13rem] rounded-b-xl bg-[#09080c]">
+                        <img id="hero-feature-img" src="" alt="Featured Gold" class="hidden h-full w-full object-cover transition-transform duration-700" />
+                        <div id="hero-feature-empty" class="flex h-full flex-col items-center justify-center p-8 text-center">
+                          <div class="font-editorial gold-text text-6xl font-semibold italic">Au</div>
+                          <div class="mt-2 font-mono-hud text-[10px] tracking-[0.3em] text-amber-300/80 uppercase">79 · Fine Gold</div>
+                          <p class="mt-3 text-xs leading-relaxed text-stone-400">Koleksi terkurasi dengan standar kemurnian &amp; presisi tinggi.</p>
+                        </div>
+                        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08070a]/90 via-transparent to-transparent"></div>
+                        <div id="hero-feature-caption" class="hidden absolute right-4 bottom-4 left-4 flex items-end justify-between gap-3">
+                          <div>
+                            <div id="hero-feature-meta" class="font-mono-hud text-[10px] tracking-wider text-amber-300 uppercase"></div>
+                            <div id="hero-feature-name" class="font-editorial text-xl font-semibold text-white"></div>
+                          </div>
+                          <a href="#katalog" class="rounded-full border border-white/20 bg-black/60 px-3 py-1 font-mono-hud text-[10px] text-white backdrop-blur transition hover:border-amber-400">
+                            Lihat &rarr;
+                          </a>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -300,30 +278,30 @@
 
         <!-- Carousel HUD Controls -->
         <div id="banner-hud" class="pointer-events-none absolute inset-x-0 bottom-5 z-20 mx-auto hidden max-w-7xl items-end justify-between px-4 sm:px-8">
-          <div class="pointer-events-auto flex items-center gap-3 rounded-full border border-white/15 bg-black/70 px-4 py-2 backdrop-blur-md">
+          <div class="pointer-events-auto flex items-center gap-3 rounded-full border border-white/15 bg-black/75 px-4 py-2 backdrop-blur-md">
             <span id="slide-counter" class="font-mono-hud text-xs text-amber-300">01 / 01</span>
             <div id="banner-dots" class="flex items-center gap-1.5"></div>
           </div>
           <div class="pointer-events-auto flex items-center gap-2">
-            <button id="banner-prev" aria-label="Slide sebelumnya" class="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-black/70 text-sm text-white transition hover:border-amber-400/60 hover:text-amber-300">&#10094;</button>
-            <button id="banner-next" aria-label="Slide berikutnya" class="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-black/70 text-sm text-white transition hover:border-amber-400/60 hover:text-amber-300">&#10095;</button>
+            <button id="banner-prev" aria-label="Slide sebelumnya" class="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-black/75 text-sm text-white transition hover:border-amber-400/60 hover:text-amber-300">&#10094;</button>
+            <button id="banner-next" aria-label="Slide berikutnya" class="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-black/75 text-sm text-white transition hover:border-amber-400/60 hover:text-amber-300">&#10095;</button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Dynamic CMS Marquee Ribbon -->
-    <div class="overflow-hidden border-y border-white/10 bg-[#08080c] py-3.5">
-      <div id="marquee-track" class="marquee-track flex items-center gap-8 font-mono-hud text-[11px] tracking-[0.26em] text-amber-200/85 uppercase"></div>
+    <div class="overflow-hidden border-y border-white/10 bg-[#0b0a0f] py-3.5">
+      <div id="marquee-track" class="marquee-track flex items-center gap-8 font-mono-hud text-[11px] tracking-[0.26em] text-amber-200/80 uppercase"></div>
     </div>
 
     <div class="mx-auto max-w-7xl space-y-24 px-4 py-16 sm:px-8">
-      <!-- SCROLL-DRIVEN 6-STAGE GOLD STORY (AUREL-INSPIRED, CMS EDITABLE) -->
+      <!-- 01 // SCROLL-DRIVEN CRAFTSMANSHIP JOURNEY (CMS EDITABLE) -->
       <section id="proses" class="space-y-10">
-        <div class="reveal flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div class="reveal flex flex-col justify-between gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-end">
           <div>
             <span class="font-mono-hud text-[11px] tracking-[0.26em] text-amber-400 uppercase">01 // Craftsmanship Journey</span>
-            <h2 id="story-title" class="font-serif-lux mt-1 text-4xl font-bold text-white sm:text-5xl">Dari Emas Murni Menjadi Karya Abadi</h2>
+            <h2 id="story-title" class="font-editorial mt-1 text-4xl font-semibold text-white sm:text-5xl">Dari Emas Murni Menjadi Karya Abadi</h2>
           </div>
           <p id="story-subtitle" class="max-w-md text-xs leading-relaxed text-stone-400 sm:text-sm">
             Enam tahap presisi yang memadukan keahlian pengrajin emas dengan pencatatan digital modern.
@@ -331,56 +309,41 @@
         </div>
 
         <div class="grid items-start gap-8 lg:grid-cols-12">
-          <!-- Sticky Visual Ring Morph Stage -->
+          <!-- Sticky Editorial Stage Visualizer -->
           <div class="lg:sticky lg:top-24 lg:col-span-5">
-            <div class="lux-card relative overflow-hidden rounded-[2rem] p-7 text-center">
-              <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(236,200,115,0.14),transparent_68%)]"></div>
-              <div class="relative flex flex-col items-center space-y-5">
-                <div class="flex w-full items-center justify-between font-mono-hud text-[10px] tracking-widest text-amber-300 uppercase">
-                  <span id="active-stage-tag">01 // ORE</span>
-                  <span id="active-stage-num" class="text-stone-400">STAGE 01</span>
-                </div>
-
-                <div class="relative my-2 flex h-52 w-52 items-center justify-center">
-                  <div class="orbit-ring absolute inset-0 rounded-full border border-amber-400/20 border-t-amber-300/70"></div>
-                  <div id="scroll-ring-visual" class="h-36 w-36 will-change-transform">
-                    <svg viewBox="0 0 200 200" class="h-full w-full">
-                      <defs>
-                        <linearGradient id="stageGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                          <stop offset="0%" stop-color="#fff6d6" />
-                          <stop offset="45%" stop-color="#ecc363" />
-                          <stop offset="100%" stop-color="#8f5b10" />
-                        </linearGradient>
-                      </defs>
-                      <circle cx="100" cy="100" r="64" fill="none" stroke="url(#stageGold)" stroke-width="18" />
-                      <circle cx="100" cy="100" r="55" fill="none" stroke="#fff4d1" stroke-width="1.5" opacity="0.5" />
-                      <polygon points="100,18 112,30 100,42 88,30" fill="#fff7db" />
-                    </svg>
-                  </div>
-                </div>
-
-                <div>
-                  <h3 id="active-stage-title" class="font-serif-lux gold-text text-2xl font-bold">Pemilihan Kadar Murni</h3>
-                  <p id="active-stage-desc" class="mt-1.5 text-xs leading-relaxed text-stone-300">
-                    Seleksi bahan emas berkadar teruji dengan standar kemurnian tinggi.
-                  </p>
-                </div>
+            <div class="gallery-card relative overflow-hidden rounded-2xl p-7 sm:p-8">
+              <div class="flex items-center justify-between font-mono-hud text-[10px] tracking-widest text-amber-300 uppercase">
+                <span id="active-stage-tag">01 // ORE</span>
+                <span id="active-stage-num" class="text-stone-400">STAGE 01</span>
               </div>
+
+              <div class="my-6 flex items-baseline gap-4">
+                <span id="active-stage-big" class="font-editorial gold-text text-7xl leading-none font-semibold">01</span>
+                <div class="h-[1px] flex-1 bg-gradient-to-r from-amber-400/50 to-transparent"></div>
+              </div>
+
+              <h3 id="active-stage-title" class="font-editorial text-3xl font-semibold text-white">Pemilihan Kadar Murni</h3>
+              <p id="active-stage-desc" class="mt-2.5 text-sm leading-relaxed text-stone-300">
+                Seleksi bahan emas berkadar teruji dengan standar kemurnian tinggi.
+              </p>
+
+              <!-- 6-Step Progress Rail -->
+              <div id="stage-rail" class="mt-7 grid grid-cols-6 gap-1.5"></div>
             </div>
           </div>
 
-          <!-- Scrollable Stage List -->
-          <div id="stages-list" class="space-y-3 lg:col-span-7"></div>
+          <!-- Stage List -->
+          <div id="stages-list" class="space-y-2.5 lg:col-span-7"></div>
         </div>
       </section>
 
-      <!-- CURATED CATALOG -->
+      <!-- 02 // CURATED VAULT CATALOG -->
       <section id="katalog" class="space-y-7">
-        <div class="reveal flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+        <div class="reveal flex flex-col justify-between gap-5 border-b border-white/10 pb-6 lg:flex-row lg:items-end">
           <div>
             <span class="font-mono-hud text-[11px] tracking-[0.26em] text-amber-400 uppercase">02 // Curated Vault</span>
-            <h2 class="font-serif-lux mt-1 text-4xl font-bold text-white sm:text-5xl">Koleksi Siap Tayang</h2>
-            <p class="mt-1.5 text-xs text-stone-400 sm:text-sm">Klik kartu untuk melihat detail lengkap atau langsung tanyakan via WhatsApp.</p>
+            <h2 class="font-editorial mt-1 text-4xl font-semibold text-white sm:text-5xl">Koleksi Siap Tayang</h2>
+            <p class="mt-1.5 text-xs text-stone-400 sm:text-sm">Klik produk untuk melihat detail spesifikasi atau langsung tanyakan via WhatsApp.</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-3">
@@ -395,47 +358,47 @@
         <div id="type-pills" class="reveal flex gap-2 overflow-x-auto pb-1"></div>
 
         <div id="product-grid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <div class="col-span-full rounded-3xl border border-white/10 bg-white/[0.02] p-14 text-center font-mono-hud text-xs tracking-wider text-stone-400 uppercase">
+          <div class="col-span-full rounded-2xl border border-white/10 bg-[#100f14] p-14 text-center font-mono-hud text-xs tracking-wider text-stone-400 uppercase">
             Menghubungkan ke brankas katalog...
           </div>
         </div>
       </section>
 
-      <!-- ATELIER / TENTANG KAMI -->
-      <section id="tentang" class="lux-card reveal rounded-[2.2rem] p-7 sm:p-10 lg:p-12">
+      <!-- 03 // THE ATELIER & CONCIERGE -->
+      <section id="tentang" class="gallery-card reveal rounded-2xl p-7 sm:p-10 lg:p-12">
         <div class="grid gap-10 lg:grid-cols-12">
           <div class="flex flex-col justify-between space-y-6 lg:col-span-7">
             <div class="space-y-4">
               <span class="font-mono-hud text-[11px] tracking-[0.26em] text-amber-400 uppercase">03 // The Atelier</span>
-              <h2 class="font-serif-lux gold-text text-4xl font-bold sm:text-5xl">Tentang Kami</h2>
+              <h2 class="font-editorial gold-text text-4xl font-semibold sm:text-5xl">Tentang Kami</h2>
               <p id="about-text" class="whitespace-pre-line text-sm leading-relaxed text-stone-300 sm:text-base"></p>
             </div>
             <div class="flex flex-wrap gap-3 font-mono-hud text-[11px] text-stone-400">
-              <span class="rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5">Trusted Craftsmanship</span>
-              <span class="rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5">Real-Time Inventory</span>
+              <span class="rounded-full border border-white/10 px-3.5 py-1.5">Trusted Craftsmanship</span>
+              <span class="rounded-full border border-white/10 px-3.5 py-1.5">Real-Time Inventory</span>
             </div>
           </div>
 
-          <div id="kontak" class="flex flex-col justify-between space-y-6 rounded-3xl border border-amber-400/25 bg-black/55 p-6 lg:col-span-5">
+          <div id="kontak" class="flex flex-col justify-between space-y-6 border-t border-white/10 pt-6 lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
             <div class="space-y-4">
               <div class="flex items-center justify-between">
-                <h3 class="text-base font-bold text-amber-200">Concierge &amp; Kunjungan</h3>
+                <h3 class="text-base font-semibold text-amber-200">Concierge &amp; Kunjungan</h3>
                 <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-0.5 font-mono-hud text-[10px] text-emerald-300">
                   <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
                   ONLINE
                 </span>
               </div>
               <div class="space-y-3 text-sm">
-                <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-3.5">
+                <div class="border-b border-white/10 pb-3">
                   <div class="font-mono-hud text-[10px] tracking-wider text-stone-400 uppercase">Alamat Toko</div>
                   <div id="store-address" class="mt-1 text-stone-100">-</div>
                 </div>
-                <div class="grid gap-3 sm:grid-cols-2">
-                  <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-3.5">
+                <div class="grid gap-3 border-b border-white/10 pb-3 sm:grid-cols-2">
+                  <div>
                     <div class="font-mono-hud text-[10px] tracking-wider text-stone-400 uppercase">Jam Operasional</div>
                     <div id="store-hours" class="mt-1 text-xs text-stone-100">-</div>
                   </div>
-                  <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-3.5">
+                  <div>
                     <div class="font-mono-hud text-[10px] tracking-wider text-stone-400 uppercase">Instagram</div>
                     <div id="store-ig" class="mt-1 text-xs text-amber-300">-</div>
                   </div>
@@ -444,10 +407,10 @@
             </div>
 
             <div class="flex flex-wrap gap-2.5">
-              <a id="btn-wa-main" href="#" target="_blank" class="btn-gold inline-flex flex-1 items-center justify-center gap-2 rounded-2xl px-4 py-3 text-xs tracking-wider uppercase">
+              <a id="btn-wa-main" href="#" target="_blank" class="btn-gold inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs tracking-wider uppercase">
                 Chat WhatsApp &rarr;
               </a>
-              <a id="btn-maps" href="#" target="_blank" class="hidden rounded-2xl border border-white/15 bg-white/[0.05] px-4 py-3 text-xs font-semibold text-white transition hover:border-amber-400/50">
+              <a id="btn-maps" href="#" target="_blank" class="hidden rounded-xl border border-white/15 px-4 py-3 text-xs font-semibold text-white transition hover:border-amber-400/50">
                 Google Maps
               </a>
             </div>
@@ -457,30 +420,30 @@
     </div>
   </main>
 
-  <footer id="site-footer" class="relative z-10 border-t border-white/10 bg-black/50 py-8 text-center font-mono-hud text-[11px] tracking-wider text-stone-500">
-    &copy; <span id="year"></span> <span id="footer-name" class="text-amber-200/90">Gemilang Mas</span> &mdash; Engineered for Timeless Value.
+  <footer id="site-footer" class="relative z-10 border-t border-white/10 bg-[#070609] py-8 text-center font-mono-hud text-[11px] tracking-wider text-stone-500">
+    &copy; <span id="year"></span> <span id="footer-name" class="text-amber-200/90">Gemilang Mas</span> &mdash; Fine Gold &amp; Jewelry.
   </footer>
 
   <!-- Modal Detail Produk -->
   <div id="prod-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-lg transition-opacity">
-    <div id="prod-modal-box" class="relative w-full max-w-2xl scale-95 overflow-hidden rounded-[2rem] border border-amber-400/25 bg-[#0c0c12] opacity-0 shadow-2xl transition-all duration-300">
+    <div id="prod-modal-box" class="relative w-full max-w-2xl scale-95 overflow-hidden rounded-2xl border border-amber-400/25 bg-[#100f14] opacity-0 shadow-2xl transition-all duration-300">
       <button id="modal-close" class="absolute top-4 right-4 z-10 rounded-full border border-white/15 bg-black/75 px-3.5 py-1.5 font-mono-hud text-[11px] text-white transition hover:border-amber-400/60">ESC / Tutup</button>
       <div class="grid sm:grid-cols-2">
-        <div class="relative aspect-square bg-black/60">
+        <div class="relative aspect-[4/5] bg-black/60">
           <img id="modal-img" src="" alt="" class="h-full w-full object-cover" />
         </div>
         <div class="flex flex-col justify-between space-y-5 p-6 sm:p-7">
           <div class="space-y-2.5">
             <div id="modal-code" class="font-mono-hud text-[11px] text-amber-300"></div>
-            <h3 id="modal-title" class="font-serif-lux text-3xl font-bold text-white"></h3>
-            <div id="modal-specs" class="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 font-mono-hud text-[11px] text-stone-300"></div>
+            <h3 id="modal-title" class="font-editorial text-3xl font-semibold text-white"></h3>
+            <div id="modal-specs" class="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 font-mono-hud text-[11px] text-stone-300"></div>
             <p id="modal-desc" class="text-xs leading-relaxed text-stone-400"></p>
             <div class="pt-2">
               <div class="font-mono-hud text-[10px] tracking-widest text-stone-400 uppercase">Estimasi Nilai</div>
-              <div id="modal-price" class="gold-text font-cinzel text-2xl font-bold"></div>
+              <div id="modal-price" class="gold-text font-editorial text-3xl font-semibold"></div>
             </div>
           </div>
-          <a id="modal-wa" href="#" target="_blank" class="btn-gold block w-full rounded-2xl py-3 text-center text-xs tracking-wider uppercase">
+          <a id="modal-wa" href="#" target="_blank" class="btn-gold block w-full rounded-xl py-3 text-center text-xs tracking-wider uppercase">
             Tanya Produk via WhatsApp &rarr;
           </a>
         </div>
@@ -500,22 +463,16 @@
       if (p && !p.classList.contains("done")) p.classList.add("done");
     }
 
-    // Smooth 60fps Scroll Progress & Ring Rotation (pure GPU transform, no layout thrash)
-    (function initSmoothScrollMotion() {
+    (function initSmoothScrollProgress() {
       const bar = document.getElementById("scroll-progress");
-      const ringVisual = document.getElementById("scroll-ring-visual");
       const navPill = document.getElementById("nav-pill");
       let targetP = 0;
       let currentP = 0;
       let rafId = null;
 
       function update() {
-        currentP += (targetP - currentP) * 0.14;
+        currentP += (targetP - currentP) * 0.16;
         if (bar) bar.style.transform = `scaleX(${currentP.toFixed(4)})`;
-        if (ringVisual) {
-          const deg = currentP * 240;
-          ringVisual.style.transform = `rotate(${deg.toFixed(2)}deg)`;
-        }
         if (Math.abs(targetP - currentP) > 0.0005) {
           rafId = requestAnimationFrame(update);
         } else {
@@ -570,6 +527,22 @@
       return "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
     }
 
+    function renderHeroFeature(products) {
+      const featured = (products || []).find((p) => p.image);
+      const img = document.getElementById("hero-feature-img");
+      const empty = document.getElementById("hero-feature-empty");
+      const cap = document.getElementById("hero-feature-caption");
+      if (!featured) return;
+      img.src = asset(featured.image);
+      img.alt = featured.model || "Featured";
+      img.classList.remove("hidden");
+      empty.classList.add("hidden");
+      cap.classList.remove("hidden");
+      document.getElementById("hero-feature-meta").textContent =
+        `${featured.item?.purity?.code || "-"} · ${Number(featured.item?.weight || 0)} g`;
+      document.getElementById("hero-feature-name").textContent = featured.model || "Koleksi Pilihan";
+    }
+
     function renderMarquee(raw) {
       const items = (raw || "Verified Gold Purity | Unique Barcode Registry | Transparent Buyback")
         .split(/\||\n/)
@@ -584,24 +557,30 @@
     function renderStages(stages) {
       const list = Array.isArray(stages) && stages.length ? stages : [];
       const wrap = document.getElementById("stages-list");
+      const rail = document.getElementById("stage-rail");
       if (!list.length) return;
 
       const setActive = (idx) => {
         state.activeStage = idx;
         const st = list[idx];
-        document.getElementById("active-stage-tag").textContent = st.tag || `0${idx + 1}`;
-        document.getElementById("active-stage-num").textContent = `STAGE ${String(idx + 1).padStart(2, "0")}`;
+        const num = String(idx + 1).padStart(2, "0");
+        document.getElementById("active-stage-tag").textContent = st.tag || num;
+        document.getElementById("active-stage-num").textContent = `STAGE ${num}`;
+        document.getElementById("active-stage-big").textContent = num;
         document.getElementById("active-stage-title").textContent = st.title || "";
         document.getElementById("active-stage-desc").textContent = st.desc || "";
         wrap.querySelectorAll(".stage-item").forEach((el, i) => {
           el.classList.toggle("active", i === idx);
         });
+        rail.innerHTML = list.map((_, i) =>
+          `<div class="h-1 rounded-full transition-colors duration-300 ${i <= idx ? "bg-amber-400" : "bg-white/10"}"></div>`
+        ).join("");
       };
 
       wrap.innerHTML = list.map((st, i) => `
-        <button type="button" data-stage="${i}" class="stage-item w-full rounded-2xl p-5 text-left ${i === 0 ? "active" : ""}">
+        <button type="button" data-stage="${i}" class="stage-item w-full rounded-xl p-5 text-left ${i === 0 ? "active" : ""}">
           <div class="font-mono-hud text-[10px] tracking-[0.24em] text-amber-300/85 uppercase">${st.tag || ""}</div>
-          <h4 class="mt-1 text-base font-bold text-white sm:text-lg">${st.title || ""}</h4>
+          <h4 class="mt-1 text-base font-semibold text-white sm:text-lg">${st.title || ""}</h4>
           <p class="mt-1 text-xs leading-relaxed text-stone-400 sm:text-sm">${st.desc || ""}</p>
         </button>
       `).join("");
@@ -639,13 +618,13 @@
       const slidesHtml = banners.map((b) => `
         <div class="cms-banner-slide relative min-h-[82vh] min-w-full overflow-hidden">
           <img src="${asset(b.image)}" alt="${b.title || "Banner"}" class="banner-img absolute inset-0 h-full w-full object-cover" />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#050507] via-[#050507]/45 to-black/30"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#08070a] via-[#08070a]/45 to-black/30"></div>
           <div class="absolute inset-x-0 bottom-24 mx-auto max-w-7xl px-4 sm:px-8">
             <div class="max-w-2xl space-y-3">
               <span class="inline-flex items-center gap-2 rounded-full border border-amber-400/35 bg-black/60 px-3.5 py-1 font-mono-hud text-[10px] tracking-[0.24em] text-amber-300 uppercase">
                 Featured Showcase
               </span>
-              ${b.title ? `<h2 class="font-serif-lux gold-text text-4xl leading-tight font-bold sm:text-6xl">${b.title}</h2>` : ""}
+              ${b.title ? `<h2 class="font-editorial gold-text text-4xl leading-tight font-semibold sm:text-6xl">${b.title}</h2>` : ""}
               ${b.subtitle ? `<p class="text-sm text-stone-200 sm:text-base">${b.subtitle}</p>` : ""}
               <div class="pt-2">
                 <a href="#katalog" class="btn-gold inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs tracking-wider uppercase">
@@ -738,32 +717,31 @@
       });
       document.getElementById("catalog-count").textContent = `${list.length} item`;
       if (!list.length) {
-        grid.innerHTML = `<div class="col-span-full rounded-3xl border border-dashed border-white/15 p-12 text-center text-sm text-stone-400">Belum ada produk yang cocok dengan filter.</div>`;
+        grid.innerHTML = `<div class="col-span-full rounded-2xl border border-dashed border-white/15 p-12 text-center text-sm text-stone-400">Belum ada produk yang cocok dengan filter.</div>`;
         return;
       }
       grid.innerHTML = list.map((p, idx) => {
         const est = Number(p.item?.weight || 0) * Number(p.price || 0) + Number(p.labor || 0);
         return `
-          <div class="lux-card reveal group flex flex-col overflow-hidden rounded-3xl" style="transition-delay: ${Math.min(idx * 35, 240)}ms">
-            <button type="button" data-idx="${idx}" class="prod-open relative aspect-square overflow-hidden bg-black/50 text-left">
+          <div class="gallery-card reveal group flex flex-col overflow-hidden rounded-2xl" style="transition-delay: ${Math.min(idx * 35, 210)}ms">
+            <button type="button" data-idx="${idx}" class="prod-open relative aspect-[4/5] overflow-hidden bg-black/50 text-left">
               ${p.image
                 ? `<img src="${asset(p.image)}" alt="${p.model}" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" />`
                 : `<div class="grid h-full place-items-center font-mono-hud text-xs text-stone-500">NO IMAGE</div>`}
-              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"></div>
               <div class="absolute top-3 left-3 flex gap-1.5">
-                <span class="font-mono-hud rounded-full border border-amber-400/40 bg-black/80 px-2.5 py-0.5 text-[10px] font-semibold text-amber-200">${Number(p.item?.weight || 0)} g</span>
-                <span class="font-mono-hud rounded-full border border-white/15 bg-black/80 px-2.5 py-0.5 text-[10px] text-stone-200">${p.item?.purity?.code || "-"}</span>
+                <span class="font-mono-hud rounded-full border border-amber-400/40 bg-black/75 px-2.5 py-0.5 text-[10px] font-medium text-amber-200">${Number(p.item?.weight || 0)} g</span>
+                <span class="font-mono-hud rounded-full border border-white/15 bg-black/75 px-2.5 py-0.5 text-[10px] text-stone-200">${p.item?.purity?.code || "-"}</span>
               </div>
             </button>
             <div class="flex flex-1 flex-col justify-between space-y-3 p-5">
               <div>
                 <div class="font-mono-hud text-[10px] tracking-wider text-stone-400">${p.item?.code || ""} · ${p.barcode}</div>
-                <h3 class="mt-1 line-clamp-1 text-base font-bold text-white transition group-hover:text-amber-200">${p.model}</h3>
+                <h3 class="mt-1 line-clamp-1 text-base font-semibold text-white transition group-hover:text-amber-200">${p.model}</h3>
                 <div class="text-xs text-stone-400">${p.item?.itemType?.name || ""}</div>
-                ${p.cmsDescription ? `<p class="mt-1.5 line-clamp-2 text-xs text-stone-400">${p.cmsDescription}</p>` : ""}
-                <div class="gold-text font-cinzel mt-2.5 text-lg font-bold">${rupiah(est)}</div>
+                <div class="gold-text font-editorial mt-2 text-2xl font-semibold">${rupiah(est)}</div>
               </div>
-              <a href="${buildWaLink(p)}" target="_blank" class="btn-gold block w-full rounded-2xl py-2.5 text-center text-xs tracking-wider uppercase">
+              <a href="${buildWaLink(p)}" target="_blank" class="btn-gold block w-full rounded-xl py-2.5 text-center text-xs tracking-wider uppercase">
                 Tanya via WhatsApp
               </a>
             </div>
@@ -809,7 +787,7 @@
       document.getElementById("hero-title").textContent = d.cmsTitle || "Kemewahan Emas Presisi & Modern";
       document.getElementById("hero-desc").textContent = d.cmsSubtitle || "Koleksi perhiasan emas pilihan dengan kadar terjamin.";
       document.getElementById("footer-name").textContent = d.store?.name || "Gemilang Mas";
-      document.getElementById("hero-live-count").textContent = String((d.products || []).length).padStart(2, "0") + " ITEMS";
+      document.getElementById("hero-live-count").textContent = String((d.products || []).length).padStart(2, "0");
 
       if (d.store?.sidebarLogo) {
         const logo = document.getElementById("nav-logo");
@@ -854,19 +832,20 @@
         m.classList.remove("hidden");
       }
 
+      renderHeroFeature(d.products || []);
       renderMarquee(d.cmsMarquee);
       renderStages(d.cmsStages);
       renderBanners(d.banners || []);
       renderTypePills(d.itemTypes || []);
       renderProducts();
       document.getElementById("search-input").addEventListener("input", renderProducts);
-      setTimeout(hidePreloader, 350);
+      setTimeout(hidePreloader, 300);
     }
 
     init().catch(() => {
       hidePreloader();
       document.getElementById("product-grid").innerHTML =
-        `<div class="col-span-full rounded-3xl border border-rose-500/30 bg-rose-500/10 p-8 text-center text-sm text-rose-300">Gagal memuat katalog dari server ERP.</div>`;
+        `<div class="col-span-full rounded-2xl border border-rose-500/30 bg-rose-500/10 p-8 text-center text-sm text-rose-300">Gagal memuat katalog dari server ERP.</div>`;
     });
   </script>
 </body>
