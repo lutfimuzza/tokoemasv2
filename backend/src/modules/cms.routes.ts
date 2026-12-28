@@ -16,6 +16,21 @@ export const cmsRouter = Router();
 const DEFAULT_WA_TEMPLATE =
   "Halo {storeName}, saya tertarik dengan produk *{model}* (Kode: {code}, Barcode: {barcode}, Berat: {weight} g, Kadar: {purity}). Apakah masih tersedia?";
 
+const DEFAULT_HERO_BADGE = "NEXT-GEN GOLD ATELIER";
+const DEFAULT_MARQUEE =
+  "Verified Gold Purity | Unique Barcode Registry | Transparent Buyback Guarantee | Direct WhatsApp Concierge | Curated Fine Jewelry";
+const DEFAULT_STORY_TITLE = "Dari Emas Murni Menjadi Karya Abadi";
+const DEFAULT_STORY_SUBTITLE =
+  "Enam tahap presisi yang memadukan keahlian pengrajin emas dengan pencatatan digital modern.";
+const DEFAULT_STAGES = [
+  { tag: "01 // ORE", title: "Pemilihan Kadar Murni", desc: "Seleksi bahan emas berkadar teruji dengan standar kemurnian tinggi dan akurat." },
+  { tag: "02 // MELT", title: "Peleburan Presisi", desc: "Peleburan pada suhu terkontrol untuk menghasilkan struktur logam mulia yang homogen." },
+  { tag: "03 // CAST", title: "Pembentukan Detail", desc: "Pencetakan desain cincin dan perhiasan dengan garis proporsi modern yang presisi." },
+  { tag: "04 // QUENCH", title: "Ketahanan Struktur", desc: "Proses pendinginan terkendali agar perhiasan kokoh, nyaman dipakai, dan tahan lama." },
+  { tag: "05 // POLISH", title: "Kilau Cermin Sempurna", desc: "Pemolesan bertahap hingga memancarkan kilau emas mewah di setiap sudut." },
+  { tag: "06 // WEAR", title: "Barcode & Jaminan Buyback", desc: "Setiap unit memiliki barcode seri unik, nota digital, serta jaminan jual kembali transparan." },
+];
+
 /* ============================== PUBLIK (COMPANY PROFILE + KATALOG WA) ============================== */
 cmsRouter.get(
   "/public",
@@ -77,6 +92,11 @@ cmsRouter.get(
         cmsEnabled: Boolean(store?.cmsEnabled),
         cmsTitle: store?.cmsTitle ?? store?.name ?? "Gemilang Mas",
         cmsSubtitle: store?.cmsSubtitle ?? "Koleksi Perhiasan Emas Terpercaya",
+        cmsHeroBadge: store?.cmsHeroBadge ?? DEFAULT_HERO_BADGE,
+        cmsMarquee: store?.cmsMarquee ?? DEFAULT_MARQUEE,
+        cmsStoryTitle: store?.cmsStoryTitle ?? DEFAULT_STORY_TITLE,
+        cmsStorySubtitle: store?.cmsStorySubtitle ?? DEFAULT_STORY_SUBTITLE,
+        cmsStages: Array.isArray(store?.cmsStages) && store.cmsStages.length ? store.cmsStages : DEFAULT_STAGES,
         cmsAbout: store?.cmsAbout ?? null,
         cmsWhatsapp: store?.cmsWhatsapp || store?.phone || null,
         cmsHours: store?.cmsHours ?? null,
@@ -103,10 +123,21 @@ cmsRouter.get(
 );
 
 /* ============================== ADMIN: PENGATURAN HOMEPAGE ============================== */
+const stageSchema = z.object({
+  tag: z.string().trim().max(40),
+  title: z.string().trim().max(100),
+  desc: z.string().trim().max(300),
+});
+
 const settingsBody = z.object({
   cmsEnabled: z.boolean(),
   cmsTitle: optStr(150),
   cmsSubtitle: optStr(255),
+  cmsHeroBadge: optStr(80),
+  cmsMarquee: z.string().trim().max(1000).optional().nullable().transform((v) => v || null),
+  cmsStoryTitle: optStr(150),
+  cmsStorySubtitle: optStr(255),
+  cmsStages: z.array(stageSchema).max(8).optional().nullable(),
   cmsAbout: z.string().trim().max(2000).optional().nullable().transform((v) => v || null),
   cmsWhatsapp: optStr(30),
   cmsHours: optStr(150),
@@ -127,6 +158,11 @@ cmsRouter.get(
         cmsEnabled: store?.cmsEnabled ?? false,
         cmsTitle: store?.cmsTitle ?? store?.name ?? "",
         cmsSubtitle: store?.cmsSubtitle ?? "",
+        cmsHeroBadge: store?.cmsHeroBadge ?? DEFAULT_HERO_BADGE,
+        cmsMarquee: store?.cmsMarquee ?? DEFAULT_MARQUEE,
+        cmsStoryTitle: store?.cmsStoryTitle ?? DEFAULT_STORY_TITLE,
+        cmsStorySubtitle: store?.cmsStorySubtitle ?? DEFAULT_STORY_SUBTITLE,
+        cmsStages: Array.isArray(store?.cmsStages) && store.cmsStages.length ? store.cmsStages : DEFAULT_STAGES,
         cmsAbout: store?.cmsAbout ?? "",
         cmsWhatsapp: store?.cmsWhatsapp ?? store?.phone ?? "",
         cmsHours: store?.cmsHours ?? "",
@@ -146,12 +182,18 @@ cmsRouter.put(
   validate({ body: settingsBody }),
   asyncHandler(async (req, res) => {
     const b = req.body as z.infer<typeof settingsBody>;
+    const stagesVal = b.cmsStages && b.cmsStages.length ? b.cmsStages : Prisma.DbNull;
     const updated = await prisma.storeSetting.upsert({
       where: { id: 1 },
       update: {
         cmsEnabled: b.cmsEnabled,
         cmsTitle: b.cmsTitle ?? null,
         cmsSubtitle: b.cmsSubtitle ?? null,
+        cmsHeroBadge: b.cmsHeroBadge ?? null,
+        cmsMarquee: b.cmsMarquee ?? null,
+        cmsStoryTitle: b.cmsStoryTitle ?? null,
+        cmsStorySubtitle: b.cmsStorySubtitle ?? null,
+        cmsStages: stagesVal,
         cmsAbout: b.cmsAbout ?? null,
         cmsWhatsapp: b.cmsWhatsapp ?? null,
         cmsHours: b.cmsHours ?? null,
@@ -165,6 +207,11 @@ cmsRouter.put(
         cmsEnabled: b.cmsEnabled,
         cmsTitle: b.cmsTitle ?? null,
         cmsSubtitle: b.cmsSubtitle ?? null,
+        cmsHeroBadge: b.cmsHeroBadge ?? null,
+        cmsMarquee: b.cmsMarquee ?? null,
+        cmsStoryTitle: b.cmsStoryTitle ?? null,
+        cmsStorySubtitle: b.cmsStorySubtitle ?? null,
+        cmsStages: stagesVal,
         cmsAbout: b.cmsAbout ?? null,
         cmsWhatsapp: b.cmsWhatsapp ?? null,
         cmsHours: b.cmsHours ?? null,

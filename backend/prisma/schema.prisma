@@ -327,10 +327,15 @@ model StoreSetting {
   sidebarLogo String?  @db.VarChar(255)
   loginLogo   String?  @db.VarChar(255)
   favicon     String?  @db.VarChar(255)
-  cmsEnabled   Boolean  @default(false)
-  cmsTitle     String?  @db.VarChar(150)
-  cmsSubtitle  String?  @db.VarChar(255)
-  cmsAbout     String?  @db.Text
+  cmsEnabled       Boolean  @default(false)
+  cmsTitle         String?  @db.VarChar(150)
+  cmsSubtitle      String?  @db.VarChar(255)
+  cmsHeroBadge     String?  @db.VarChar(80)
+  cmsMarquee       String?  @db.Text
+  cmsStoryTitle    String?  @db.VarChar(150)
+  cmsStorySubtitle String?  @db.VarChar(255)
+  cmsStages        Json?
+  cmsAbout         String?  @db.Text
   cmsWhatsapp  String?  @db.VarChar(30)
   cmsHours     String?  @db.VarChar(150)
   cmsMapUrl    String?  @db.VarChar(500)
