@@ -234,7 +234,7 @@ export function AppShell({ store, menus, branches, userBranchId, branchName, use
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-3 z-30 mx-3 mt-3 flex h-14 items-center justify-between gap-2 rounded-2xl glass px-3 md:h-16 md:px-5">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-2 border-b border-black/10 bg-[#fcf8f0]/80 px-3 backdrop-blur-xl dark:border-white/10 dark:bg-[#141009]/80 md:h-16 md:px-5">
           <div className="flex min-w-0 items-center gap-2">
             <Button variant="ghost" size="icon" className="hidden md:inline-flex" onClick={() => setCollapsed((c) => !c)} aria-label="Ciutkan sidebar">
               {collapsed ? <PanelLeftOpen /> : <PanelLeftClose />}
