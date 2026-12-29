@@ -247,14 +247,14 @@
   </section>
 
   <!-- Floating Pill Navbar -->
-  <header id="site-header" class="fixed top-4 right-0 left-0 z-40 px-4 transition-all duration-500">
-    <div id="nav-pill" class="mx-auto flex max-w-6xl items-center justify-between rounded-full border border-white/10 bg-[#07070b]/75 px-4 py-2.5 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-2xl sm:px-6">
-      <a href="#beranda" class="group flex items-center gap-3">
-        <img id="nav-logo" src="" alt="Logo" class="hidden h-9 w-9 rounded-full border border-amber-400/40 object-cover transition duration-300 group-hover:scale-105" />
-        <div id="nav-logo-fallback" class="btn-cyber-gold grid h-9 w-9 place-items-center rounded-full font-cinzel text-xs">GM</div>
-        <div class="leading-tight">
-          <div id="nav-title" class="text-sm font-bold tracking-wide text-white sm:text-base">Gemilang Mas</div>
-          <div id="nav-sub" class="text-[10px] tracking-wider text-amber-200/70">Fine Gold &amp; Jewelry</div>
+  <header id="site-header" class="fixed top-3 right-0 left-0 z-40 px-3 transition-all duration-500 sm:top-4 sm:px-4">
+    <div id="nav-pill" class="mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-full border border-white/10 bg-[#07070b]/80 px-3.5 py-2 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-2xl sm:px-6 sm:py-2.5">
+      <a href="#beranda" class="group flex min-w-0 items-center gap-2.5 sm:gap-3">
+        <img id="nav-logo" src="" alt="Logo" class="hidden h-8 w-8 shrink-0 rounded-full border border-amber-400/40 object-cover transition duration-300 group-hover:scale-105 sm:h-9 sm:w-9" />
+        <div id="nav-logo-fallback" class="btn-cyber-gold grid h-8 w-8 shrink-0 place-items-center rounded-full font-cinzel text-xs sm:h-9 sm:w-9">GM</div>
+        <div class="min-w-0 leading-tight">
+          <div id="nav-title" class="truncate text-sm font-bold tracking-wide text-white sm:text-base">Gemilang Mas</div>
+          <div id="nav-sub" class="hidden truncate text-[10px] tracking-wider text-amber-200/70 sm:block">Fine Gold &amp; Jewelry</div>
         </div>
       </a>
 
@@ -265,7 +265,7 @@
         <a href="#tentang" class="transition hover:text-amber-300">Atelier</a>
       </nav>
 
-      <a id="nav-wa" href="#kontak" target="_blank" class="btn-cyber-gold inline-flex items-center gap-2 rounded-full px-4 py-2 text-[11px] tracking-wider uppercase sm:px-5">
+      <a id="nav-wa" href="#kontak" target="_blank" class="btn-cyber-gold inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] tracking-wider uppercase sm:gap-2 sm:px-5 sm:py-2">
         <span class="h-1.5 w-1.5 rounded-full bg-emerald-950 animate-pulse"></span>
         <span>Konsultasi WA</span>
       </a>
@@ -274,63 +274,63 @@
 
   <main id="beranda" class="relative z-10">
     <!-- FULL-BLEED FUTURISTIC HERO -->
-    <section id="hero-wrap" class="relative min-h-[92vh] w-full overflow-hidden pt-20">
+    <section id="hero-wrap" class="relative w-full overflow-hidden pt-16 sm:min-h-[92vh] sm:pt-20">
       <!-- Unified Hero + Banner Carousel (Slide 1 = Futuristic Hero, Slide 2+ = CMS Banners) -->
-      <div id="banner-section" class="relative min-h-[82vh] w-full">
-        <div id="banner-track" class="flex min-h-[82vh] transition-transform duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)]">
+      <div id="banner-section" class="relative w-full sm:min-h-[82vh]">
+        <div id="banner-track" class="flex transition-transform duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] sm:min-h-[82vh]">
           <!-- Slide 1: Asymmetric Futuristic Hero -->
-          <div id="hero-primary-slide" class="flex min-h-[82vh] min-w-full items-center">
-            <div class="mx-auto w-full max-w-7xl px-4 py-12 sm:px-8">
-              <div class="grid w-full items-center gap-12 lg:grid-cols-12">
-                <div class="space-y-7 lg:col-span-7">
-                  <div class="inline-flex items-center gap-2.5 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1.5 text-[11px] font-mono-hud tracking-[0.22em] text-amber-300 uppercase">
+          <div id="hero-primary-slide" class="flex min-w-full items-center sm:min-h-[82vh]">
+            <div class="mx-auto w-full max-w-7xl px-4 py-8 sm:px-8 sm:py-12">
+              <div class="grid w-full items-center gap-8 lg:grid-cols-12 lg:gap-12">
+                <div class="space-y-5 text-center sm:space-y-7 lg:col-span-7 lg:text-left">
+                  <div class="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3.5 py-1 text-[10px] font-mono-hud tracking-[0.2em] text-amber-300 uppercase sm:gap-2.5 sm:px-4 sm:py-1.5 sm:text-[11px] sm:tracking-[0.22em]">
                     <span class="h-2 w-2 rounded-full bg-amber-400 animate-ping"></span>
                     <span id="hero-badge-text">Next-Gen Gold Atelier</span>
                   </div>
 
-                  <h1 id="hero-title" class="font-serif-lux gold-gradient-text text-5xl leading-[1.02] font-bold tracking-tight sm:text-7xl lg:text-[5.2rem]">
+                  <h1 id="hero-title" class="font-serif-lux gold-gradient-text text-4xl leading-[1.06] font-bold tracking-tight sm:text-7xl lg:text-[5.2rem]">
                     Kemewahan Emas Presisi &amp; Modern
                   </h1>
 
-                  <p id="hero-desc" class="max-w-xl text-sm leading-relaxed text-stone-300 sm:text-base">
+                  <p id="hero-desc" class="mx-auto max-w-xl text-xs leading-relaxed text-stone-300 sm:text-base lg:mx-0">
                     Koleksi perhiasan emas pilihan dengan kadar teruji, identitas barcode digital per seri, serta konsultasi instan langsung bersama tim ahli kami.
                   </p>
 
-                  <div class="flex flex-wrap items-center gap-4 pt-2">
-                    <a href="#katalog" class="btn-cyber-gold rounded-full px-8 py-3.5 text-xs tracking-[0.16em] uppercase">
+                  <div class="flex flex-col items-stretch justify-center gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 sm:pt-2 lg:justify-start">
+                    <a href="#katalog" class="btn-cyber-gold rounded-full px-7 py-3 text-center text-xs tracking-[0.16em] uppercase sm:px-8 sm:py-3.5">
                       Eksplorasi Koleksi &rarr;
                     </a>
-                    <a id="hero-wa" href="#kontak" target="_blank" class="rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-xs font-semibold tracking-[0.16em] text-white uppercase backdrop-blur transition hover:border-amber-400/50 hover:bg-white/10">
+                    <a id="hero-wa" href="#kontak" target="_blank" class="rounded-full border border-white/15 bg-white/[0.04] px-7 py-3 text-center text-xs font-semibold tracking-[0.16em] text-white uppercase backdrop-blur transition hover:border-amber-400/50 hover:bg-white/10 sm:py-3.5">
                       Konsultasi WhatsApp
                     </a>
                   </div>
                 </div>
 
                 <!-- Interactive 3D Holographic Vault Card -->
-                <div class="lg:col-span-5">
-                  <div class="glass-panel tilt-card relative mx-auto max-w-md overflow-hidden rounded-[2.2rem] p-7 sm:p-8">
+                <div class="pb-12 sm:pb-0 lg:col-span-5">
+                  <div class="glass-panel tilt-card relative mx-auto max-w-md overflow-hidden rounded-3xl p-5 sm:rounded-[2.2rem] sm:p-8">
                     <div class="hud-scan-line pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-transparent via-amber-400/10 to-transparent"></div>
                     <div class="orbit-cw pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full border border-dashed border-amber-400/25"></div>
                     <div class="orbit-ccw pointer-events-none absolute -bottom-16 -left-16 h-44 w-44 rounded-full border border-amber-300/15"></div>
 
-                    <div class="relative space-y-6">
+                    <div class="relative space-y-4 sm:space-y-6">
                       <div class="flex items-center justify-between">
-                        <span class="font-mono-hud text-[10px] tracking-[0.26em] text-amber-300 uppercase">Digital Gold Passport</span>
+                        <span class="font-mono-hud text-[10px] tracking-[0.22em] text-amber-300 uppercase sm:tracking-[0.26em]">Digital Gold Passport</span>
                         <span class="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-0.5 font-mono-hud text-[10px] text-emerald-300">LIVE SYNC</span>
                       </div>
 
-                      <div class="rounded-2xl border border-amber-400/20 bg-black/50 p-5">
+                      <div class="rounded-2xl border border-amber-400/20 bg-black/50 p-4 sm:p-5">
                         <div class="font-mono-hud text-[10px] tracking-widest text-stone-400 uppercase">Koleksi Siap Tayang</div>
-                        <div id="hero-live-count" class="font-cinzel gold-gradient-text mt-1 text-4xl font-bold">00</div>
-                        <div class="mt-2 text-xs text-stone-400">Terverifikasi kadar, berat, &amp; seri barcode unik.</div>
+                        <div id="hero-live-count" class="font-cinzel gold-gradient-text mt-1 text-3xl font-bold sm:text-4xl">00</div>
+                        <div class="mt-1.5 text-[11px] text-stone-400 sm:mt-2 sm:text-xs">Terverifikasi kadar, berat, &amp; seri barcode unik.</div>
                       </div>
 
-                      <div class="grid grid-cols-2 gap-3 font-mono-hud text-xs">
-                        <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+                      <div class="grid grid-cols-2 gap-2.5 font-mono-hud text-xs sm:gap-3">
+                        <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:p-3.5">
                           <div class="text-[10px] text-stone-400 uppercase">Verifikasi</div>
                           <div class="mt-1 font-semibold text-amber-200">100% Presisi</div>
                         </div>
-                        <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+                        <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:p-3.5">
                           <div class="text-[10px] text-stone-400 uppercase">Buyback</div>
                           <div class="mt-1 font-semibold text-amber-200">Nota Digital</div>
                         </div>
@@ -344,14 +344,14 @@
         </div>
 
         <!-- HUD Controls -->
-        <div id="banner-hud" class="pointer-events-none absolute inset-x-0 bottom-6 z-20 mx-auto hidden max-w-7xl items-end justify-between px-4 sm:px-8">
-          <div class="pointer-events-auto flex items-center gap-3 rounded-full border border-white/15 bg-black/55 px-4 py-2 backdrop-blur-xl">
-            <span id="slide-counter" class="font-mono-hud text-xs text-amber-300">01 / 01</span>
+        <div id="banner-hud" class="pointer-events-none absolute inset-x-0 bottom-3 z-20 mx-auto hidden max-w-7xl items-end justify-between px-4 sm:bottom-6 sm:px-8">
+          <div class="pointer-events-auto flex items-center gap-2.5 rounded-full border border-white/15 bg-black/65 px-3.5 py-1.5 backdrop-blur-xl sm:gap-3 sm:px-4 sm:py-2">
+            <span id="slide-counter" class="font-mono-hud text-[11px] text-amber-300 sm:text-xs">01 / 01</span>
             <div id="banner-dots" class="flex items-center gap-1.5"></div>
           </div>
           <div class="pointer-events-auto flex items-center gap-2">
-            <button id="banner-prev" aria-label="Slide sebelumnya" class="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-black/55 text-sm text-white backdrop-blur-xl transition hover:border-amber-400/60 hover:text-amber-300">&#10094;</button>
-            <button id="banner-next" aria-label="Slide berikutnya" class="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-black/55 text-sm text-white backdrop-blur-xl transition hover:border-amber-400/60 hover:text-amber-300">&#10095;</button>
+            <button id="banner-prev" aria-label="Slide sebelumnya" class="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-black/65 text-xs text-white backdrop-blur-xl transition hover:border-amber-400/60 hover:text-amber-300 sm:h-10 sm:w-10 sm:text-sm">&#10094;</button>
+            <button id="banner-next" aria-label="Slide berikutnya" class="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-black/65 text-xs text-white backdrop-blur-xl transition hover:border-amber-400/60 hover:text-amber-300 sm:h-10 sm:w-10 sm:text-sm">&#10095;</button>
           </div>
         </div>
       </div>
@@ -368,68 +368,68 @@
       </div>
     </div>
 
-    <div class="mx-auto max-w-7xl space-y-24 px-4 py-16 sm:px-8">
+    <div class="mx-auto max-w-7xl space-y-14 px-4 py-10 sm:space-y-24 sm:px-8 sm:py-16">
       <!-- BENTO ARCHITECTURE: THE GEMILANG STANDARD (CMS Editable) -->
-      <section id="keunggulan" class="space-y-8">
-        <div class="reveal-up flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <section id="keunggulan" class="space-y-6 sm:space-y-8">
+        <div class="reveal-up flex flex-col justify-between gap-3 sm:flex-row sm:items-end sm:gap-4">
           <div>
-            <span class="font-mono-hud text-[11px] tracking-[0.26em] text-amber-400 uppercase">01 // Architecture of Trust</span>
-            <h2 id="story-title" class="font-serif-lux mt-1 text-4xl font-bold text-white sm:text-5xl">Standar Kemewahan Masa Depan</h2>
+            <span class="font-mono-hud text-[10px] tracking-[0.24em] text-amber-400 uppercase sm:text-[11px] sm:tracking-[0.26em]">01 // Architecture of Trust</span>
+            <h2 id="story-title" class="font-serif-lux mt-1 text-3xl font-bold text-white sm:text-5xl">Standar Kemewahan Masa Depan</h2>
           </div>
           <p id="story-subtitle" class="max-w-md text-xs leading-relaxed text-stone-400 sm:text-sm">
             Menggabungkan keahlian perhiasan emas klasik dengan pencatatan inventori digital real-time.
           </p>
         </div>
 
-        <div id="bento-stages" class="grid gap-4 md:grid-cols-12"></div>
+        <div id="bento-stages" class="grid gap-3.5 sm:gap-4 md:grid-cols-12"></div>
       </section>
 
       <!-- KATALOG PRODUK FUTURISTIK -->
-      <section id="katalog" class="space-y-7">
-        <div class="reveal-up flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+      <section id="katalog" class="space-y-5 sm:space-y-7">
+        <div class="reveal-up flex flex-col justify-between gap-4 lg:flex-row lg:items-end lg:gap-5">
           <div>
-            <span class="font-mono-hud text-[11px] tracking-[0.26em] text-amber-400 uppercase">02 // Curated Vault</span>
-            <h2 class="font-serif-lux mt-1 text-4xl font-bold text-white sm:text-5xl">Koleksi Siap Tayang</h2>
-            <p class="mt-1.5 text-xs text-stone-400 sm:text-sm">Klik kartu untuk inspeksi detail atau langsung konsultasi ke WhatsApp admin.</p>
+            <span class="font-mono-hud text-[10px] tracking-[0.24em] text-amber-400 uppercase sm:text-[11px] sm:tracking-[0.26em]">02 // Curated Vault</span>
+            <h2 class="font-serif-lux mt-1 text-3xl font-bold text-white sm:text-5xl">Koleksi Siap Tayang</h2>
+            <p class="mt-1 text-xs text-stone-400 sm:mt-1.5 sm:text-sm">Klik kartu untuk inspeksi detail atau langsung konsultasi ke WhatsApp admin.</p>
           </div>
 
-          <div class="flex flex-wrap items-center gap-3">
-            <div class="relative">
-              <svg class="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-amber-300/70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input id="search-input" type="text" placeholder="Cari model, kode, kadar..." class="w-60 rounded-full border border-white/15 bg-white/[0.04] py-2.5 pr-4 pl-11 text-xs text-white placeholder-stone-400 backdrop-blur-xl transition focus:border-amber-400/60 focus:outline-none sm:w-72" />
+          <div class="flex w-full items-center gap-2 sm:w-auto sm:gap-3">
+            <div class="relative flex-1 sm:flex-none">
+              <svg class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-amber-300/70 sm:left-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="search-input" type="text" placeholder="Cari model, kode, kadar..." class="w-full rounded-full border border-white/15 bg-white/[0.04] py-2 pr-4 pl-10 text-xs text-white placeholder-stone-400 backdrop-blur-xl transition focus:border-amber-400/60 focus:outline-none sm:w-72 sm:py-2.5 sm:pl-11" />
             </div>
-            <span id="catalog-count" class="font-mono-hud rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-2.5 text-[11px] text-amber-200">0 item</span>
+            <span id="catalog-count" class="font-mono-hud shrink-0 rounded-full border border-amber-400/30 bg-amber-400/10 px-3.5 py-2 text-[11px] text-amber-200 sm:px-4 sm:py-2.5">0 item</span>
           </div>
         </div>
 
         <!-- Animated Pill Filters -->
         <div id="type-pills" class="reveal-up flex gap-2 overflow-x-auto pb-1"></div>
 
-        <!-- Product Grid -->
-        <div id="product-grid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <div class="col-span-full rounded-3xl border border-white/10 bg-white/[0.02] p-14 text-center font-mono-hud text-xs tracking-wider text-stone-400 uppercase">
+        <!-- Product Grid (2 columns on mobile, 4 on desktop) -->
+        <div id="product-grid" class="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+          <div class="col-span-full rounded-3xl border border-white/10 bg-white/[0.02] p-10 text-center font-mono-hud text-xs tracking-wider text-stone-400 uppercase sm:p-14">
             Menghubungkan ke brankas katalog...
           </div>
         </div>
       </section>
 
       <!-- ATELIER / TENTANG KAMI & CONCIERGE -->
-      <section id="tentang" class="glass-panel reveal-up relative overflow-hidden rounded-[2.4rem] p-7 sm:p-10 lg:p-12">
+      <section id="tentang" class="glass-panel reveal-up relative overflow-hidden rounded-3xl p-5 sm:rounded-[2.4rem] sm:p-10 lg:p-12">
         <div class="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-amber-500/10 blur-[100px]"></div>
-        <div class="grid gap-10 lg:grid-cols-12">
-          <div class="flex flex-col justify-between space-y-6 lg:col-span-7">
-            <div class="space-y-4">
-              <span class="font-mono-hud text-[11px] tracking-[0.26em] text-amber-400 uppercase">03 // The Atelier</span>
-              <h2 class="font-serif-lux gold-gradient-text text-4xl font-bold sm:text-5xl">Tentang Kami</h2>
-              <p id="about-text" class="whitespace-pre-line text-sm leading-relaxed text-stone-300 sm:text-base"></p>
+        <div class="grid gap-6 lg:grid-cols-12 lg:gap-10">
+          <div class="flex flex-col justify-between space-y-5 lg:col-span-7">
+            <div class="space-y-3 sm:space-y-4">
+              <span class="font-mono-hud text-[10px] tracking-[0.24em] text-amber-400 uppercase sm:text-[11px] sm:tracking-[0.26em]">03 // The Atelier</span>
+              <h2 class="font-serif-lux gold-gradient-text text-3xl font-bold sm:text-5xl">Tentang Kami</h2>
+              <p id="about-text" class="whitespace-pre-line text-xs leading-relaxed text-stone-300 sm:text-base"></p>
             </div>
-            <div class="flex flex-wrap gap-3 font-mono-hud text-[11px] text-stone-400">
-              <span class="rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5">Trusted Craftsmanship</span>
-              <span class="rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5">Real-Time Inventory</span>
+            <div class="flex flex-wrap gap-2 font-mono-hud text-[10px] text-stone-400 sm:gap-3 sm:text-[11px]">
+              <span class="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 sm:px-3.5 sm:py-1.5">Trusted Craftsmanship</span>
+              <span class="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 sm:px-3.5 sm:py-1.5">Real-Time Inventory</span>
             </div>
           </div>
 
-          <div id="kontak" class="flex flex-col justify-between space-y-6 rounded-3xl border border-amber-400/25 bg-black/60 p-6 backdrop-blur-xl lg:col-span-5">
+          <div id="kontak" class="flex flex-col justify-between space-y-5 rounded-2xl border border-amber-400/25 bg-black/60 p-4 backdrop-blur-xl sm:rounded-3xl sm:p-6 lg:col-span-5">
             <div class="space-y-4">
               <div class="flex items-center justify-between">
                 <h3 class="text-base font-bold text-amber-200">Concierge &amp; Kunjungan</h3>
@@ -475,15 +475,15 @@
   </footer>
 
   <!-- Modal Detail Produk -->
-  <div id="prod-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-xl transition-opacity">
-    <div id="prod-modal-box" class="relative w-full max-w-2xl scale-95 overflow-hidden rounded-[2rem] border border-amber-400/25 bg-[#0c0c12] opacity-0 shadow-[0_30px_90px_-20px_rgba(212,166,74,0.45)] transition-all duration-300">
-      <button id="modal-close" class="absolute top-4 right-4 z-10 rounded-full border border-white/15 bg-black/70 px-3.5 py-1.5 font-mono-hud text-[11px] text-white transition hover:border-amber-400/60 hover:bg-black">ESC / Tutup</button>
+  <div id="prod-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-3 backdrop-blur-xl transition-opacity sm:p-4">
+    <div id="prod-modal-box" class="relative max-h-[90dvh] w-full max-w-2xl scale-95 overflow-y-auto rounded-3xl border border-amber-400/25 bg-[#0c0c12] opacity-0 shadow-[0_30px_90px_-20px_rgba(212,166,74,0.45)] transition-all duration-300 sm:rounded-[2rem]">
+      <button id="modal-close" class="absolute top-3 right-3 z-10 rounded-full border border-white/15 bg-black/75 px-3 py-1 font-mono-hud text-[11px] text-white transition hover:border-amber-400/60 hover:bg-black sm:top-4 sm:right-4 sm:px-3.5 sm:py-1.5">Tutup</button>
       <div class="grid sm:grid-cols-2">
-        <div class="relative aspect-square bg-black/60">
+        <div class="relative aspect-[4/3] bg-black/60 sm:aspect-square">
           <img id="modal-img" src="" alt="" class="h-full w-full object-cover" />
           <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0c0c12] via-transparent to-transparent sm:hidden"></div>
         </div>
-        <div class="flex flex-col justify-between space-y-5 p-6 sm:p-7">
+        <div class="flex flex-col justify-between space-y-4 p-5 sm:space-y-5 sm:p-7">
           <div class="space-y-2.5">
             <div id="modal-code" class="font-mono-hud text-[11px] text-amber-300"></div>
             <h3 id="modal-title" class="font-serif-lux text-3xl font-bold text-white"></h3>
@@ -657,18 +657,18 @@
       hud.classList.add("flex");
 
       const slidesHtml = banners.map((b) => `
-        <div class="cms-banner-slide relative min-h-[82vh] min-w-full overflow-hidden">
+        <div class="cms-banner-slide relative min-h-[430px] min-w-full overflow-hidden sm:min-h-[82vh]">
           <img src="${asset(b.image)}" alt="${b.title || "Banner"}" class="banner-img absolute inset-0 h-full w-full object-cover" />
           <div class="absolute inset-0 bg-gradient-to-t from-[#030305] via-[#030305]/45 to-black/30"></div>
-          <div class="absolute inset-x-0 bottom-24 mx-auto max-w-7xl px-4 sm:px-8">
-            <div class="max-w-2xl space-y-3">
-              <span class="inline-flex items-center gap-2 rounded-full border border-amber-400/35 bg-black/50 px-3.5 py-1 font-mono-hud text-[10px] tracking-[0.24em] text-amber-300 uppercase backdrop-blur">
+          <div class="absolute inset-x-0 bottom-16 mx-auto max-w-7xl px-4 sm:bottom-24 sm:px-8">
+            <div class="max-w-2xl space-y-2 sm:space-y-3">
+              <span class="inline-flex items-center gap-2 rounded-full border border-amber-400/35 bg-black/50 px-3 py-1 font-mono-hud text-[10px] tracking-[0.2em] text-amber-300 uppercase backdrop-blur sm:px-3.5 sm:tracking-[0.24em]">
                 Featured Showcase
               </span>
-              ${b.title ? `<h2 class="font-serif-lux gold-gradient-text text-4xl leading-tight font-bold sm:text-6xl">${b.title}</h2>` : ""}
-              ${b.subtitle ? `<p class="text-sm text-stone-200 sm:text-base">${b.subtitle}</p>` : ""}
-              <div class="pt-2">
-                <a href="#katalog" class="btn-cyber-gold inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs tracking-wider uppercase">
+              ${b.title ? `<h2 class="font-serif-lux gold-gradient-text text-2xl leading-tight font-bold sm:text-6xl">${b.title}</h2>` : ""}
+              ${b.subtitle ? `<p class="line-clamp-2 text-xs text-stone-200 sm:line-clamp-none sm:text-base">${b.subtitle}</p>` : ""}
+              <div class="pt-1 sm:pt-2">
+                <a href="#katalog" class="btn-cyber-gold inline-flex items-center gap-2 rounded-full px-5 py-2 text-[11px] tracking-wider uppercase sm:px-6 sm:py-2.5 sm:text-xs">
                   Lihat Koleksi &rarr;
                 </a>
               </div>
@@ -764,30 +764,30 @@
       grid.innerHTML = list.map((p, idx) => {
         const est = Number(p.item?.weight || 0) * Number(p.price || 0) + Number(p.labor || 0);
         return `
-          <div class="glass-panel tilt-card reveal-up group flex flex-col overflow-hidden rounded-3xl" style="transition-delay: ${Math.min(idx * 45, 360)}ms">
+          <div class="glass-panel tilt-card reveal-up group flex flex-col overflow-hidden rounded-2xl sm:rounded-3xl" style="transition-delay: ${Math.min(idx * 35, 210)}ms">
             <button type="button" data-idx="${idx}" class="prod-open relative aspect-square overflow-hidden bg-black/50 text-left">
               ${p.image
-                ? `<img src="${asset(p.image)}" alt="${p.model}" class="h-full w-full object-cover transition duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110" />`
-                : `<div class="grid h-full place-items-center font-mono-hud text-xs text-stone-500">NO IMAGE</div>`}
+                ? `<img src="${asset(p.image)}" alt="${p.model}" loading="lazy" class="h-full w-full object-cover transition duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110" />`
+                : `<div class="grid h-full place-items-center font-mono-hud text-[10px] text-stone-500 sm:text-xs">NO IMAGE</div>`}
               <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-60 transition duration-300 group-hover:opacity-90"></div>
-              <div class="absolute top-3 left-3 flex gap-1.5">
-                <span class="font-mono-hud rounded-full border border-amber-400/40 bg-black/75 px-2.5 py-0.5 text-[10px] font-semibold text-amber-200 backdrop-blur">${Number(p.item?.weight || 0)} g</span>
-                <span class="font-mono-hud rounded-full border border-white/15 bg-black/75 px-2.5 py-0.5 text-[10px] text-stone-200 backdrop-blur">${p.item?.purity?.code || "-"}</span>
+              <div class="absolute top-2 left-2 flex flex-wrap gap-1 sm:top-3 sm:left-3 sm:gap-1.5">
+                <span class="font-mono-hud rounded-full border border-amber-400/40 bg-black/75 px-2 py-0.5 text-[9px] font-semibold text-amber-200 backdrop-blur sm:px-2.5 sm:text-[10px]">${Number(p.item?.weight || 0)} g</span>
+                <span class="font-mono-hud rounded-full border border-white/15 bg-black/75 px-2 py-0.5 text-[9px] text-stone-200 backdrop-blur sm:px-2.5 sm:text-[10px]">${p.item?.purity?.code || "-"}</span>
               </div>
-              <span class="absolute right-3 bottom-3 rounded-full border border-white/20 bg-black/70 px-3 py-1 font-mono-hud text-[10px] text-white opacity-0 backdrop-blur transition duration-300 group-hover:opacity-100">
+              <span class="hidden sm:inline-block absolute right-3 bottom-3 rounded-full border border-white/20 bg-black/70 px-3 py-1 font-mono-hud text-[10px] text-white opacity-0 backdrop-blur transition duration-300 group-hover:opacity-100">
                 Inspeksi &rarr;
               </span>
             </button>
-            <div class="flex flex-1 flex-col justify-between space-y-3 p-5">
+            <div class="flex flex-1 flex-col justify-between space-y-2.5 p-3 sm:space-y-3 sm:p-5">
               <div>
-                <div class="font-mono-hud text-[10px] tracking-wider text-stone-400">${p.item?.code || ""} · ${p.barcode}</div>
-                <h3 class="mt-1 line-clamp-1 text-base font-bold text-white transition group-hover:text-amber-200">${p.model}</h3>
-                <div class="text-xs text-stone-400">${p.item?.itemType?.name || ""}</div>
-                ${p.cmsDescription ? `<p class="mt-1.5 line-clamp-2 text-xs text-stone-400">${p.cmsDescription}</p>` : ""}
-                <div class="gold-gradient-text font-cinzel mt-2.5 text-lg font-bold">${rupiah(est)}</div>
+                <div class="font-mono-hud truncate text-[9px] tracking-wider text-stone-400 sm:text-[10px]">${p.item?.code || ""} · ${p.barcode}</div>
+                <h3 class="mt-0.5 line-clamp-1 text-xs font-bold text-white transition group-hover:text-amber-200 sm:mt-1 sm:text-base">${p.model}</h3>
+                <div class="text-[11px] text-stone-400 sm:text-xs">${p.item?.itemType?.name || ""}</div>
+                ${p.cmsDescription ? `<p class="mt-1 hidden line-clamp-2 text-xs text-stone-400 sm:block">${p.cmsDescription}</p>` : ""}
+                <div class="gold-gradient-text font-cinzel mt-1.5 text-sm font-bold sm:mt-2.5 sm:text-lg">${rupiah(est)}</div>
               </div>
-              <a href="${buildWaLink(p)}" target="_blank" class="btn-cyber-gold block w-full rounded-2xl py-2.5 text-center text-xs tracking-wider uppercase">
-                Tanya via WhatsApp
+              <a href="${buildWaLink(p)}" target="_blank" class="btn-cyber-gold block w-full rounded-xl py-2 text-center text-[10px] tracking-wider uppercase sm:rounded-2xl sm:py-2.5 sm:text-xs">
+                Tanya WA
               </a>
             </div>
           </div>
