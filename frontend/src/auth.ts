@@ -9,38 +9,27 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       credentials: { email: {}, password: {} },
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) return null;
-        const payload = JSON.stringify({ email: credentials.email, password: credentials.password });
-        const candidates = [
-          API_URL,
-          `http://127.0.0.1:${process.env.PORT ?? 4000}/api`,
-          "http://localhost:4000/api",
-        ].filter((v, i, a) => Boolean(v) && a.indexOf(v) === i);
-
-        for (const base of candidates) {
-          try {
-            const res = await fetch(`${base}/auth/login`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: payload,
-            });
-            if (res.status === 401) return null;
-            if (!res.ok) continue;
-            const { data } = await res.json();
-            return {
-              id: data.user.id,
-              name: data.user.name,
-              email: data.user.email,
-              accessToken: data.accessToken,
-              permissions: data.user.permissions,
-              roleCode: data.user.roleCode,
-              branchId: data.user.branchId ?? null,
-              branchName: data.user.branchName ?? null,
-            };
-          } catch {
-            // Coba kandidat URL berikutnya jika gagal koneksi
-          }
+        try {
+          const res = await fetch(`${API_URL}/auth/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: credentials.email, password: credentials.password }),
+          });
+          if (!res.ok) return null;
+          const { data } = await res.json();
+          return {
+            id: data.user.id,
+            name: data.user.name,
+            email: data.user.email,
+            accessToken: data.accessToken,
+            permissions: data.user.permissions,
+            roleCode: data.user.roleCode,
+            branchId: data.user.branchId ?? null,
+            branchName: data.user.branchName ?? null,
+          };
+        } catch {
+          return null;
         }
-        return null;
       },
     }),
   ],
