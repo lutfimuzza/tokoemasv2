@@ -474,11 +474,17 @@ inventoryRouter.get(
       .enum(["MASUK_SUPPLIER", "MASUK_LAIN", "MASUK_BUYBACK", "KELUAR", "RUSAK_LEBUR", "CUCI_TOKO", "SELESAI_CUCI", "PINDAH_BAKI"])
       .safeParse(req.query.type);
     const pendingOnly = req.query.pending === "1";
+    const rawFrom = String(req.query.from ?? "").trim();
+    const rawTo = String(req.query.to ?? "").trim();
+    const dateFilter: Prisma.DateTimeFilter = {};
+    if (/^\d{4}-\d{2}-\d{2}$/.test(rawFrom)) dateFilter.gte = parseJakartaDayStart(rawFrom);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(rawTo)) dateFilter.lte = new Date(`${rawTo}T23:59:59.999+07:00`);
 
     const where: Prisma.StockMovementWhereInput = {
       ...(branchId ? { branchId } : {}),
       ...(typeParse.success ? { type: typeParse.data } : {}),
       ...(pendingOnly ? { serialPending: true } : {}),
+      ...(dateFilter.gte || dateFilter.lte ? { createdAt: dateFilter } : {}),
       ...(q
         ? {
             OR: [

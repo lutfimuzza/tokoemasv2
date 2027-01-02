@@ -241,15 +241,32 @@ export function BuybackMode({ token }: { token: string }) {
 
   async function lookupSale(e?: React.FormEvent) {
     e?.preventDefault();
-    if (!invoiceInput.trim()) return;
+    const q = invoiceInput.trim();
+    if (!q) return;
     setSearching(true);
     try {
       const res = await apiFetch<{ data: SaleLookup }>(
-        `/pos/sale-lookup?invoiceNo=${encodeURIComponent(invoiceInput.trim())}`,
+        `/pos/sale-lookup?q=${encodeURIComponent(q)}`,
         token
       );
       setSale(res.data);
-      setCart([]);
+      const matched = res.data.items.find(
+        (it) => it.barcode?.toLowerCase() === q.toLowerCase() && !it.alreadyBoughtBack
+      );
+      if (matched) {
+        const defDedPerGram = Math.round(Number(matched.item.purity.deductionPerGram || 0));
+        setCart([
+          {
+            si: matched,
+            purchaseTypeId: defaultBuybackPtId,
+            buyPricePerGram: String(Math.round(Number(matched.item.purity.sellPrice || matched.pricePerGram || 0))),
+            labor: "0",
+            deduction: String(defDedPerGram),
+          },
+        ]);
+      } else {
+        setCart([]);
+      }
     } catch (err: any) {
       setSale(null);
       toast.error(err.message);
@@ -264,7 +281,7 @@ export function BuybackMode({ token }: { token: string }) {
       if (prev.some((l) => l.si.id === si.id)) {
         return prev.filter((l) => l.si.id !== si.id);
       }
-      const defDed = Math.round(Number(si.item.purity.deductionPerGram || 0) * Number(si.weight));
+      const defDedPerGram = Math.round(Number(si.item.purity.deductionPerGram || 0));
       return [
         ...prev,
         {
@@ -272,7 +289,7 @@ export function BuybackMode({ token }: { token: string }) {
           purchaseTypeId: defaultBuybackPtId,
           buyPricePerGram: String(Math.round(Number(si.item.purity.sellPrice || si.pricePerGram || 0))),
           labor: "0",
-          deduction: String(defDed),
+          deduction: String(defDedPerGram),
         },
       ];
     });
@@ -281,7 +298,7 @@ export function BuybackMode({ token }: { token: string }) {
   const lineSub = (l: BuybackLine) =>
     Math.max(
       0,
-      (Number(l.buyPricePerGram) || 0) * Number(l.si.weight) + (Number(l.labor) || 0) - (Number(l.deduction) || 0)
+      ((Number(l.buyPricePerGram) || 0) - (Number(l.deduction) || 0)) * Number(l.si.weight) - (Number(l.labor) || 0)
     );
   const baruTotal = useMemo(() => cart.reduce((s, l) => s + lineSub(l), 0), [cart]);
 
@@ -306,7 +323,7 @@ export function BuybackMode({ token }: { token: string }) {
             purchaseTypeId: l.purchaseTypeId,
             buyPricePerGram: Number(l.buyPricePerGram) || 0,
             labor: Number(l.labor) || 0,
-            deduction: Number(l.deduction) || 0,
+            deduction: Math.round((Number(l.deduction) || 0) * Number(l.si.weight)),
           })),
         }),
       });
@@ -344,12 +361,12 @@ export function BuybackMode({ token }: { token: string }) {
   }, [items, itemQuery]);
 
   function selectLamaItem(it: ItemOption) {
-    const defDed = Math.round(Number(it.purity.deductionPerGram || 0) * Number(it.weight));
+    const defDedPerGram = Math.round(Number(it.purity.deductionPerGram || 0));
     setLamaForm((f) => ({
       ...f,
       itemId: it.id,
       buyPricePerGram: String(Math.round(Number(it.purity.sellPrice || 0))),
-      deduction: String(defDed),
+      deduction: String(defDedPerGram),
     }));
     setItemQuery("");
     setItemDropOpen(false);
@@ -359,9 +376,8 @@ export function BuybackMode({ token }: { token: string }) {
     if (!selectedLamaItem) return 0;
     return Math.max(
       0,
-      (Number(lamaForm.buyPricePerGram) || 0) * Number(selectedLamaItem.weight) +
-        (Number(lamaForm.labor) || 0) -
-        (Number(lamaForm.deduction) || 0)
+      ((Number(lamaForm.buyPricePerGram) || 0) - (Number(lamaForm.deduction) || 0)) * Number(selectedLamaItem.weight) -
+        (Number(lamaForm.labor) || 0)
     );
   }, [selectedLamaItem, lamaForm]);
 
@@ -415,7 +431,8 @@ export function BuybackMode({ token }: { token: string }) {
       fd.append("purchaseTypeId", lamaForm.purchaseTypeId);
       if (lamaForm.trayId) fd.append("trayId", lamaForm.trayId);
       fd.append("buyPricePerGram", lamaForm.buyPricePerGram || "0");
-      fd.append("deduction", lamaForm.deduction || "0");
+      const totalDeduction = Math.round((Number(lamaForm.deduction) || 0) * Number(selectedLamaItem?.weight ?? 1));
+      fd.append("deduction", String(totalDeduction));
       fd.append("labor", lamaForm.labor || "0");
       fd.append("targetStatus", lamaForm.targetStatus);
       fd.append("paymentMethodId", lamaPaymentMethodId);
@@ -503,13 +520,13 @@ export function BuybackMode({ token }: { token: string }) {
                   <Search className="pointer-events-none absolute left-3 top-1/2 z-10 size-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     className="pl-9 font-mono"
-                    placeholder="Masukkan No. Faktur Penjualan (mis. PJ-20261216-0001)..."
+                    placeholder="Scan / masukkan Barcode atau No. Faktur (mis. PJ-20261216-0001)..."
                     value={invoiceInput}
                     onChange={(e) => setInvoiceInput(e.target.value)}
                   />
                 </div>
                 <Button type="submit" disabled={searching}>
-                  {searching ? "Mencari..." : "Cari Faktur"}
+                  {searching ? "Mencari..." : "Cari"}
                 </Button>
               </form>
             </Card>
@@ -647,16 +664,19 @@ export function BuybackMode({ token }: { token: string }) {
                           />
                         </div>
                         <div>
-                          <label className="text-[11px] text-muted-foreground">Potongan (-)</label>
+                          <label className="text-[11px] text-muted-foreground">Potongan/gr (-)</label>
                           <MoneyInput
                             value={l.deduction}
                             onValueChange={(v) =>
                               setCart((prev) => prev.map((x) => (x.si.id === l.si.id ? { ...x, deduction: v } : x)))
                             }
                           />
+                          <p className="mt-0.5 text-[10px] text-muted-foreground">
+                            Total: {rupiah((Number(l.deduction) || 0) * Number(l.si.weight))}
+                          </p>
                         </div>
                         <div>
-                          <label className="text-[11px] text-muted-foreground">Ongkos (+)</label>
+                          <label className="text-[11px] text-muted-foreground">Potongan Kerusakan (-)</label>
                           <MoneyInput
                             value={l.labor}
                             onValueChange={(v) =>
@@ -919,15 +939,20 @@ export function BuybackMode({ token }: { token: string }) {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-sm font-medium">Potongan (-) (default Kadar)</label>
+                <label className="text-sm font-medium">Potongan / gram (-) (default Kadar)</label>
                 <MoneyInput
                   value={lamaForm.deduction}
                   onValueChange={(v) => setLamaForm((f) => ({ ...f, deduction: v }))}
                 />
+                {selectedLamaItem && (
+                  <p className="text-[11px] text-muted-foreground">
+                    Total potongan: {rupiah((Number(lamaForm.deduction) || 0) * Number(selectedLamaItem.weight))}
+                  </p>
+                )}
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-sm font-medium">Ongkos (+)</label>
+                <label className="text-sm font-medium">Potongan Kerusakan (-)</label>
                 <MoneyInput
                   value={lamaForm.labor}
                   onValueChange={(v) => setLamaForm((f) => ({ ...f, labor: v }))}

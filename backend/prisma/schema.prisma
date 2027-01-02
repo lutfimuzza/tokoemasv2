@@ -78,6 +78,7 @@ model Branch {
   opnameSessions   StockOpnameSession[]
   services         ServiceOrder[]
   financeEntries   FinanceEntry[]
+  cashShifts       CashShift[]
 
   @@map("branches")
 }
@@ -143,6 +144,8 @@ model User {
   opnameSessions StockOpnameSession[]
   services       ServiceOrder[]
   financeEntries FinanceEntry[]
+  openedShifts   CashShift[]    @relation("ShiftOpenedBy")
+  closedShifts   CashShift[]    @relation("ShiftClosedBy")
 
   @@index([roleId])
   @@index([branchId])
@@ -359,6 +362,35 @@ model CmsBanner {
 
   @@index([isActive, sortOrder])
   @@map("cms_banners")
+}
+
+enum CashShiftStatus {
+  OPEN
+  CLOSED
+}
+
+model CashShift {
+  id           String          @id @default(cuid())
+  branchId     String?
+  openedById   String
+  closedById   String?
+  openedAt     DateTime        @default(now())
+  closedAt     DateTime?
+  openingCash  Decimal         @db.Decimal(15, 2)
+  expectedCash Decimal?        @db.Decimal(15, 2)
+  actualCash   Decimal?        @db.Decimal(15, 2)
+  difference   Decimal?        @db.Decimal(15, 2)
+  status       CashShiftStatus @default(OPEN)
+  openNote     String?         @db.VarChar(255)
+  closeNote    String?         @db.VarChar(255)
+
+  branch   Branch? @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  openedBy User    @relation("ShiftOpenedBy", fields: [openedById], references: [id])
+  closedBy User?   @relation("ShiftClosedBy", fields: [closedById], references: [id], onDelete: SetNull)
+
+  @@index([branchId])
+  @@index([status, openedAt])
+  @@map("cash_shifts")
 }
 
 model PrinterSetting {

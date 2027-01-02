@@ -80,8 +80,8 @@ function renderCopy(
   // Foto real pict saat dijual (hanya di Nota Konsumen, ditampilkan setelah Total)
   const realPicts = isConsumer
     ? sale.items
-        .map((it) => ({ series: it.series, code: it.itemCode, url: assetUrl(it.image) }))
-        .filter((x): x is { series: string; code: string; url: string } => !!x.url)
+        .map((it) => ({ series: it.series, code: it.itemCode, barcode: it.barcode, url: assetUrl(it.image) }))
+        .filter((x): x is { series: string; code: string; barcode: string | null | undefined; url: string } => !!x.url)
     : [];
 
   if (cfg.type === "THERMAL") {
@@ -93,7 +93,7 @@ function renderCopy(
           ${catalogPhoto ? `<img src="${esc(catalogPhoto)}" class="t-img" />` : ""}
           <div class="t-info">
             <div class="b">${esc(it.series)}</div>
-            <div class="muted">${esc(it.itemCode)} · ${esc(gram(it.weight))} × ${it.qty}${cfg.showPurity ? ` · ${esc(it.purityCode)}` : ""}</div>
+            <div class="muted">${it.barcode ? `<b>${esc(it.barcode)}</b> · ` : ""}${esc(it.itemCode)} · ${esc(gram(it.weight))} × ${it.qty}${cfg.showPurity ? ` · ${esc(it.purityCode)}` : ""}</div>
             <div class="muted">Harga/g: ${esc(rupiah(it.pricePerGram))}</div>
             ${showLabor && Number(it.labor) > 0 ? `<div class="muted">Ongkos: ${esc(rupiah(it.labor))}</div>` : ""}
             ${showDiscount && Number(it.discount) > 0 ? `<div class="muted">Diskon: -${esc(rupiah(it.discount))}</div>` : ""}
@@ -162,7 +162,7 @@ function renderCopy(
       return `
       <tr>
         ${showItemPhoto ? `<td>${catalogPhoto ? `<img src="${esc(catalogPhoto)}" class="s-img" />` : `<div class="s-img empty">-</div>`}</td>` : ""}
-        <td><div class="b">${esc(it.series)}</div><div class="muted">${esc(it.itemCode)}${it.item?.itemType?.name ? ` · ${esc(it.item.itemType.name)}` : ""}</div></td>
+        <td><div class="b">${esc(it.series)}</div><div class="muted">${it.barcode ? `<span style="font-family:monospace;font-weight:600">${esc(it.barcode)}</span> · ` : ""}${esc(it.itemCode)}${it.item?.itemType?.name ? ` · ${esc(it.item.itemType.name)}` : ""}</div></td>
         ${cfg.showPurity ? `<td>${esc(it.purityCode)}</td>` : ""}
         <td class="r">${esc(gram(it.weight))} × ${it.qty}</td>
         <td class="r">${esc(rupiah(it.pricePerGram))}</td>
@@ -180,7 +180,7 @@ function renderCopy(
           ${realPicts
             .map(
               (p) =>
-                `<div class="rp-card"><img src="${esc(p.url)}" /><div class="muted">${esc(p.series)} (${esc(p.code)})</div></div>`
+                `<div class="rp-card"><img src="${esc(p.url)}" /><div class="muted">${esc(p.series)} (${p.barcode ? `${esc(p.barcode)} · ` : ""}${esc(p.code)})</div></div>`
             )
             .join("")}
         </div>
@@ -256,10 +256,33 @@ const PAGE_CSS: Record<PrinterConfig["paperSize"], string> = {
   "80MM": "80mm auto",
 };
 
-/** Cetak 2 rangkap nota (Nota Konsumen dengan foto + Nota Rekap Toko tanpa foto). */
-export function printDualReceipt(sale: PrintableSale, store: StoreInfo, cfg: PrinterConfig) {
+/** Cetak 2 rangkap nota (Nota Konsumen dengan foto + Nota Rekap Toko tanpa foto), atau per item jika perItem = true. */
+export function printDualReceipt(
+  sale: PrintableSale,
+  store: StoreInfo,
+  cfg: PrinterConfig,
+  opts?: { perItem?: boolean }
+) {
   const w = window.open("", "_blank");
   if (!w) throw new Error("Pop-up diblokir browser. Izinkan pop-up untuk mencetak nota.");
+
+  const copiesHtml =
+    opts?.perItem && sale.items.length > 0
+      ? sale.items
+          .map((it) => {
+            const itemSub = Number(it.total) + Number(it.discount ?? 0);
+            const singleSale: PrintableSale = {
+              ...sale,
+              items: [it],
+              subtotal: itemSub,
+              discount: it.discount ?? 0,
+              total: it.total,
+              paidAmount: it.total,
+            };
+            return renderCopy("KONSUMEN", singleSale, store, cfg) + renderCopy("TOKO", singleSale, store, cfg);
+          })
+          .join("")
+      : renderCopy("KONSUMEN", sale, store, cfg) + renderCopy("TOKO", sale, store, cfg);
 
   const html = `<!doctype html>
 <html>
@@ -328,8 +351,7 @@ export function printDualReceipt(sale: PrintableSale, store: StoreInfo, cfg: Pri
   </style>
 </head>
 <body>
-  ${renderCopy("KONSUMEN", sale, store, cfg)}
-  ${renderCopy("TOKO", sale, store, cfg)}
+  ${copiesHtml}
   <script>
     window.addEventListener("load", () => setTimeout(() => { window.print(); window.close(); }, 250));
   </script>

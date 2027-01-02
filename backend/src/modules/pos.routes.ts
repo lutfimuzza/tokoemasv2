@@ -43,7 +43,7 @@ posRouter.get(
   "/serials",
   asyncHandler(async (req, res) => {
     const q = String(req.query.q ?? "").trim();
-    const limit = Math.min(48, Math.max(1, parseInt(String(req.query.limit ?? "20"), 10) || 20));
+    const limit = Math.min(5000, Math.max(1, parseInt(String(req.query.limit ?? "200"), 10) || 200));
     const branchId = getReadBranchId(req);
 
     const where: Prisma.ItemSerialWhereInput = {
@@ -329,29 +329,35 @@ async function generateUniqueBarcode(tx: Prisma.TransactionClient): Promise<stri
 posRouter.get(
   "/sale-lookup",
   asyncHandler(async (req, res) => {
-    const invoiceNo = String(req.query.invoiceNo ?? "").trim();
-    if (!invoiceNo) throw new HttpError(400, "Masukkan nomor faktur penjualan");
+    const query = String(req.query.q ?? req.query.invoiceNo ?? "").trim();
+    if (!query) throw new HttpError(400, "Masukkan nomor faktur atau barcode");
 
-    const sale = await prisma.sale.findUnique({
-      where: { invoiceNo },
-      include: {
-        customer: { select: { id: true, name: true, phone: true, memberNo: true } },
-        user: { select: { name: true } },
-        paymentMethod: { select: { name: true } },
-        items: {
-          include: {
-            item: {
-              include: {
-                itemType: { select: { id: true, code: true, name: true } },
-                purity: { select: { id: true, code: true, percent: true, sellPrice: true, laborPerGram: true, deductionPerGram: true } },
-              },
+    const include = {
+      customer: { select: { id: true, name: true, phone: true, memberNo: true } },
+      user: { select: { name: true } },
+      paymentMethod: { select: { name: true } },
+      items: {
+        include: {
+          item: {
+            include: {
+              itemType: { select: { id: true, code: true, name: true } },
+              purity: { select: { id: true, code: true, percent: true, sellPrice: true, laborPerGram: true, deductionPerGram: true } },
             },
-            buybackItems: { select: { id: true } },
           },
+          buybackItems: { select: { id: true } },
         },
       },
-    });
-    if (!sale) throw new HttpError(404, `Faktur ${invoiceNo} tidak ditemukan`);
+    } satisfies Prisma.SaleInclude;
+
+    let sale = await prisma.sale.findUnique({ where: { invoiceNo: query }, include });
+    if (!sale) {
+      sale = await prisma.sale.findFirst({
+        where: { items: { some: { barcode: query } } },
+        orderBy: { date: "desc" },
+        include,
+      });
+    }
+    if (!sale) throw new HttpError(404, `Faktur atau barcode "${query}" tidak ditemukan`);
 
     const data = {
       ...sale,
@@ -455,7 +461,7 @@ posRouter.post(
           },
         });
 
-        const sub = money(D(l.buyPricePerGram).mul(si.weight).add(l.labor).sub(l.deduction));
+        const sub = money(D(l.buyPricePerGram).mul(si.weight).sub(l.deduction).sub(l.labor));
         if (sub.lt(0)) throw new HttpError(422, `Potongan ${si.series} melebihi harga beli`);
 
         totalWeight = totalWeight.add(si.weight);
@@ -554,7 +560,7 @@ posRouter.post(
     const purchase = await prisma.$transaction(async (tx) => {
       const invoiceNo = await nextInvoiceNo(tx, "PB");
       const barcode = b.barcode ? b.barcode : await generateUniqueBarcode(tx);
-      const sub = money(D(b.buyPricePerGram).mul(item.weight).add(b.labor).sub(b.deduction));
+      const sub = money(D(b.buyPricePerGram).mul(item.weight).sub(b.deduction).sub(b.labor));
       if (sub.lt(0)) throw new HttpError(422, "Potongan melebihi harga beli");
 
       const serial = await tx.itemSerial.create({

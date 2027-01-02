@@ -6,6 +6,7 @@ import { RotateCcw, ShoppingCart } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BuybackMode } from "@/components/pos/buyback-mode";
 import { SaleMode } from "@/components/pos/sale-mode";
+import { ShiftBar } from "@/components/pos/shift-bar";
 
 const MODES = [
   { id: "sale", label: "Penjualan", icon: ShoppingCart, hint: "Penjualan perhiasan berdasarkan seri & barcode" },
@@ -49,6 +50,8 @@ export function PosPage({ token }: { token: string }) {
           ))}
         </div>
       </div>
+
+      <ShiftBar token={token} />
 
       {mode === "sale" ? <SaleMode token={token} /> : <BuybackMode token={token} />}
     </div>

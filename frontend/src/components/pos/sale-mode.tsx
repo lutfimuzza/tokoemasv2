@@ -139,7 +139,7 @@ export function SaleMode({ token }: { token: string }) {
     setLoading(true);
     try {
       const res = await apiFetch<{ data: SerialItem[] }>(
-        `/pos/serials?limit=200&q=${encodeURIComponent(q)}`,
+        `/pos/serials?limit=5000&q=${encodeURIComponent(q)}`,
         token
       );
       setSerials(res.data);
@@ -418,7 +418,7 @@ export function SaleMode({ token }: { token: string }) {
     }
   }
 
-  async function handlePrint(mode: "dual" | "custom") {
+  async function handlePrint(mode: "dual" | "dual-per-item" | "custom") {
     if (!doneSale) return;
     try {
       const [storeRes, printerRes] = await Promise.all([
@@ -430,7 +430,7 @@ export function SaleMode({ token }: { token: string }) {
       if (mode === "custom") {
         printCustomReceipt(doneSale, cfg);
       } else {
-        printDualReceipt(doneSale, store, cfg);
+        printDualReceipt(doneSale, store, cfg, { perItem: mode === "dual-per-item" });
       }
     } catch (err: any) {
       toast.error(err.message);
@@ -1136,12 +1136,15 @@ export function SaleMode({ token }: { token: string }) {
               <div className="text-sm text-muted-foreground">Total Penjualan</div>
               <div className="gold-text text-2xl font-bold">{rupiah(doneSale.total)}</div>
             </div>
-            <div className="flex flex-col gap-2 sm:flex-row sm:justify-center">
+            <div className="flex flex-col flex-wrap gap-2 sm:flex-row sm:justify-center">
               <Button variant="outline" onClick={() => handlePrint("custom")}>
                 <Printer className="size-4" /> Cetak Nota (Pengaturan)
               </Button>
               <Button onClick={() => handlePrint("dual")}>
                 <Printer className="size-4" /> Cetak Nota Konsumen & Toko
+              </Button>
+              <Button variant="outline" onClick={() => handlePrint("dual-per-item")}>
+                <Printer className="size-4" /> Cetak Per Item ({doneSale.items.length}×)
               </Button>
             </div>
           </div>

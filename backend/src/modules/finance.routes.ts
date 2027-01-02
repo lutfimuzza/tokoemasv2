@@ -69,7 +69,7 @@ financeRouter.get(
     const { fromYmd, toYmd, fromDate, toDate } = parsePeriod(req.query);
     const bWhere = branchId ? { branchId } : {};
 
-    const [banks, salesAll, servicesAll, purchasesAll, entriesAll, periodMovements, activeItems] = await Promise.all([
+    const [banks, salesAll, servicesAll, purchasesAll, entriesAll, periodMovements, activeItems, periodSaleItems, periodPurchaseItems] = await Promise.all([
       prisma.bank.findMany({ orderBy: { code: "asc" } }),
       prisma.sale.findMany({
         where: { ...bWhere, date: { lte: toDate } },
@@ -137,6 +137,14 @@ financeRouter.get(
           purity: { select: { sellPrice: true } },
         },
       }),
+      prisma.saleItem.findMany({
+        where: { sale: { ...bWhere, date: { gte: fromDate, lte: toDate } } },
+        select: { qty: true, labor: true },
+      }),
+      prisma.purchaseItem.findMany({
+        where: { purchase: { ...bWhere, date: { gte: fromDate, lte: toDate } } },
+        select: { deduction: true, labor: true },
+      }),
     ]);
 
     let cashIn = 0;
@@ -144,6 +152,9 @@ financeRouter.get(
     const bankStats = new Map<string, { inAmount: number; outAmount: number }>(
       banks.map((b) => [b.id, { inAmount: 0, outAmount: 0 }])
     );
+    const salesBankMap = new Map<string, number>(banks.map((b) => [b.id, 0]));
+    const servicesBankMap = new Map<string, number>(banks.map((b) => [b.id, 0]));
+    const buybackBankMap = new Map<string, number>(banks.map((b) => [b.id, 0]));
     let otherBankIn = 0;
     let otherBankOut = 0;
 
@@ -154,6 +165,8 @@ financeRouter.get(
     let servicesTunai = 0;
     let servicesBank = 0;
     let buybackTotal = 0;
+    let buybackTunai = 0;
+    let buybackBank = 0;
     let supplierTotal = 0;
     let barangLuarTotal = 0;
     let rusakLeburTotal = 0;
@@ -186,8 +199,12 @@ financeRouter.get(
           else cashIn += amt;
           if (inPeriod) {
             salesTotal += amt;
-            if (isBank) salesBank += amt;
-            else salesTunai += amt;
+            if (isBank) {
+              salesBank += amt;
+              if (p.bankId && salesBankMap.has(p.bankId)) salesBankMap.set(p.bankId, salesBankMap.get(p.bankId)! + amt);
+            } else {
+              salesTunai += amt;
+            }
           }
         }
       } else {
@@ -197,8 +214,12 @@ financeRouter.get(
         else cashIn += amt;
         if (inPeriod) {
           salesTotal += amt;
-          if (isBank) salesBank += amt;
-          else salesTunai += amt;
+          if (isBank) {
+            salesBank += amt;
+            if (s.bankId && salesBankMap.has(s.bankId)) salesBankMap.set(s.bankId, salesBankMap.get(s.bankId)! + amt);
+          } else {
+            salesTunai += amt;
+          }
         }
       }
     }
@@ -210,8 +231,14 @@ financeRouter.get(
       else cashIn += amt;
       if (sv.updatedAt >= fromDate) {
         servicesTotal += amt;
-        if (isBank) servicesBank += amt;
-        else servicesTunai += amt;
+        if (isBank) {
+          servicesBank += amt;
+          if (sv.bankId && servicesBankMap.has(sv.bankId)) {
+            servicesBankMap.set(sv.bankId, servicesBankMap.get(sv.bankId)! + amt);
+          }
+        } else {
+          servicesTunai += amt;
+        }
       }
     }
 
@@ -222,6 +249,14 @@ financeRouter.get(
       else cashOut += amt;
       if (p.date >= fromDate) {
         buybackTotal += amt;
+        if (isBank) {
+          buybackBank += amt;
+          if (p.bankId && buybackBankMap.has(p.bankId)) {
+            buybackBankMap.set(p.bankId, buybackBankMap.get(p.bankId)! + amt);
+          }
+        } else {
+          buybackTunai += amt;
+        }
       }
     }
 
@@ -303,13 +338,22 @@ financeRouter.get(
       bankAccounts.reduce((s, b) => s + b.balance, 0) + Math.round(otherBankIn - otherBankOut);
     const totalLiquid = cashBalance + totalBankBalance;
 
+    let stockQtyTotal = 0;
     let stockWeightTotal = 0;
     let stockValueTotal = 0;
     for (const item of activeItems) {
       const w = Number(item.totalWeight);
+      stockQtyTotal += item.stock;
       stockWeightTotal += w;
       stockValueTotal += w * Number(item.purity.sellPrice);
     }
+
+    const profitOngkos = Math.round(periodSaleItems.reduce((s, si) => s + Number(si.labor) * si.qty, 0));
+    const profitPotongan = Math.round(
+      periodPurchaseItems.reduce((s, pi) => s + Number(pi.deduction) + Number(pi.labor), 0)
+    );
+    const profitLayanan = Math.round(servicesTotal);
+    const profitTotal = profitOngkos + profitPotongan + profitLayanan;
 
     const totalIncome = Math.round(salesTotal + servicesTotal + manualInTotal);
     const withdrawalTotal = Math.round(cashWithdrawalTotal + bankWithdrawalTotal);
@@ -332,14 +376,31 @@ financeRouter.get(
           salesTotal: Math.round(salesTotal),
           salesTunai: Math.round(salesTunai),
           salesBank: Math.round(salesBank),
+          salesBankDetails: banks.map((b) => ({
+            bankId: b.id,
+            name: b.name,
+            amount: Math.round(salesBankMap.get(b.id) ?? 0),
+          })),
           servicesTotal: Math.round(servicesTotal),
           servicesTunai: Math.round(servicesTunai),
           servicesBank: Math.round(servicesBank),
+          servicesBankDetails: banks.map((b) => ({
+            bankId: b.id,
+            name: b.name,
+            amount: Math.round(servicesBankMap.get(b.id) ?? 0),
+          })),
           manualInTotal: Math.round(manualInTotal),
           manualInTunai: Math.round(manualInTunai),
           manualInBank: Math.round(manualInBank),
           totalIncome,
           buybackTotal: Math.round(buybackTotal),
+          buybackTunai: Math.round(buybackTunai),
+          buybackBank: Math.round(buybackBank),
+          buybackBankDetails: banks.map((b) => ({
+            bankId: b.id,
+            name: b.name,
+            amount: Math.round(buybackBankMap.get(b.id) ?? 0),
+          })),
           barangLuarTotal: Math.round(barangLuarTotal),
           supplierTotal: Math.round(supplierTotal),
           rusakLeburTotal: Math.round(rusakLeburTotal),
@@ -352,12 +413,125 @@ financeRouter.get(
           transferTotal: Math.round(transferTotal),
           totalOutflow,
           netCashflow: totalIncome - totalOutflow,
+          profitOngkos,
+          profitPotongan,
+          profitLayanan,
+          profitTotal,
         },
         assets: {
+          stockQty: stockQtyTotal,
           stockWeight: Number(stockWeightTotal.toFixed(3)),
           stockAssetValue: Math.round(stockValueTotal),
           totalWealth: totalLiquid + Math.round(stockValueTotal),
         },
+      },
+    });
+  })
+);
+
+/* ============================== RINCIAN STOK EMAS TERSEDIA ============================== */
+financeRouter.get(
+  "/stock-detail",
+  requirePermission("/keuangan/ringkasan"),
+  asyncHandler(async (req, res) => {
+    const branchId = getReadBranchId(req);
+    const serials = await prisma.itemSerial.findMany({
+      where: {
+        status: "TERSEDIA",
+        ...(branchId ? { item: { branchId } } : {}),
+      },
+      include: {
+        item: {
+          include: {
+            itemType: { select: { id: true, code: true, name: true } },
+            purity: { select: { id: true, code: true, percent: true, sellPrice: true } },
+            branch: { select: { id: true, code: true, name: true } },
+          },
+        },
+        tray: { select: { code: true, name: true, location: { select: { name: true } } } },
+      },
+      orderBy: [{ item: { code: "asc" } }, { barcode: "asc" }],
+    });
+
+    const groupMap = new Map<
+      string,
+      {
+        code: string;
+        itemTypeName: string;
+        purityCode: string;
+        purityPercent: number;
+        weightPerPcs: number;
+        qty: number;
+        totalWeight: number;
+        totalValue: number;
+        serials: {
+          id: string;
+          barcode: string;
+          model: string;
+          weight: number;
+          price: number;
+          labor: number;
+          value: number;
+          trayName: string | null;
+          locationName: string | null;
+          branchName: string | null;
+        }[];
+      }
+    >();
+
+    let totalQty = 0;
+    let totalWeight = 0;
+    let totalValue = 0;
+
+    for (const s of serials) {
+      const w = Number(s.item.weight);
+      const price = Number(s.price);
+      const labor = Number(s.labor);
+      const val = Math.round(w * price + labor);
+
+      totalQty += 1;
+      totalWeight += w;
+      totalValue += val;
+
+      let g = groupMap.get(s.item.code);
+      if (!g) {
+        g = {
+          code: s.item.code,
+          itemTypeName: s.item.itemType.name,
+          purityCode: s.item.purity.code,
+          purityPercent: Number(s.item.purity.percent),
+          weightPerPcs: w,
+          qty: 0,
+          totalWeight: 0,
+          totalValue: 0,
+          serials: [],
+        };
+        groupMap.set(s.item.code, g);
+      }
+      g.qty += 1;
+      g.totalWeight += w;
+      g.totalValue += val;
+      g.serials.push({
+        id: s.id,
+        barcode: s.barcode,
+        model: s.model,
+        weight: w,
+        price,
+        labor,
+        value: val,
+        trayName: s.tray ? `${s.tray.code} · ${s.tray.name}` : null,
+        locationName: s.tray?.location?.name ?? null,
+        branchName: s.item.branch?.name ?? null,
+      });
+    }
+
+    res.json({
+      success: true,
+      data: {
+        totalQty,
+        totalWeight: Number(totalWeight.toFixed(3)),
+        totalValue: Math.round(totalValue),
+        groups: Array.from(groupMap.values()),
       },
     });
   })
@@ -852,5 +1026,313 @@ financeRouter.get(
     });
 
     res.json({ success: true, data: rowsAsc.reverse(), period: { from: fromYmd, to: toYmd } });
+  })
+);
+
+/* ============================== BUKA / TUTUP KASIR (SHIFT) ============================== */
+async function computeShiftStats(shift: {
+  branchId: string | null;
+  openedAt: Date;
+  closedAt?: Date | null;
+  openingCash: Prisma.Decimal;
+}) {
+  const bWhere = shift.branchId ? { branchId: shift.branchId } : {};
+  const range = shift.closedAt ? { gte: shift.openedAt, lte: shift.closedAt } : { gte: shift.openedAt };
+
+  const [banks, sales, services, purchases, entries] = await Promise.all([
+    prisma.bank.findMany({ orderBy: { code: "asc" } }),
+    prisma.sale.findMany({
+      where: { ...bWhere, date: range },
+      select: {
+        total: true,
+        bankId: true,
+        paymentMethod: { select: { type: true } },
+        payments: {
+          select: {
+            amount: true,
+            bankId: true,
+            paymentMethod: { select: { type: true } },
+          },
+        },
+      },
+    }),
+    prisma.serviceOrder.findMany({
+      where: { ...bWhere, status: { in: ["SELESAI", "DIAMBIL"] }, updatedAt: range },
+      select: { fee: true, bankId: true, paymentMethod: { select: { type: true } } },
+    }),
+    prisma.purchase.findMany({
+      where: { ...bWhere, date: range },
+      select: { totalPrice: true, bankId: true, paymentMethod: { select: { type: true } } },
+    }),
+    prisma.financeEntry.findMany({
+      where: { ...bWhere, date: range },
+      select: {
+        type: true,
+        amount: true,
+        bankId: true,
+        paymentMethod: { select: { type: true } },
+        toBankId: true,
+        toPaymentMethod: { select: { type: true } },
+      },
+    }),
+  ]);
+
+  let cashSales = 0;
+  let cashServices = 0;
+  let cashPurchases = 0;
+  let cashManualIn = 0;
+  let cashExpenses = 0;
+  let cashManualOut = 0;
+
+  const bankMap = new Map<string, { inAmount: number; outAmount: number }>(
+    banks.map((b) => [b.id, { inAmount: 0, outAmount: 0 }])
+  );
+  let nonCashOtherIn = 0;
+  let nonCashOtherOut = 0;
+
+  for (const s of sales) {
+    if (s.payments.length > 0) {
+      for (const p of s.payments) {
+        const amt = Number(p.amount);
+        if (p.paymentMethod.type === "BANK") {
+          if (p.bankId && bankMap.has(p.bankId)) bankMap.get(p.bankId)!.inAmount += amt;
+          else nonCashOtherIn += amt;
+        } else {
+          cashSales += amt;
+        }
+      }
+    } else {
+      const amt = Number(s.total);
+      if (s.paymentMethod.type === "BANK") {
+        if (s.bankId && bankMap.has(s.bankId)) bankMap.get(s.bankId)!.inAmount += amt;
+        else nonCashOtherIn += amt;
+      } else {
+        cashSales += amt;
+      }
+    }
+  }
+
+  for (const sv of services) {
+    const amt = Number(sv.fee);
+    if (sv.paymentMethod.type === "BANK") {
+      if (sv.bankId && bankMap.has(sv.bankId)) bankMap.get(sv.bankId)!.inAmount += amt;
+      else nonCashOtherIn += amt;
+    } else {
+      cashServices += amt;
+    }
+  }
+
+  for (const p of purchases) {
+    const amt = Number(p.totalPrice);
+    if (p.paymentMethod?.type === "BANK") {
+      if (p.bankId && bankMap.has(p.bankId)) bankMap.get(p.bankId)!.outAmount += amt;
+      else nonCashOtherOut += amt;
+    } else {
+      cashPurchases += amt;
+    }
+  }
+
+  for (const e of entries) {
+    const amt = Number(e.amount);
+    if (e.type === "MASUK") {
+      if (e.paymentMethod.type === "BANK") {
+        if (e.bankId && bankMap.has(e.bankId)) bankMap.get(e.bankId)!.inAmount += amt;
+        else nonCashOtherIn += amt;
+      } else {
+        cashManualIn += amt;
+      }
+    } else if (e.type === "PENGELUARAN") {
+      if (e.paymentMethod.type === "BANK") {
+        if (e.bankId && bankMap.has(e.bankId)) bankMap.get(e.bankId)!.outAmount += amt;
+        else nonCashOtherOut += amt;
+      } else {
+        cashExpenses += amt;
+      }
+    } else if (e.type === "PENARIKAN") {
+      if (e.paymentMethod.type === "BANK") {
+        if (e.bankId && bankMap.has(e.bankId)) bankMap.get(e.bankId)!.outAmount += amt;
+        else nonCashOtherOut += amt;
+      } else {
+        cashManualOut += amt;
+      }
+    } else if (e.type === "PERPINDAHAN") {
+      if (e.paymentMethod.type === "BANK") {
+        if (e.bankId && bankMap.has(e.bankId)) bankMap.get(e.bankId)!.outAmount += amt;
+        else nonCashOtherOut += amt;
+      } else {
+        cashManualOut += amt;
+      }
+      if (e.toPaymentMethod?.type === "BANK") {
+        if (e.toBankId && bankMap.has(e.toBankId)) bankMap.get(e.toBankId)!.inAmount += amt;
+        else nonCashOtherIn += amt;
+      } else if (e.toPaymentMethod) {
+        cashManualIn += amt;
+      }
+    }
+  }
+
+  const openingCash = Number(shift.openingCash);
+  const expectedCash = Math.round(
+    openingCash + cashSales + cashServices + cashManualIn - cashPurchases - cashExpenses - cashManualOut
+  );
+
+  const bankBreakdown = banks.map((b) => {
+    const st = bankMap.get(b.id)!;
+    return {
+      bankId: b.id,
+      name: b.name,
+      accountNumber: b.accountNumber,
+      inAmount: Math.round(st.inAmount),
+      outAmount: Math.round(st.outAmount),
+      net: Math.round(st.inAmount - st.outAmount),
+    };
+  });
+
+  return {
+    openingCash: Math.round(openingCash),
+    cashSales: Math.round(cashSales),
+    cashServices: Math.round(cashServices),
+    cashManualIn: Math.round(cashManualIn),
+    cashPurchases: Math.round(cashPurchases),
+    cashExpenses: Math.round(cashExpenses),
+    cashManualOut: Math.round(cashManualOut),
+    expectedCash,
+    bankBreakdown,
+    nonCashOtherNet: Math.round(nonCashOtherIn - nonCashOtherOut),
+  };
+}
+
+financeRouter.get(
+  "/shifts/current",
+  requirePermission("/pos", "/keuangan/kasir"),
+  asyncHandler(async (req, res) => {
+    const branchId = await getWriteBranchId(req);
+    const shift = await prisma.cashShift.findFirst({
+      where: { status: "OPEN", branchId },
+      include: {
+        branch: { select: { name: true } },
+        openedBy: { select: { name: true } },
+      },
+      orderBy: { openedAt: "desc" },
+    });
+    if (!shift) return res.json({ success: true, data: null });
+
+    const stats = await computeShiftStats(shift);
+    res.json({ success: true, data: { shift, stats } });
+  })
+);
+
+financeRouter.post(
+  "/shifts/open",
+  requirePermission("/pos", "/keuangan/kasir"),
+  validate({
+    body: z.object({
+      openingCash: z.coerce.number().min(0, "Modal awal minimal 0"),
+      openNote: optStr(255),
+    }),
+  }),
+  asyncHandler(async (req, res) => {
+    const branchId = await getWriteBranchId(req);
+    const existing = await prisma.cashShift.findFirst({
+      where: { status: "OPEN", branchId },
+    });
+    if (existing) throw new HttpError(409, "Kasir cabang ini masih terbuka. Tutup kasir terlebih dahulu.");
+
+    const created = await prisma.cashShift.create({
+      data: {
+        branchId,
+        openedById: req.user!.id,
+        openingCash: req.body.openingCash,
+        openNote: req.body.openNote ?? null,
+        status: "OPEN",
+      },
+      include: {
+        branch: { select: { name: true } },
+        openedBy: { select: { name: true } },
+      },
+    });
+    res.status(201).json({ success: true, data: created });
+  })
+);
+
+financeRouter.post(
+  "/shifts/close",
+  requirePermission("/pos", "/keuangan/kasir"),
+  validate({
+    body: z.object({
+      shiftId: z.string().optional(),
+      actualCash: z.coerce.number().min(0, "Uang fisik laci minimal 0"),
+      closeNote: optStr(255),
+    }),
+  }),
+  asyncHandler(async (req, res) => {
+    const branchId = getReadBranchId(req);
+    const shift = req.body.shiftId
+      ? await prisma.cashShift.findUnique({ where: { id: String(req.body.shiftId) } })
+      : await prisma.cashShift.findFirst({
+          where: { status: "OPEN", ...(branchId ? { branchId } : {}) },
+          orderBy: { openedAt: "desc" },
+        });
+    if (!shift || shift.status !== "OPEN") throw new HttpError(404, "Tidak ada shift kasir yang sedang terbuka");
+
+    const stats = await computeShiftStats(shift);
+    const actualCash = Math.round(Number(req.body.actualCash));
+    const difference = actualCash - stats.expectedCash;
+
+    const closed = await prisma.cashShift.update({
+      where: { id: shift.id },
+      data: {
+        status: "CLOSED",
+        closedById: req.user!.id,
+        closedAt: new Date(),
+        expectedCash: stats.expectedCash,
+        actualCash,
+        difference,
+        closeNote: req.body.closeNote ?? null,
+      },
+      include: {
+        branch: { select: { name: true } },
+        openedBy: { select: { name: true } },
+        closedBy: { select: { name: true } },
+      },
+    });
+    res.json({ success: true, data: { shift: closed, stats } });
+  })
+);
+
+financeRouter.get(
+  "/shifts",
+  requirePermission("/keuangan/kasir", "/pos"),
+  asyncHandler(async (req, res) => {
+    const branchId = getReadBranchId(req);
+    const rows = await prisma.cashShift.findMany({
+      where: branchId ? { branchId } : {},
+      include: {
+        branch: { select: { name: true } },
+        openedBy: { select: { name: true } },
+        closedBy: { select: { name: true } },
+      },
+      orderBy: { openedAt: "desc" },
+      take: 50,
+    });
+    res.json({ success: true, data: rows });
+  })
+);
+
+financeRouter.get(
+  "/shifts/:id",
+  requirePermission("/keuangan/kasir", "/pos"),
+  asyncHandler(async (req, res) => {
+    const shift = await prisma.cashShift.findUnique({
+      where: { id: String(req.params.id) },
+      include: {
+        branch: { select: { name: true } },
+        openedBy: { select: { name: true } },
+        closedBy: { select: { name: true } },
+      },
+    });
+    if (!shift) throw new HttpError(404, "Data shift kasir tidak ditemukan");
+    const stats = await computeShiftStats(shift);
+    res.json({ success: true, data: { shift, stats } });
   })
 );

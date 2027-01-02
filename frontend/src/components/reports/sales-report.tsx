@@ -133,7 +133,7 @@ export function SalesReportPage({ token }: { token: string }) {
     return () => clearTimeout(t);
   }, [load]);
 
-  async function handlePrint(sale: SaleRow, mode: "dual" | "custom") {
+  async function handlePrint(sale: SaleRow, mode: "dual" | "dual-per-item" | "custom") {
     try {
       const [storeRes, printerRes] = await Promise.all([
         apiFetch<{ data: StoreInfo }>("/settings/store/public", token),
@@ -145,7 +145,7 @@ export function SalesReportPage({ token }: { token: string }) {
       if (mode === "custom") {
         printCustomReceipt(printable, cfg);
       } else {
-        printDualReceipt(printable, store, cfg);
+        printDualReceipt(printable, store, cfg, { perItem: mode === "dual-per-item" });
       }
     } catch (e: any) {
       toast.error(e.message);
@@ -530,6 +530,9 @@ export function SalesReportPage({ token }: { token: string }) {
               </Button>
               <Button onClick={() => handlePrint(detail, "dual")}>
                 <Printer className="size-4" /> Cetak Nota Konsumen & Toko
+              </Button>
+              <Button variant="outline" onClick={() => handlePrint(detail, "dual-per-item")}>
+                <Printer className="size-4" /> Cetak Per Item ({detail.items.length}×)
               </Button>
             </div>
           </div>
