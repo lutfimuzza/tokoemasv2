@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  AlertTriangle,
   Camera,
   CheckCircle2,
   FileText,
@@ -89,7 +90,7 @@ interface LookupSaleItem {
   discount: string | number;
   total: string | number;
   alreadyBoughtBack: boolean;
-  item: { itemType: ItemType; purity: Purity };
+  item: { weight?: string | number; itemType: ItemType; purity: Purity };
 }
 
 interface SaleLookup {
@@ -106,6 +107,7 @@ interface SaleLookup {
 interface BuybackLine {
   si: LookupSaleItem;
   purchaseTypeId: string;
+  targetItemId?: string;
   buyPricePerGram: string;
   labor: string;
   deduction: string;
@@ -171,6 +173,7 @@ export function BuybackMode({ token }: { token: string }) {
 
   // Quick-create Barang Induk modal (Nota Lama)
   const [newItemDlg, setNewItemDlg] = useState(false);
+  const [newItemTargetSaleItemId, setNewItemTargetSaleItemId] = useState<string | null>(null);
   const [newItemForm, setNewItemForm] = useState({ purityId: "", itemTypeId: "", weight: "" });
   const [savingNewItem, setSavingNewItem] = useState(false);
 
@@ -308,6 +311,15 @@ export function BuybackMode({ token }: { token: string }) {
     const pmBaru = payments.find((p) => p.id === baruPaymentMethodId);
     if (!pmBaru) return toast.error("Pilih metode pembayaran buyback");
     if (pmBaru.type === "BANK" && !baruBankId) return toast.error("Pilih bank untuk pembayaran buyback");
+    for (const l of cart) {
+      const origW = Number(l.si.item.weight ?? l.si.weight);
+      const soldW = Number(l.si.weight);
+      if (Math.abs(soldW - origW) > 0.0001 && !l.targetItemId) {
+        return toast.error(
+          `Gramasi ${l.si.series} berubah (${gram(origW)} → ${gram(soldW)}). Pilih atau buat kode barang yang sesuai.`
+        );
+      }
+    }
     savingRef.current = true;
     setSavingBaru(true);
     try {
@@ -321,6 +333,7 @@ export function BuybackMode({ token }: { token: string }) {
           items: cart.map((l) => ({
             saleItemId: l.si.id,
             purchaseTypeId: l.purchaseTypeId,
+            targetItemId: l.targetItemId || null,
             buyPricePerGram: Number(l.buyPricePerGram) || 0,
             labor: Number(l.labor) || 0,
             deduction: Math.round((Number(l.deduction) || 0) * Number(l.si.weight)),
@@ -400,7 +413,14 @@ export function BuybackMode({ token }: { token: string }) {
         }),
       });
       setItems((prev) => [res.data, ...prev]);
-      selectLamaItem(res.data);
+      if (newItemTargetSaleItemId) {
+        setCart((prev) =>
+          prev.map((x) => (x.si.id === newItemTargetSaleItemId ? { ...x, targetItemId: res.data.id } : x))
+        );
+        setNewItemTargetSaleItemId(null);
+      } else {
+        selectLamaItem(res.data);
+      }
       setNewItemDlg(false);
       setNewItemForm((f) => ({ ...f, weight: "" }));
       toast.success(`Kode barang ${res.data.code} dibuat dan dipilih`);
@@ -578,6 +598,11 @@ export function BuybackMode({ token }: { token: string }) {
                               {si.barcode ? `${si.barcode} · ` : ""}
                               {si.itemCode} · {gram(si.weight)} · {si.purityCode}
                             </div>
+                            {si.item.weight != null && Math.abs(Number(si.weight) - Number(si.item.weight)) > 0.0001 && (
+                              <div className="mt-1 inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-medium text-amber-800 dark:text-amber-300">
+                                <AlertTriangle className="size-3" /> Gram berubah ({gram(si.item.weight)} &rarr; {gram(si.weight)})
+                              </div>
+                            )}
                           </div>
                         </div>
                         <div className="text-right shrink-0">
@@ -631,6 +656,55 @@ export function BuybackMode({ token }: { token: string }) {
                         </div>
                         <span className="font-semibold text-primary">{rupiah(lineSub(l))}</span>
                       </div>
+
+                      {l.si.item.weight != null && Math.abs(Number(l.si.weight) - Number(l.si.item.weight)) > 0.0001 && (
+                        <div className="space-y-2 rounded-xl border border-amber-500/40 bg-amber-500/10 p-2.5 text-xs">
+                          <div className="flex items-start gap-1.5 font-medium text-amber-800 dark:text-amber-200">
+                            <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
+                            <span>
+                              Perhatian: Gramasi berubah saat penjualan (Data barang: {gram(l.si.item.weight)} &rarr; Dijual:{" "}
+                              {gram(l.si.weight)}). Pilih group kode barang yang sesuai atau buat kode barang baru.
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            <Select
+                              value={l.targetItemId ?? ""}
+                              onChange={(e) =>
+                                setCart((prev) =>
+                                  prev.map((x) =>
+                                    x.si.id === l.si.id ? { ...x, targetItemId: e.target.value } : x
+                                  )
+                                )
+                              }
+                              required
+                            >
+                              <option value="">-- Pilih Kode Barang ({gram(l.si.weight)}) --</option>
+                              {items.map((it) => (
+                                <option key={it.id} value={it.id}>
+                                  {it.code} · {it.itemType.name} · {gram(it.weight)} · {it.purity.code}
+                                </option>
+                              ))}
+                            </Select>
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="outline"
+                              className="shrink-0"
+                              onClick={() => {
+                                setNewItemTargetSaleItemId(l.si.id);
+                                setNewItemForm({
+                                  purityId: l.si.item.purity.id,
+                                  itemTypeId: l.si.item.itemType.id,
+                                  weight: String(Number(l.si.weight)),
+                                });
+                                setNewItemDlg(true);
+                              }}
+                            >
+                              <Plus className="size-3.5" /> Buat Baru
+                            </Button>
+                          </div>
+                        </div>
+                      )}
 
                       <div className="space-y-1">
                         <label className="text-[11px] text-muted-foreground">Jenis Pembelian</label>

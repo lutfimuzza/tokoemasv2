@@ -52,6 +52,7 @@ interface SerialItem {
 interface CartLine {
   serial: SerialItem;
   series: string;
+  weight: string;
   pricePerGram: string;
   labor: string;
   discount: string;
@@ -94,7 +95,8 @@ interface PaymentLine {
 }
 
 const lineSub = (l: CartLine) =>
-  (Number(l.pricePerGram) || 0) * Number(l.serial.item.weight) + (Number(l.labor) || 0);
+  (Number(l.pricePerGram) || 0) * (Number(l.weight) > 0 ? Number(l.weight) : Number(l.serial.item.weight)) +
+  (Number(l.labor) || 0);
 const lineTotal = (l: CartLine) => Math.max(0, lineSub(l) - (Number(l.discount) || 0));
 
 export function SaleMode({ token }: { token: string }) {
@@ -220,6 +222,7 @@ export function SaleMode({ token }: { token: string }) {
         {
           serial: s,
           series: s.model === "-" ? "" : s.model,
+          weight: String(Number(s.item.weight)),
           pricePerGram: String(Math.round(Number(s.price || 0))),
           labor: String(Math.round(Number(s.labor || 0))),
           discount: "",
@@ -396,6 +399,7 @@ export function SaleMode({ token }: { token: string }) {
           items: cart.map((l) => ({
             serialId: l.serial.id,
             series: l.series.trim() || l.serial.model || "-",
+            weight: Number(l.weight) > 0 ? Number(l.weight) : Number(l.serial.item.weight),
             pricePerGram: Number(l.pricePerGram) || 0,
             labor: Number(l.labor) || 0,
             discount: Number(l.discount) || 0,
@@ -627,7 +631,18 @@ export function SaleMode({ token }: { token: string }) {
                     />
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                    <div>
+                      <label className="text-[11px] text-muted-foreground">Gram</label>
+                      <Input
+                        type="number"
+                        step="0.001"
+                        min="0.001"
+                        value={l.weight ?? String(Number(l.serial.item.weight))}
+                        onChange={(e) => updateLine(l.serial.id, { weight: e.target.value })}
+                        className="h-9 text-xs font-medium"
+                      />
+                    </div>
                     <div>
                       <label className="text-[11px] text-muted-foreground">Harga / gr</label>
                       <MoneyInput value={l.pricePerGram} onValueChange={(v) => updateLine(l.serial.id, { pricePerGram: v })} />
@@ -641,6 +656,11 @@ export function SaleMode({ token }: { token: string }) {
                       <MoneyInput value={l.discount} onValueChange={(v) => updateLine(l.serial.id, { discount: v })} />
                     </div>
                   </div>
+                  {Math.abs((Number(l.weight) || Number(l.serial.item.weight)) - Number(l.serial.item.weight)) > 0.0001 && (
+                    <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[11px] text-amber-800 dark:text-amber-200">
+                      Gramasi hitung ulang: Data barang {gram(l.serial.item.weight)} &rarr; Dijual {gram(Number(l.weight) || 0)}
+                    </div>
+                  )}
 
                   <div className="flex items-center justify-between border-t pt-1.5 text-xs">
                     <span className="text-muted-foreground">

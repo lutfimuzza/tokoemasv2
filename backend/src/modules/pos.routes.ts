@@ -154,6 +154,7 @@ const saleBody = z.object({
       z.object({
         serialId: z.string().min(1),
         series: z.string().trim().max(150).optional().nullable(),
+        weight: z.coerce.number().positive("Berat harus lebih dari 0").optional(),
         pricePerGram: z.coerce.number().min(0).optional(),
         labor: z.coerce.number().min(0).default(0),
         discount: z.coerce.number().min(0).default(0),
@@ -210,7 +211,8 @@ posRouter.post(
         affectedItemIds.add(serial.itemId);
 
         const pricePerGram = l.pricePerGram === undefined ? D(serial.price) : D(l.pricePerGram);
-        const lineSub = money(pricePerGram.mul(serial.item.weight).add(l.labor));
+        const soldWeight = l.weight !== undefined ? D(l.weight) : D(serial.item.weight);
+        const lineSub = money(pricePerGram.mul(soldWeight).add(l.labor));
         const lineTotal = lineSub.sub(l.discount);
         if (lineTotal.lt(0)) {
           throw new HttpError(422, `Diskon ${serial.barcode} melebihi subtotal`);
@@ -228,7 +230,7 @@ posRouter.post(
           itemCode: serial.item.code,
           purityCode: serial.item.purity.code,
           image: l.image ?? serial.image ?? null,
-          weight: serial.item.weight,
+          weight: soldWeight,
           qty: 1,
           pricePerGram,
           labor: l.labor,
@@ -381,6 +383,7 @@ const buybackNotaBaruBody = z.object({
       z.object({
         saleItemId: z.string().min(1),
         purchaseTypeId: z.string().min(1, "Jenis pembelian wajib dipilih"),
+        targetItemId: z.string().optional().nullable(),
         buyPricePerGram: z.coerce.number().min(0),
         labor: z.coerce.number().min(0).default(0),
         deduction: z.coerce.number().min(0).default(0),
@@ -426,9 +429,30 @@ posRouter.post(
           throw new HttpError(409, `${si.series} (${si.barcode ?? si.itemCode}) sudah pernah di-buyback`);
         }
 
-        // Pastikan parent Item ada di cabang aktif (otomatis masuk Parent Data Barang)
+        const weightChanged = Math.abs(Number(si.weight) - Number(si.item.weight)) > 0.0001;
+        if (weightChanged && !l.targetItemId) {
+          throw new HttpError(
+            422,
+            `Gramasi ${si.series} berubah (${Number(si.item.weight)} g → ${Number(si.weight)} g). Pilih atau buat kode barang yang sesuai.`
+          );
+        }
+
         let targetItemId = si.itemId;
-        if (si.item.branchId !== branchId) {
+        let targetPurity = si.item.purity;
+        let targetWeight = si.weight;
+
+        if (l.targetItemId) {
+          const chosenItem = await tx.item.findUniqueOrThrow({
+            where: { id: l.targetItemId },
+            include: { purity: true },
+          });
+          if (chosenItem.branchId && chosenItem.branchId !== branchId) {
+            throw new HttpError(403, `Kode barang ${chosenItem.code} bukan milik cabang aktif`);
+          }
+          targetItemId = chosenItem.id;
+          targetPurity = chosenItem.purity;
+          targetWeight = chosenItem.weight;
+        } else if (si.item.branchId !== branchId) {
           let branchItem = await tx.item.findFirst({ where: { branchId, code: si.itemCode } });
           if (!branchItem) {
             branchItem = await tx.item.create({
@@ -455,8 +479,8 @@ posRouter.post(
             model: si.series,
             purchaseTypeId: l.purchaseTypeId,
             image: si.image ?? null,
-            price: si.item.purity.sellPrice,
-            labor: si.item.purity.laborPerGram,
+            price: targetPurity.sellPrice,
+            labor: targetPurity.laborPerGram,
             status: "CUCI_PB",
           },
         });
@@ -464,7 +488,7 @@ posRouter.post(
         const sub = money(D(l.buyPricePerGram).mul(si.weight).sub(l.deduction).sub(l.labor));
         if (sub.lt(0)) throw new HttpError(422, `Potongan ${si.series} melebihi harga beli`);
 
-        totalWeight = totalWeight.add(si.weight);
+        totalWeight = totalWeight.add(targetWeight);
         totalPrice = totalPrice.add(sub);
 
         pItems.push({
@@ -475,7 +499,7 @@ posRouter.post(
           barcode,
           model: si.series,
           image: si.image ?? null,
-          weight: si.weight,
+          weight: targetWeight,
           qty: 1,
           buyPricePerGram: l.buyPricePerGram,
           labor: l.labor,
