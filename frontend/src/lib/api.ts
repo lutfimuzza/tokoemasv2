@@ -1,4 +1,10 @@
-export const API_URL = process.env.API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api";
+const INTERNAL_API_URL =
+  typeof window === "undefined" && !process.env.API_URL && process.env.SERVE_FRONTEND === "true"
+    ? `http://127.0.0.1:${process.env.PORT ?? 4000}/api`
+    : undefined;
+
+export const API_URL =
+  process.env.API_URL ?? INTERNAL_API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api";
 export const PUBLIC_API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api";
 
 /** URL file upload (mis. /uploads/store/x.webp) -> absolut untuk browser */
