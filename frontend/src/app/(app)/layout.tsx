@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
-import { API_URL, getStore, type MenuNode } from "@/lib/api";
+import { getStore, serverApiFetch, type MenuNode } from "@/lib/api";
 import { AppShell } from "@/components/app-shell";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
@@ -15,7 +15,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   // Jalankan paralel: /auth/me dan info toko tidak saling bergantung
   const storePromise = getStore();
   try {
-    const res = await fetch(`${API_URL}/auth/me`, {
+    const res = await serverApiFetch("/auth/me", {
       headers: { Authorization: `Bearer ${session.accessToken}` },
       cache: "no-store",
     });

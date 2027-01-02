@@ -5,6 +5,7 @@ import { promisify } from "util";
 import { createApp } from "./app";
 import { env } from "./config/env";
 import { prisma } from "./config/prisma";
+import { createInternalApiFetch } from "./utils/internal-fetch";
 
 const execFileAsync = promisify(execFile);
 
@@ -161,6 +162,7 @@ async function start() {
   }
 
   const app = createApp(nextHandler);
+  (globalThis as any).__tokoemasApiFetch = createInternalApiFetch(app);
   const server = app.listen(env.PORT, () => {
     console.log(`Server berjalan di http://localhost:${env.PORT}`);
     void ensureDatabaseReady();
