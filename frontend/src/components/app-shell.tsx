@@ -119,30 +119,12 @@ function NavTree({
 export function AppShell({ store, menus, branches, userBranchId, branchName, user, roleCode, permissions, accessToken, children }: Props) {
   const pathname = usePathname();
   const router = useRouter();
-  const [menuList, setMenuList] = useState<MenuNode[]>(menus);
   const [collapsed, setCollapsed] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [branchId, setBranchId] = useState("ALL");
   const [branchReady, setBranchReady] = useState(false);
   const [switchOpen, setSwitchOpen] = useState(false);
   const [pendingBranchId, setPendingBranchId] = useState("");
-
-  useEffect(() => {
-    if (menus.length > 0) {
-      setMenuList(menus);
-      return;
-    }
-    if (!accessToken) return;
-    fetch(`${PUBLIC_API_URL}/auth/me`, {
-      headers: { Authorization: `Bearer ${accessToken}` },
-      cache: "no-store",
-    })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((json) => {
-        if (json?.data?.menus?.length) setMenuList(json.data.menus);
-      })
-      .catch(() => {});
-  }, [menus, accessToken]);
 
   const isMultiBranchUser = roleCode !== "SUPERADMIN" && userBranchId === null;
   const activeBranch = branches.find((b) => b.id === branchId);
@@ -183,7 +165,7 @@ export function AppShell({ store, menus, branches, userBranchId, branchName, use
   }, [pathname, permissions, roleCode]);
 
   // Bottom nav: hingga 3 menu tingkat atas berpath + tombol "Menu"
-  const quick = menuList.filter((m) => m.path).slice(0, 3);
+  const quick = menus.filter((m) => m.path).slice(0, 3);
 
   async function logout() {
     try {
@@ -221,7 +203,7 @@ export function AppShell({ store, menus, branches, userBranchId, branchName, use
           <Brand store={store} collapsed={collapsed} />
         </div>
         <div className="flex-1 overflow-y-auto p-3">
-          <NavTree menus={menuList} pathname={pathname} collapsed={collapsed} />
+          <NavTree menus={menus} pathname={pathname} collapsed={collapsed} />
         </div>
         {userBox}
       </aside>
@@ -245,7 +227,7 @@ export function AppShell({ store, menus, branches, userBranchId, branchName, use
             </Button>
           </div>
           <div className="flex-1 overflow-y-auto p-3">
-            <NavTree menus={menuList} pathname={pathname} onNavigate={() => setDrawer(false)} />
+            <NavTree menus={menus} pathname={pathname} onNavigate={() => setDrawer(false)} />
           </div>
           {userBox}
         </aside>

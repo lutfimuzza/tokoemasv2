@@ -147,9 +147,6 @@ async function start() {
   let nextHandler: any;
 
   if (process.env.SERVE_FRONTEND === "true") {
-    if (!process.env.API_URL) {
-      process.env.API_URL = `http://127.0.0.1:${env.PORT}/api`;
-    }
     const frontendDir = resolveFrontendDir();
     try {
       // eslint-disable-next-line @typescript-eslint/no-require-imports
